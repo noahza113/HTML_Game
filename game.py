@@ -1,2 +1,1 @@
-# test
-# test 2
+# Create an HTML based story game
