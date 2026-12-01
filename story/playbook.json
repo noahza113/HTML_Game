@@ -1,0 +1,11 @@
+{
+    "a1p1": {
+        "text": [
+            "The door creaks as you push it open, the dust inside blowing out into the dark woods behind you."
+        ],
+        "sanity_change": 0,
+        "choices": [
+            {"label": "Speak with the old man", "next_id": "a1p2"}
+        ]
+    }
+}

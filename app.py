@@ -1,1 +1,1 @@
-# Create an HTML based story game
+# Python Flask backend
