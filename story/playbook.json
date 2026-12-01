@@ -34,13 +34,14 @@
                 "But perhaps, one conversation wouldn't hurt. Only one."
             ],
             "sanity_change": 0,
-            "health_cahnge": 0,
+            "health_change": 0,
             "choices": [
                 { "label": "Speak with the old man", "next_id": "a1p2" },
                 { "label": "Speak with the elf", "next_id": "a1_elf_placeholder" },
                 { "label": "Speak with the guildmaster", "next_id": "a1_gm_placeholder" }
             ]
         },
+
         "a1p2": {
             "text": [
             "The old man's snoring becomes grating as you near his rocking chair. You take a moment to watch the flames flicker against his face before patting his shoulder.",
@@ -52,10 +53,53 @@
         "sanity_change": 0,
         "health_change": -5,
         "choices": [
-            { "label": "No reason to hit me either.", "next_id": "d2b1"},
-            { "label": "Sorry, I just wanted to talk.", "next_id": "d2b2"},
+            { "label": "'No reason to hit me either.'", "next_id": "d2b1"},
+            { "label": "'Sorry, I just wanted to talk.'", "next_id": "d2b2"},
             { "label": "Hit him back", "next_id": "d2b3"}
         ]
+        },
+
+        "d2b1": {
+            "text": [
+                "Old Man: 'Then we're even. What do you want to know?'"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "'Any good quests around here?'", "next_id": "a1p3"},
+                { "label": "'Know where to find shelter for the night?'", "next_id": "a1p3"},
+                { "label": "'Just wanted some conversation, if you'll indulge me.'", "next_id": "a1p4"}
+            ]
+        },
+
+        "d2b3": {
+            "text": [
+                "In a blink, you snatch up his walking cane and whack his face with a loud smack.",
+                "Old Man: “You fu—”",
+                "Throwing down his cane, you stomp to the questboard and grab the only parchment posted: “Now Hiring: Helper — Heavensborough.”",
+                "As you hurry out into the midnight woods, you hear the faint cursings of the old man behind you: “—hear that song too!”"
+            ],
+            "sanity_change": -10,
+            "health_change": 0,
+            "choices": [
+                { "label": "Start your journey to Heavensborough", "next_id": "heavensborough_road" }
+            ]
+        },
+
+        "a1p3": {
+            "text": [
+                "He gestures to the questboard, indicating the only quest available in this guildhall.",
+                "Old Man: “Every night, I pray that someone finishes it. I can’t stand its face anymore.”"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Take the quest and head toward Heavensborough", "next_id": "a1p4" }
+            ]
+        },
+
+        "a1p4": {
+
         }
     }
 }
