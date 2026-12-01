@@ -89,7 +89,7 @@
         "a1p3": {
             "text": [
                 "He gestures to the questboard, indicating the only quest available in this guildhall.",
-                "Old Man: “Every night, I pray that someone finishes it. I can’t stand its face anymore.”"
+                "Old Man: “Every night, I pray that someone finishes it. I can't stand its face anymore.”"
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -99,7 +99,50 @@
         },
 
         "a1p4": {
+            "text": [
+                "Old Man: “Shove it. Come morning, it'll be like you were never here.”",
+                "You step away to the questboard and pull down the crumbling parchment: “Now Hiring: Helper — Heavensborough! Housing and meals will be provided. Reward: the house you use during your stay.”",
+                "With a light heart, you step out into the midnight air and start your trek to Heavensborough."
+            ],
+            "sanity_change": -5,
+             "health_change": 0,
+             "choices": [
+                { "label": "Continue down the midnight road", "next_id": "heavensborough_road" }
+            ]
+        },
 
+        "a1_elf_placeholder": {
+            "text": [
+                "[Placeholder: Elf conversation branch]"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Return to the center of the guildhall", "next_id": "a1p1"}
+            ]
+        },
+
+        "a1_gm_placeholder": {
+            "text": [
+                "[Placeholder: Guildmaster conversation branch]"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Return to the center of the guildhall", "next_id": "a1p1"}
+            ]
+        },
+
+        "heavensborough_road": {
+            "text": [
+                "Somewhere along the way, you pick shiny black berries off a nearby bush to sate your hunger...",
+                "[Act 1 Checkpoint reached! Next up: the deadly nightshade scene and waking up in Francesca's house.]"
+            ],
+            "sanity_change": -15,
+            "health_change": -20,
+            "choices": [
+                { "label": "Play again from the guildhall", "next_id": "a1p1" }
+            ]
         }
     }
 }
