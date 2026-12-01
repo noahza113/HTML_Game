@@ -1,0 +1,32 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background-color: beige;
+    background-size: cover;
+}
+
+
+form {
+    text-align: center;
+    font-family: "Georgia";
+    font-weight: normal;
+    font-size: 25px;
+    margin: auto;
+    background-color: white;
+    border-style: solid;
+    border-color: black;
+    padding: 8px;
+    padding-bottom: 16px;
+}
+
+
+button {
+    font-size: 30px;
+    margin: 5px;
+    background-color:#FFEEDD;
+    border-style: solid;
+    border-color: black;
+    padding: 6px;
+}
