@@ -1,0 +1,353 @@
+{
+"playerStatus":
+	{
+		"Health":100,
+		"Mana":200,
+		"Sanity":100
+	},
+"playerInv":
+	{
+		"Quest":1,
+		"Sword":1,
+		"Tunic":1,
+		"Leggings":1
+	},
+"endings":
+	{
+		"Ending1":0,
+		"Ending2":0,
+		"Ending3":0,
+"Ending4":0,
+		"Ending5":0,
+		"Ending6":0
+	},
+
+"a1p1":
+[
+"The door creaks as you push it open, the dust inside blowing out into the dark woods behind you.",
+
+"A hollow, distant groaning follows your back as you enter the local guild. Your body tenses, but you know there is nothing but trees and shadow outside.",
+
+"Warm light greets you as you walk farther into the structure. Your view of the room expands to reveal a guild that is barely a guild at all. There is scarcely anything but a few heads and a makeshift reception.",
+
+"To your right, a scant fire blazes in a brick hearth, a feeble old man snoring in the nearby rocking chair.",
+
+"To your left, a figure sits eerily still at the only table. They are so curled into themselves it's difficult to tell if they're a man or a woman. You can only make out the telltale sign of an elf: pointed ears.",
+
+"You can feel the guildmaster's eyes on you. You remember the smile stuck on his face when you walked in — before you looked away to observe the room. He seems friendly.",
+
+"Time is ticking. You must take a quest and leave to find shelter.",
+
+"But perhaps, one conversation wouldn't hurt. Only one."
+],
+
+"a1p2":[
+"The old man's snoring becomes grating as you near his rocking chair. You take a moment to watch the flames flicker against his face before patting his shoulder.",
+
+"He does not wake up.",
+
+"You pat him again.",
+
+"He still does not wake up.",
+
+"Player:\nHey—",
+
+"You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes.",
+
+"It only takes a second for him to recover.",
+
+"Your face radiates with pain, your skin stinging and pulsing with heat. The old man places down a walking cane beside him; the cane that he just hit you with.",
+
+"As you clutch your cheek, trying to recover from the attack, the old man settles back and regards you with disdain.",
+
+"Old Man:\nHow rude of you to wake me. No fire, no attack, no reason."
+],
+
+"a1p3":
+[
+"He gestures to the questboard, indicating the only quest available in this guildhall.",
+
+"Old Man:\nEvery night, I pray that someone finishes it. I can't stand its face anymore.",
+
+"The dramatic whining of an old man. Fitting, for someone who throws their arms around like an infant throwing a tantrum."
+],
+"a1p4":
+[
+"Old Man:\nShove it. Come morning, it'll be like you were never here.",
+
+"If he were a more violent creature, he might've just erased you off the face of Faerun.",
+
+"Better get going.",
+
+"Player:\nI'll leave you to rest.",
+
+"The old man doesn't reply as you step away to approach the questboard.",
+
+"Nailed down to the very center is an old parchment crumbling at the edges. 'Now Hiring: Helper' is printed at the top in fading black ink.",
+
+"'We're looking for strong hands and a friendly face to help out our village: Heavensborough! It takes a team to get all of our farms, markets, and homes running. With some extra help, we'll be able to survive the winter, no problem. Housing and meals will be provided.",
+
+"Tasks may include: chopping firewood, harvesting crops, tilling farmland, delivering packages to homes, home cleaning, and hunting.",
+
+"Reward: the house you use during your stay at Heavenborough.'",
+
+"It almost seems too good to be true. Maybe the grass really is greener in the countryside.",
+
+"There's a map to Heavensborough on the other side of the parchment. It takes only a small moment to memorize the route there. It's in almost a straight line.",
+
+"Without looking at anything else, you make your way to the guildhall's door. Nothing follows you as you exit.",
+
+"The moon is high up in the sky when you step foot onto the dewy mulch outside. It's midnight.",
+
+"The trek to Heavensborough will take until sunrise, but it will be worth it. You will finally have a safe haven to settle at. Your life as a mercenary might finally be over.",
+
+"With a light heart, you start your journey to Heavensborough."
+],
+"a1p5":
+[
+"Somewhere along the way, you pick berries off a nearby bush to sate your hunger. Their shiny, black skin glitters in the moonlight. It's unfortunate that there were only a few. They were terribly sweet.",
+
+"Just as the beginnings of dawn creep into the horizon, the hunger pangs in your stomach turn into gnawing pain. You have felt more and more sick the longer you traveled, the dryness in your mouth and throat unbearable. Your head is pounding.",
+
+"You've long since run out of water.",
+
+"Those berries were poisonous—deadly nightshade. You were stupid enough to not check.",
+
+"You must make it to Heavensborough. They will save you.",
+
+"Pushing through the pain spreading across your entire body, you keep your pace. Heavensborough is near. The rising sun tells you that you will arrive soon.",
+
+"Your vision blackens and you stumble, almost falling to the ground. The edges of Heavenborough appear in what remains of your vision. The village almost seems to glow, beckoning for you. Gates of heaven, indeed.",
+
+"You hear the chatter and bottle clinking of a party all around you, see the lights of a festival blinking in and out. You're passing by open and closed doors, calling for help. They all run to you, startled at your arrival.",
+
+"But this time, when you stumble, you fall. You lie at the outskirts of Heavensborough and there is no party, no festival.",
+
+"No people coming to help.",
+
+"Except one, who is running over to you in a state of panic. You can barely keep your eyes open enough to see their face.",
+
+"A man, surrounded by a halo of light. You can not understand what he is saying. Everything is a blur.",
+
+"Before you finally pass out, you can faintly hear the hum of your mother singing you to sleep."
+],
+"a1p6":
+[
+"You startle awake in a soft bed, surrounded by homely walls.",
+
+"Your mother is long-dead. You have already forgotten her voice.",
+
+"???:\nAwake now? You got lucky, you know.",
+
+"You startle again to see a woman at your bedside.",
+
+"Woman:\nYou only ate a few of those berries.",
+
+"She hands you a wooden cup filled with water. You drink it down hastily. It feels like you haven't had water in days.",
+
+"Woman:\nWe were afraid you were in a coma. It's been three days since we found you.",
+
+"Oh. It has been days.",
+
+"The woman has a startling resemblance to the man that found you. Even in your poisoned state, you were able to remember his face."
+],
+"a1d1":
+[
+"Speak with the old man",
+
+"Speak with the elf",
+
+"Speak with the guildmaster"
+],
+"a1d2":
+[
+"No reason to hit me either.",
+
+"Sorry, I just wanted to talk.",
+
+"Hit him back"
+],
+"a1d3":
+[
+"Any good quests around here?",
+
+"Know where to find shelter for the night?",
+
+"Just wanted some conversation, if you'll indulge me."
+],
+"a1d4":
+[
+"Looks like I'll be that 'someone'.",
+
+"Don't worry, I'll take it.",
+
+"What's it to you?"
+],
+"a1d5":
+[
+"Looks like I'll be that 'someone'.",
+
+"The house is mine after?",
+
+"Slaving away?"
+],
+"a1d6":
+[
+"Thank you for saving me. I really thought it was the end.",
+
+"Your brother's a real life-saver."
+],
+"a1d7":
+[
+"Sorry, I don't remember it very clearly. I probably hallucinated it.",
+
+"Disregard that, my memory is spotty. How can I ever repay you?",
+
+"How could it have been you? It was someone else—someone who looked like you."
+],
+"d2b1":
+[
+"Old Man:\nThen we're even.",
+
+"Old Man:\nWhat do you want to know?"
+],
+"d2b2":
+[
+"Old Man:\nThe absolute gall of you…",
+
+"Old Man:\nWhat do you want to know?"
+],
+"d2b3":
+[
+"In a blink, you snatch up his walking cane and whack his face with a loud smack.",
+
+"Old Man:\nYou fu—",
+
+"Throwing down his cane, you ignore him in favor of stomping to the questboard and taking the first one you can reach. It's easy, given that there is only one quest.",
+
+"As you hurry out the guild, into the depths of midnight, you hear the faint cursings of the old man.",
+
+"Old Man:\n—hear that song too!",
+
+"As you slow down your steps, you begin to read the quest. The parchment is crumbling at the edges. 'Now Hiring: Helper' is printed at the top in fading black ink.",
+
+"'We're looking for strong hands and a friendly face to help out our village: Heavensborough! It takes a team to get all of our farms, markets, and homes running. With some extra help, we'll be able to survive the winter, no problem. Housing and meals will be provided.",
+
+"Tasks may include: chopping firewood, harvesting crops, tilling farmland, delivering packages to homes, home cleaning, and hunting.",
+
+"Reward: the house you use during your stay at Heavenborough.'",
+
+"It almost seems too good to be true. Maybe the grass really is greener in the countryside.",
+
+"There's a map to Heavensborough on the other side of the parchment. It takes only a small moment to memorize the route there. It's in almost a straight line.",
+
+"You look up at the sky to see the moon directly above. It's midnight.",
+
+"The trek to Heavensborough will take until sunrise, but it will be worth it. You will finally have a safe haven to settle at. Your life as a mercenary might finally be over.",
+
+"With a light heart, you start your journey to Heavensborough."
+],
+"d3b1":
+"Old Man:\nOnly the one."
+,
+"d3b2":
+"Old Man:\nIf you don't mind slaving for a free house, take that."
+,
+"d3b3":
+"Old Man:\nJust take that and go."
+,
+"d4b1":
+"Old Man:\nI doubt you'll be anyone."
+,
+"d4b2":
+"Old Man:It's far too late for worry."
+,
+"d4b3":
+"Old Man:\nDidn't end up losing my hearing in my old age. It's getting harder to ignore."
+,
+"d5b1":
+"Old Man:\nI doubt you'll be anyone."
+,
+"d5b2":
+"Old Man:\nPray to Lady Luck that it will be."
+,
+"d5b3":
+"Old Man:\nFor a bunch of country nobodies who farm potatoes and shovel horse shit. Everybody knows everybody."
+,
+"d6b1":
+[
+"Woman:\nOf course! When I saw you laying there, I couldn't just leave you.",
+
+"Player:\nThank you, truly. How can I repay you?.",
+
+"The woman's face softens; a smile on her lips.",
+
+"Woman:\nSeeing as you accepted our request for help, you'll be doing a lot of repaying in these parts.",
+
+"She extends a hand out.",
+
+"Woman:\nI'm Francesca. Welcome to Heavensborough.",
+
+"You take Francesca's hand in a firm handshake, and mirror her smile."
+],
+"d6b2":
+[
+"She looks confused at your words.",
+
+"Woman:\nBrother? What do you mean?",
+
+"Player:\nThe man who found me. Was he your brother? You two look a great deal alike.",
+
+"The woman seems at a loss for words.",
+
+"Woman:\nWho are you talking about? I was the one who found you. You're in my home.",
+
+"You look at her, also confused. Another nightshade hallucination?"
+],
+"d7b1":
+[
+"The woman immediately softens her face, a smile on her lips.",
+
+"Woman:\nWell, now that makes more sense.",
+
+"She extends a hand out.",
+
+"Woman:\nI'm Francesca. Welcome to Heavensborough.",
+
+"You take Francesca's hand in a firm handshake, and mirror her smile."
+],
+"d7b2":
+[
+"The woman shakes her head, a smile on her lips.",
+
+"Woman:\nIf you say so, then. Seeing as you accepted our request for help, you'll be doing a lot of repaying in these parts.",
+
+"She extends a hand out.",
+
+"Woman:\nI'm Francesca. Welcome to Heavensborough.",
+
+"You take Francesca's hand in a firm handshake, and mirror her smile."
+],
+"d7b3":
+[
+"The woman's face softens in understanding.",
+
+"Woman:\nWhat a dangerous thing nightshade is. It made you see someone else that night.",
+
+"That memory of a man running to you; his horrified face. The lull of a song before he faded away.",
+
+"You should stay away from berries from now on.",
+
+"Player:\nYou're right. Sorry, I didn't mean to accuse you of anything.",
+
+"A smile forms on her lips.",
+
+"Woman:\nIt's alright. I'm Francesca, by the way.",
+
+"She extends her hand out.",
+
+"Francesca:\nWelcome to Heavensborough.",
+
+"You take her hand in a firm handshake and mirror her smile."
+]
+}
