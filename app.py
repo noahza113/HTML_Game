@@ -44,13 +44,19 @@ def roll_d20(modifier=0, dc=10):
 
 @app.route("/")
 def index():
+    return render_template("index.html")
+
+@app.route("/story")
+def story():
     if "game_state" not in session:
         init_game_state()
 
     state = session["game_state"]
     scenes = PLAYBOOK.get("scenes", {})
+    page = 0
     scene_id = state.get("current_scene_id", "a1p1")
-    scene = scenes.get(scene_id)
+    scene = scenes[scene_id]["text"][0+page]
+    page += 1
 
     if not scene:
         init_game_state()
@@ -59,20 +65,14 @@ def index():
 
     # Filter choices that require a specific inventory item > 0
     available_choices = []
-    for choice in scene.get("choices", []):
+    for choice in scenes.get("choices", []):
         req_item = choice.get("required_item")
         if not req_item or state["playerInv"].get(req_item, 0) > 0:
             available_choices.append(choice)
 
     low_sanity = state["playerStatus"].get("Sanity", 100) < 75
 
-    return render_template(
-        "index.html",
-        scene=scene,
-        choices=available_choices,
-        state=state,
-        low_sanity=low_sanity
-    )
+    return render_template("story.html", scene=scene, choices=available_choices, state=state, low_sanity=low_sanity)
 
 
 @app.route("/choose", methods=["POST"])
