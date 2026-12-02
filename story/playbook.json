@@ -1,11 +1,148 @@
 {
-    "a1p1": {
-        "text": [
-            "The door creaks as you push it open, the dust inside blowing out into the dark woods behind you."
+    "playerStatus": {
+        "Health": 100,
+        "Mana": 200,
+        "Sanity": 100
+    },
+    "playerInv": {
+        "Quest": 1,
+        "Sword": 1,
+        "Tunic": 1,
+        "Leggings": 1
+    },
+    "endings": {
+        "Ending1": 0,
+        "Ending2": 0,
+        "Ending3": 0,
+        "Ending4": 0,
+        "Ending5": 0,
+        "Ending6": 0
+    },
+
+
+
+    "scenes": {
+        "a1p1": {
+            "text": [
+                "The door creaks as you push it open, the dust inside blowing out into the dark woods behind you.",
+                "A hollow, distant groaning follows your back as you enter the local guild. Your body tenses, but you know there is nothing but trees and shadows outside.",
+                "Warm light greets you as you walk farther into the structure. Your view of the room expands to reveal a guild that is barely a guild at all. There is scarcely anything but a few heads and a makeshift reception.",
+                "To your right, a scant fire blazes in a brick hearth, a feeble old man snoring in the nearby rocking chair.",
+                "To your left, a figure sits eerily still at the only table. They are so curled into themselves it's difficult to tell if they're a man or a woman. You can only make out the telltale sign of an elf: pointed ears.",
+                "You can feel the guildmaster's eyes on you. You remember the smile stuck on his face when you walked in — before you looked away to observe the room. He seems friendly.",
+                "Time is ticking. You must take a quest and leave to find shelter.",
+                "But perhaps, one conversation wouldn't hurt. Only one."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Speak with the old man", "next_id": "a1p2" },
+                { "label": "Speak with the elf", "next_id": "a1_elf_placeholder" },
+                { "label": "Speak with the guildmaster", "next_id": "a1_gm_placeholder" }
+            ]
+        },
+
+        "a1p2": {
+            "text": [
+            "The old man's snoring becomes grating as you near his rocking chair. You take a moment to watch the flames flicker against his face before patting his shoulder.",
+            "He does not wake up. You pat him again. He still does not wake up.",
+            "Player: “Hey—”",
+            "You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes. Your face radiates with pain—he just hit you with his walking cane.",
+            "Old Man: “How rude of you to wake me. No fire, no attack, no reason.”"
         ],
         "sanity_change": 0,
+        "health_change": -5,
         "choices": [
-            {"label": "Speak with the old man", "next_id": "a1p2"}
+            { "label": "'No reason to hit me either.'", "next_id": "d2b1"},
+            { "label": "'Sorry, I just wanted to talk.'", "next_id": "d2b2"},
+            { "label": "Hit him back", "next_id": "d2b3"}
         ]
+        },
+
+        "d2b1": {
+            "text": [
+                "Old Man: 'Then we're even. What do you want to know?'"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "'Any good quests around here?'", "next_id": "a1p3"},
+                { "label": "'Know where to find shelter for the night?'", "next_id": "a1p3"},
+                { "label": "'Just wanted some conversation, if you'll indulge me.'", "next_id": "a1p4"}
+            ]
+        },
+
+        "d2b3": {
+            "text": [
+                "In a blink, you snatch up his walking cane and whack his face with a loud smack.",
+                "Old Man: “You fu—”",
+                "Throwing down his cane, you stomp to the questboard and grab the only parchment posted: “Now Hiring: Helper — Heavensborough.”",
+                "As you hurry out into the midnight woods, you hear the faint cursings of the old man behind you: “—hear that song too!”"
+            ],
+            "sanity_change": -10,
+            "health_change": 0,
+            "choices": [
+                { "label": "Start your journey to Heavensborough", "next_id": "heavensborough_road" }
+            ]
+        },
+
+        "a1p3": {
+            "text": [
+                "He gestures to the questboard, indicating the only quest available in this guildhall.",
+                "Old Man: “Every night, I pray that someone finishes it. I can't stand its face anymore.”"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Take the quest and head toward Heavensborough", "next_id": "a1p4" }
+            ]
+        },
+
+        "a1p4": {
+            "text": [
+                "Old Man: “Shove it. Come morning, it'll be like you were never here.”",
+                "You step away to the questboard and pull down the crumbling parchment: “Now Hiring: Helper — Heavensborough! Housing and meals will be provided. Reward: the house you use during your stay.”",
+                "With a light heart, you step out into the midnight air and start your trek to Heavensborough."
+            ],
+            "sanity_change": -5,
+             "health_change": 0,
+             "choices": [
+                { "label": "Continue down the midnight road", "next_id": "heavensborough_road" }
+            ]
+        },
+
+        "a1_elf_placeholder": {
+            "text": [
+                "[Placeholder: Elf conversation branch]"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Return to the center of the guildhall", "next_id": "a1p1"}
+            ]
+        },
+
+        "a1_gm_placeholder": {
+            "text": [
+                "[Placeholder: Guildmaster conversation branch]"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Return to the center of the guildhall", "next_id": "a1p1"}
+            ]
+        },
+
+        "heavensborough_road": {
+            "text": [
+                "Somewhere along the way, you pick shiny black berries off a nearby bush to sate your hunger...",
+                "[Act 1 Checkpoint reached! Next up: the deadly nightshade scene and waking up in Francesca's house.]"
+            ],
+            "sanity_change": -15,
+            "health_change": -20,
+            "choices": [
+                { "label": "Play again from the guildhall", "next_id": "a1p1" }
+            ]
+        }
     }
 }
