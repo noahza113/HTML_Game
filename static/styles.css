@@ -1,0 +1,9 @@
+body {
+    background-color: #141418;
+    color: #e6e2d8;
+    font-family: Georgia, serif;
+    line-height: 1.65;
+    margin: 0;
+    padding: 2rem 1rem;
+    transition: filter 0.4s ease;
+}
