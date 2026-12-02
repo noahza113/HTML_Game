@@ -29,7 +29,7 @@ def init_game_state():
     session["game_state"] = {
         "current_scene_id": "a1p1",
         "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Mana": 200, "Sanity": 100})),
-        "playerInv": copy.deepcopy(PLAYBOOK.get("PlayerInv", {})),
+        "playerInv": copy.deepcopy(PLAYBOOK.get("playerInv", {})),
         "endings": copy.deepcopy(PLAYBOOK.get("endings", {})),
         "last_roll": None
     }
@@ -44,7 +44,19 @@ def roll_d20(modifier=0, dc=10):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    if "game_state" not in session:
+        init_game_state()
+
+    state = session["game_state"]
+    scene = PLAYBOOK.get("scenes", {})
+    choices = scene.get("choices", [])
+
+    return render_template(
+        "index.html",
+        state=state,
+        scene=scene,
+        choices=choices
+        )
 
 @app.route("/story", methods=["GET", "POST"])
 def story():
@@ -107,6 +119,12 @@ def choice():
         # Update health and sanity
         hp_change = next_scene.get("hp_change", 0)
         sanity_change = next_scene.get("sanity_change", 0)
+
+
+@app.route("/reset")
+def reset():
+    session.clear()
+    return redirect(url_for("index"))
         
 
 if __name__ == "__main__":
