@@ -46,17 +46,22 @@ def roll_d20(modifier=0, dc=10):
 def index():
     return render_template("index.html")
 
-@app.route("/story")
+@app.route("/story", methods=["GET", "POST"])
 def story():
     if "game_state" not in session:
         init_game_state()
 
     state = session["game_state"]
     scenes = PLAYBOOK.get("scenes", {})
-    page = 0
+    page = state.get("page", 0)
+
+    if request.method == "POST":
+        page += 1
+        state["page"] = page
+        session["game_state"] = state
+
     scene_id = state.get("current_scene_id", "a1p1")
-    scene = scenes[scene_id]["text"][0+page]
-    page += 1
+    scene = scenes[scene_id]["text"][page]
 
     if not scene:
         init_game_state()
