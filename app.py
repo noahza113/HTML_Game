@@ -22,7 +22,7 @@ def load_playbook():
 
 
 PLAYBOOK = load_playbook()
-
+page = 0
 
 def init_game_state():
     # Initializes a fresh player session from playbook defaults
@@ -48,12 +48,12 @@ def index():
 
 @app.route("/story", methods=["GET", "POST"])
 def story():
+    global page
     if "game_state" not in session:
         init_game_state()
 
     state = session["game_state"]
     scenes = PLAYBOOK.get("scenes", {})
-    page = state.get("page", 0)
 
     if request.method == "POST":
         page += 1
@@ -76,8 +76,13 @@ def story():
             available_choices.append(choice)
 
     low_sanity = state["playerStatus"].get("Sanity", 100) < 75
+    health = state["playerStatus"].get("Health", 100)
+    sanity = state["playerStatus"].get("Sanity", 100)
 
-    return render_template("story.html", scene=scene, choices=available_choices, state=state, low_sanity=low_sanity)
+    if len(scenes[scene_id]["text"] < page):
+        return render_template("story.html", scene=scene, health=health, sanity=sanity, state=state, low_sanity=low_sanity)
+    else:
+        return render_template("choose.html")
 
 
 @app.route("/choose", methods=["POST"])
