@@ -107,6 +107,12 @@ def choice():
         # Update health and sanity
         hp_change = next_scene.get("hp_change", 0)
         sanity_change = next_scene.get("sanity_change", 0)
+
+
+@app.route("/reset")
+def reset():
+    session.clear()
+    return redirect(url_for("index"))
         
 
 if __name__ == "__main__":
