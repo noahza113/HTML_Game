@@ -1,7 +1,6 @@
 {
     "playerStatus": {
         "Health": 100,
-        "Mana": 200,
         "Sanity": 100
     },
     "playerInv": {

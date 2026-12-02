@@ -28,7 +28,7 @@ def init_game_state():
     # Initializes a fresh player session from playbook defaults
     session["game_state"] = {
         "current_scene_id": "a1p1",
-        "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Mana": 200, "Sanity": 100})),
+        "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Sanity": 100})),
         "playerInv": copy.deepcopy(PLAYBOOK.get("PlayerInv", {})),
         "endings": copy.deepcopy(PLAYBOOK.get("endings", {})),
         "last_roll": None
