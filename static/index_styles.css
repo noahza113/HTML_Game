@@ -1,25 +1,45 @@
 body {
-    min-height: 100vh;
+    min-height: 50vh;
     display: grid;
-    place-items: center;
-    text-align: center;
-    background-image:url("");
+    place-items: left;
+    text-align: left;
+    margin: 50px;
+    background-image:url("https://images.presentationgo.com/2025/07/dark-brushes-background-texture.jpg");
     background-size:cover;
     background-repeat:no-repeat;
     }
 
+
 h1 {
-    font-size: 80px;
+    font-size: 110px;
+    color:#EECF6D;
     padding:20px;
-    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-family:"Monotype Corsiva", "Apple Chancery", "ITC Zapf Chancery", "URW Chancery L", cursive;
     }
 
+
 p {
-    font-size: 30px;
-    border-style:solid;
-    border-width:3px;
-    border-radius: 5px;
-    padding:15px;
-    margin: 20px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 45px;
+    color:#FFEEDD;
+    display:inline-block;
+    padding:5px;
+    margin: 17px;
+    font-family: "Tahoma";
     }
+    
+.text-color {
+    color:#FFEEDD;
+    text-decoration: none;
+}
+
+
+a {
+    color:#FFEEDD;
+    text-decoration: none;
+}
+
+
+a:hover {
+    color:#D5AC4E;
+    text-decoration: none;
+}

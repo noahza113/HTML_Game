@@ -22,7 +22,7 @@ def load_playbook():
 
 
 PLAYBOOK = load_playbook()
-
+page = 0
 
 def init_game_state():
     # Initializes a fresh player session from playbook defaults
@@ -44,13 +44,28 @@ def roll_d20(modifier=0, dc=10):
 
 @app.route("/")
 def index():
+    return render_template("index.html")
+
+@app.route("/story", methods=["GET", "POST"])
+def story():
+    global page
     if "game_state" not in session:
         init_game_state()
 
     state = session["game_state"]
     scenes = PLAYBOOK.get("scenes", {})
+
+    if request.method == "POST":
+        page += 1
+        state["page"] = page
+        session["game_state"] = state
+
     scene_id = state.get("current_scene_id", "a1p1")
-    scene = scenes.get(scene_id)
+
+    if len(scenes[scene_id]["text"]) > page:
+        scene = scenes[scene_id]["text"][page]
+    else:
+        return render_template("choice.html")
 
     if not scene:
         init_game_state()
@@ -59,24 +74,23 @@ def index():
 
     # Filter choices that require a specific inventory item > 0
     available_choices = []
-    for choice in scene.get("choices", []):
+    for choice in scenes.get("choices", []):
         req_item = choice.get("required_item")
         if not req_item or state["playerInv"].get(req_item, 0) > 0:
             available_choices.append(choice)
 
     low_sanity = state["playerStatus"].get("Sanity", 100) < 75
+    health = state["playerStatus"].get("Health", 100)
+    sanity = state["playerStatus"].get("Sanity", 100)
 
-    return render_template(
-        "index.html",
-        scene=scene,
-        choices=available_choices,
-        state=state,
-        low_sanity=low_sanity
-    )
+    if len(scenes[scene_id]["text"]) > page:
+        return render_template("story.html", scene=scene, health=health, sanity=sanity, state=state, low_sanity=low_sanity)
+    else:
+        return render_template("choice.html")
 
 
-@app.route("/choose", methods=["POST"])
-def choose():
+@app.route("/choice", methods=["POST"])
+def choice():
     if "game_state" not in session:
         return redirect(url_for("index"))
 
