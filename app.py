@@ -61,7 +61,11 @@ def story():
         session["game_state"] = state
 
     scene_id = state.get("current_scene_id", "a1p1")
-    scene = scenes[scene_id]["text"][page]
+
+    if len(scenes[scene_id]["text"]) > page:
+        scene = scenes[scene_id]["text"][page]
+    else:
+        return render_template("choice.html")
 
     if not scene:
         init_game_state()
@@ -79,14 +83,14 @@ def story():
     health = state["playerStatus"].get("Health", 100)
     sanity = state["playerStatus"].get("Sanity", 100)
 
-    if len(scenes[scene_id]["text"] < page):
+    if len(scenes[scene_id]["text"]) > page:
         return render_template("story.html", scene=scene, health=health, sanity=sanity, state=state, low_sanity=low_sanity)
     else:
-        return render_template("choose.html")
+        return render_template("choice.html")
 
 
-@app.route("/choose", methods=["POST"])
-def choose():
+@app.route("/choice", methods=["POST"])
+def choice():
     if "game_state" not in session:
         return redirect(url_for("index"))
 
