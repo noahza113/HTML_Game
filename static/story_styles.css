@@ -7,20 +7,9 @@ body {
     background-size: cover;
 }
 
-h1 {
-    text-align: right;
-    word-spacing: 7px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-weight: normal;
-    font-size: 28px;
-    border-bottom: 3px solid black;
-    margin-top: 10px;
-    padding-bottom: 20px;
-    padding-right: 10px;
-}
 
 form {
-    text-align: left;
+    text-align: center;
     font-family: "Georgia";
     font-weight: normal;
     font-size: 25px;
@@ -28,13 +17,13 @@ form {
     background-color: white;
     border-style: solid;
     border-color: black;
-    padding: 15px;
-    padding-bottom: 25px;
+    padding: 8px;
+    padding-bottom: 16px;
 }
 
 
 button {
-    font-size: 25px;
+    font-size: 30px;
     margin: 5px;
     background-color:#FFEEDD;
     border-style: solid;

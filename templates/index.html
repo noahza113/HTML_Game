@@ -1,19 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset ="UTF-8">
     <title>Welcome to Heavensborough</title>
-    <link rel="stylesheet" href="index_styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index_styles.css') }}">
   </head>
   <body>
-    <div>
-        <h1>Welcome to <br> Heavensborough</h1>
-        <p>
-            <a href="{{ url_for('story') }}">New Game</a>
-        </p>
-        <br>
-        <p>
-            <a href="{{ url_for('story') }}">Load Game</a>
-        </p>
-    </div>
+    <main class="container">
+      <header>
+          <h1>Welcome to Heavensborough</h1>
+          <div id="stats-bar">
+            <span><strong>Health:</strong> {{ state.playerStatus.Health }}</span>
+            <span><strong>Mana:</strong> {{ state.playerStatus.Mana }}</span>
+            <span><strong>Sanity:</strong> {{ state.playerStatus.Sanity }}</span>
+          </div>
+          <div id="inventory-bar">
+            <strong>Inventory:</strong>
+            {% for item, count in state.playerInv.items() %}
+              {% if count > 0 %}
+                <span class="inv-tag">{{ item }} ({{ count }})</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </header>
+
+        <section id=""story-text">
+          {% for paragraph in scene.text %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </section>
+
+        <form id="choices" action="{{ url_for('choice') }}" method="POST">
+          {% for choice in choices %}
+            <button type="submit" name="next_id" value="{{ choice.next_id }}">
+              {{ choice.label }}
+            </button>
+          {% endfor %}
+        </form>
+
+        <footer>
+          <a href="/reset">New Game</a>
+        </footer>
+      </main>
   </body>
 </html>
