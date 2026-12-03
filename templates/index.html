@@ -30,7 +30,7 @@
           {% endfor %}
         </section>
 
-        <form id="choices" action="/choice" method="POST">
+        <form id="choices" action="{{ url_for('choice') }}" method="POST">
           {% for choice in choices %}
             <button type="submit" name="next_id" value="{{ choice.next_id }}">
               {{ choice.label }}
