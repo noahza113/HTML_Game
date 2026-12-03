@@ -45,38 +45,52 @@
             "text": [
             "The old man's snoring becomes grating as you near his rocking chair. You take a moment to watch the flames flicker against his face before patting his shoulder.",
             "He does not wake up. You pat him again. He still does not wake up.",
-            "Player: “Hey—”",
+            "Player: “\"Hey—\"",
             "You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes. Your face radiates with pain—he just hit you with his walking cane.",
             "Old Man: “How rude of you to wake me. No fire, no attack, no reason.”"
         ],
         "sanity_change": 0,
         "health_change": -5,
         "choices": [
-            { "label": "'No reason to hit me either.'", "next_id": "d2b1"},
-            { "label": "'Sorry, I just wanted to talk.'", "next_id": "d2b2"},
+            { "label": "\"No reason to hit me either.\"", "next_id": "d2b1"},
+            { "label": "\"Sorry, I just wanted to talk.\"", "next_id": "d2b2"},
             { "label": "Hit him back", "next_id": "d2b3"}
         ]
         },
 
         "d2b1": {
             "text": [
-                "Old Man: 'Then we're even. What do you want to know?'"
+                "Old Man:\n\"Then we're even. What do you want to know?\""
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "'Any good quests around here?'", "next_id": "a1p3"},
-                { "label": "'Know where to find shelter for the night?'", "next_id": "a1p3"},
-                { "label": "'Just wanted some conversation, if you'll indulge me.'", "next_id": "a1p4"}
+                { "label": "\"Any good quests around here?\"", "next_id": "a1p3"},
+                { "label": "\"Know where to find shelter for the night?\"", "next_id": "a1p3"},
+                { "label": "\"Just wanted some conversation, if you'll indulge me.\"", "next_id": "a1p4"}
+            ]
+        },
+
+        "d2b2": {
+            "text": [
+                "Old Man:\n\"The absolute gall of you…\"",
+                "Old Man:\n\"What do you want to know?\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "\"Any good quests around here?\"", "next_id": "a1p3"},
+                { "label": "\"Know where to find shelter for the night?\"", "next_id": "a1p3"},
+                { "label": "\"Just wanted some conversation, if you'll indulge me.\"", "next_id": "a1p4"}
             ]
         },
 
         "d2b3": {
             "text": [
                 "In a blink, you snatch up his walking cane and whack his face with a loud smack.",
-                "Old Man: “You fu—”",
-                "Throwing down his cane, you stomp to the questboard and grab the only parchment posted: “Now Hiring: Helper — Heavensborough.”",
-                "As you hurry out into the midnight woods, you hear the faint cursings of the old man behind you: “—hear that song too!”"
+                "Old Man:\n\"You fu—\"",
+                "Throwing down his cane, you stomp to the questboard and grab the only parchment posted: \"Now Hiring: Helper — Heavensborough.\"",
+                "As you hurry out into the midnight woods, you hear the faint cursings of the old man behind you: \"—hear that song too!\""
             ],
             "sanity_change": -10,
             "health_change": 0,
@@ -88,7 +102,7 @@
         "a1p3": {
             "text": [
                 "He gestures to the questboard, indicating the only quest available in this guildhall.",
-                "Old Man: “Every night, I pray that someone finishes it. I can't stand its face anymore.”"
+                "Old Man:\n\"Every night, I pray that someone finishes it. I can't stand its face anymore.\""
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -99,7 +113,7 @@
 
         "a1p4": {
             "text": [
-                "Old Man: “Shove it. Come morning, it'll be like you were never here.”",
+                "Old Man:\n\"Shove it. Come morning, it'll be like you were never here.\"",
                 "You step away to the questboard and pull down the crumbling parchment: “Now Hiring: Helper — Heavensborough! Housing and meals will be provided. Reward: the house you use during your stay.”",
                 "With a light heart, you step out into the midnight air and start your trek to Heavensborough."
             ],

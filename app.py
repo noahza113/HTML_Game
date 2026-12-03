@@ -49,54 +49,33 @@ def index():
     if "game_state" not in session:
         init_game_state()
 
-    state = session["game_state"]
-    scenes = PLAYBOOK.get("scenes", {})
-    scene = scenes.get(state["current_scene_id"])
-
-    if scene is None:
-        return "Current scene not found", 500
-
-    choices = [
-        choice for choice in scene.get("choices", [])
-        if not choice.get("required_item") or state["playerInv"].get(choice["required_item"], 0) > 0
-    ]
-
-    return render_template(
-        "index.html",
-        state=state,
-        scene=scene,
-        choices=choices
-        )
+    return render_template("index.html")
 
 @app.route("/story", methods=["GET", "POST"])
 def story():
-    global page
     if "game_state" not in session:
         init_game_state()
 
     state = session["game_state"]
     scenes = PLAYBOOK.get("scenes", {})
 
-    if request.method == "POST":
-        page += 1
-        state["page"] = page
+    if request.method == "POST" and request.form.get("page_next") == "page_next":
+        state["page"] = state.get("page", 0) + 1
         session["game_state"] = state
+        return redirect(url_for("story"))
 
     scene_id = state.get("current_scene_id", "a1p1")
+    current_scene = scenes.get(scene_id)
+    if current_scene is None:
+        return "Current scene not found", 500
 
-    if len(scenes[scene_id]["text"]) > page:
-        scene = scenes[scene_id]["text"][page]
-    else:
-        return render_template("choice.html")
-
-    if not scene:
-        init_game_state()
-        state = session["game_state"]
-        scene = scenes.get("a1p1", {"text": ["Story file missing."], "choices": []})
+    text_lines = current_scene.get("text", [])
+    page = state.get("page", 0)
+    scene = text_lines[page] if page < len(text_lines) else None
 
     # Filter choices that require a specific inventory item > 0
     available_choices = []
-    for choice in scenes.get("choices", []):
+    for choice in current_scene.get("choices", []):
         req_item = choice.get("required_item")
         if not req_item or state["playerInv"].get(req_item, 0) > 0:
             available_choices.append(choice)
@@ -105,10 +84,15 @@ def story():
     health = state["playerStatus"].get("Health", 100)
     sanity = state["playerStatus"].get("Sanity", 100)
 
-    if len(scenes[scene_id]["text"]) > page:
-        return render_template("story.html", scene=scene, health=health, sanity=sanity, state=state, low_sanity=low_sanity)
-    else:
-        return render_template("choice.html")
+    return render_template(
+        "story.html",
+        scene=scene,
+        choices=available_choices if scene is None else [],
+        health=health,
+        sanity=sanity,
+        state=state,
+        low_sanity=low_sanity,
+    )
 
 
 @app.route("/choice", methods=["POST"])
@@ -135,11 +119,12 @@ def choice():
 
     next_scene = scenes[next_id]
     state["current_scene_id"] = next_id
+    state["page"] = 0
     state["playerStatus"]["Health"] += next_scene.get("health_change", 0)
     state["playerStatus"]["Sanity"] += next_scene.get("sanity_change", 0)
 
     session["game_state"] = state
-    return redirect(url_for("index"))
+    return redirect(url_for("story"))
 
 
 @app.route("/reset")
