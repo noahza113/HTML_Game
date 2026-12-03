@@ -48,8 +48,16 @@ def index():
         init_game_state()
 
     state = session["game_state"]
-    scene = PLAYBOOK.get("scenes", {})
-    choices = scene.get("choices", [])
+    scenes = PLAYBOOK.get("scenes", {})
+    scene = scenes.get(state["current_scene_id"])
+
+    if scene is None:
+        return "Current scene not found", 500
+
+    choices = [
+        choice for choice in scene.get("choices", [])
+        if not choice.get("required_item") or state["playerInv"].get(choice["required_item"], 0) > 0
+    ]
 
     return render_template(
         "index.html",
@@ -108,17 +116,28 @@ def choice():
 
     state = session["game_state"]
     scenes = PLAYBOOK.get("scenes", {})
-    current_scene = scenes.get(state["current_scene_id"], {})
+    current_scene = scenes.get(state["current_scene_id"])
+
+    if current_scene is None:
+        return "Current scene not found", 500
+    
     next_id = request.form.get("next_id")
+    eligible_choices = [
+        choice for choice in current_scene.get("choices", [])
+        if not choice.get("required_item") or state["playerInv"].get(choice["required_item"], 0) > 0
+    ]
+    selected = next((choice for choice in eligible_choices if choice.get("next_id") == next_id), None,)
 
-    valid_choices = {c["next_id"]: c for c in current_scene.get("choices", [])}
-    if next_id in valid_choices and next_id in scenes:
-        next_scene = scenes[next_id]
-        state["current_scene_id"] = next_id
+    if selected is None or next_id not in scenes:
+        return "Invalid choice", 400
 
-        # Update health and sanity
-        hp_change = next_scene.get("hp_change", 0)
-        sanity_change = next_scene.get("sanity_change", 0)
+    next_scene = scenes[next_id]
+    state["current_scene_id"] = next_id
+    state["playerStatus"]["Health"] += next_scene.get("health_change", 0)
+    state["playerStatus"]["Sanity"] += next_scene.get("sanity_change", 0)
+
+    session["game_state"] = state
+    return redirect(url_for("index"))
 
 
 @app.route("/reset")
