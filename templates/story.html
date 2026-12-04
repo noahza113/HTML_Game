@@ -25,6 +25,18 @@
               {% endif %}
             {% endfor %}
           </div>
+          {% if roll_result and roll_outcome %}
+            <div class="roll-badge {{ 'success' if roll_outcome == 'SUCCESS' else 'failure' }}"
+                 role="status">
+              <strong>d20 Roll:</strong>
+              {{ roll_result.roll }}
+              {% if roll_result.modifier %}
+                {{ "+" if roll_result.modifier > 0 else "" }}{{ roll_result.modifier }}
+                = {{ roll_result.total }}
+              {% endif %}
+              vs DC {{ roll_result.dc }} — {{ roll_outcome }}
+            </div>
+          {% endif %}
         </header>
       
         
