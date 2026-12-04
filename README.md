@@ -1,1 +1,1 @@
-This is a small Flask web app for a text, choice-based story game.
+This is a Flask web app for a text, choice-based story game.
