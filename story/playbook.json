@@ -25,7 +25,7 @@
                 "Warm light greets you as you walk farther into the structure. Your view of the room expands to reveal a guild that is barely a guild at all.",
                 "To your right, a scant fire blazes in a brick hearth, a feeble old man snoring in the nearby rocking chair.",
                 "To your left, a figure sits eerily still at the only table. They are so curled into themselves it's difficult to tell if they're a man or a woman. You can only make out the telltale sign of an elf: pointed ears.",
-                "As you walk further into the guild, you notice a dwarf ranting furiously to the receptionist. It’s difficult to make out any words.",
+                "As you walk further into the guild, you notice a dwarf ranting furiously to the receptionist. It's difficult to make out any words.",
                 "Time is ticking. You must take a quest and leave to find shelter.",
                 "But perhaps, one conversation wouldn't hurt. Only one."
             ],
@@ -244,7 +244,7 @@
             "text": [
                 "You approach the front desk, keeping your steps quiet so as to not alert the angry dwarf. The receptionist spots you quickly, however. There is resignation in their eyes.",
                 "As you draw closer, you can make out a few words. Before you can begin comprehending them, the dwarf suddenly spins around.",
-                "Dwarf: \"Aye, you daft or somethin’? Got wax in your ears? You keep flapping your flabby mouth, but nothin’ is making sense.\""
+                "Dwarf: \"Aye, you daft or somethin'? Got wax in your ears? You keep flapping your flabby mouth, but nothin' is making sense.\""
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -277,9 +277,9 @@
         "dwarf_win": {
             "text": [
                 "The dwarf charges, swinging wide. You duck beneath his arm, throwing him off balance, and land one clean punch. He staggers back, clutching his nose as the receptionist rushes between you.",
-                "Receptionist: \"Enough! I will not tolerate fighting in this guild. Bramwell, I will speak to you later, but I’d worry about your nose first. The apothecary’s gonna have a fun time with that.\"",
+                "Receptionist: \"Enough! I will not tolerate fighting in this guild. Bramwell, I will speak to you later, but I'd worry about your nose first. The apothecary’s gonna have a fun time with that.\"",
                 "The dwarf does not respond and slowly stumbles outside, mumbling something you do not understand.",
-                "Receptionist: \"Now, I assume you’re here for a quest. Please take one and leave. There’s been too much trouble lately for my taste.\"",
+                "Receptionist: \"Now, I assume you're here for a quest. Please take one and leave. There's been too much trouble lately for my taste.\"",
                 "You give them a mock salute before walking over to the quest board."
             ],
             "sanity_change": -5,
