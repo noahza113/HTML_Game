@@ -70,6 +70,13 @@ def story():
         return "Current scene not found", 500
 
     text_lines = current_scene.get("text", [])
+    if scene_id in ("dwarf_win", "dwarf_loss") and state.get("last_roll"):
+        roll_result = state["last_roll"]
+        outcome = "You win the fight." if roll_result["passed"] else "You lose the fight."
+        text_lines = [
+            f"You rolled {roll_result['total']} on the d20. {outcome}",
+            *text_lines,
+        ]
     page = state.get("page", 0)
     scene = text_lines[page] if page < len(text_lines) else None
 
@@ -87,6 +94,7 @@ def story():
     return render_template(
         "story.html",
         scene=scene,
+        is_terminal=scene_id == "end_demo",
         choices=available_choices if scene is None else [],
         health=health,
         sanity=sanity,
@@ -117,6 +125,12 @@ def choice():
     if selected is None or next_id not in scenes:
         return "Invalid choice", 400
 
+    if next_id == "dwarf_roll":
+        roll_result = roll_d20(dc=11)
+        state["last_roll"] = roll_result
+        next_id = "dwarf_win" if roll_result["passed"] else "dwarf_loss"
+
+    state["last_roll"] = state.get("last_roll") if next_id not in ("dwarf_win", "dwarf_loss") else state["last_roll"]
     next_scene = scenes[next_id]
     state["current_scene_id"] = next_id
     state["page"] = 0

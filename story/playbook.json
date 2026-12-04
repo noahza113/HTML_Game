@@ -17,145 +17,435 @@
         "Ending5": 0,
         "Ending6": 0
     },
-
-
-
     "scenes": {
         "a1p1": {
             "text": [
                 "The door creaks as you push it open, the dust inside blowing out into the dark woods behind you.",
-                "A hollow, distant groaning follows your back as you enter the local guild. Your body tenses, but you know there is nothing but trees and shadows outside.",
-                "Warm light greets you as you walk farther into the structure. Your view of the room expands to reveal a guild that is barely a guild at all. There is scarcely anything but a few heads and a makeshift reception.",
+                "A hollow, distant groaning follows your back as you enter the local guild. Your body tenses, but you know there is nothing but trees and shadow outside.",
+                "Warm light greets you as you walk farther into the structure. Your view of the room expands to reveal a guild that is barely a guild at all.",
                 "To your right, a scant fire blazes in a brick hearth, a feeble old man snoring in the nearby rocking chair.",
                 "To your left, a figure sits eerily still at the only table. They are so curled into themselves it's difficult to tell if they're a man or a woman. You can only make out the telltale sign of an elf: pointed ears.",
-                "You can feel the guildmaster's eyes on you. You remember the smile stuck on his face when you walked in — before you looked away to observe the room. He seems friendly.",
+                "At the front desk, a dwarf speaks to the receptionist about something you can't quite understand.",
                 "Time is ticking. You must take a quest and leave to find shelter.",
                 "But perhaps, one conversation wouldn't hurt. Only one."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Speak with the old man", "next_id": "a1p2" },
-                { "label": "Speak with the elf", "next_id": "a1_elf_placeholder" },
-                { "label": "Speak with the guildmaster", "next_id": "a1_gm_placeholder" }
+                { "label": "Speak with the old man", "next_id": "a1_old_man" },
+                { "label": "Speak with the elf", "next_id": "a1_elf" },
+                { "label": "Speak with the dwarf", "next_id": "a1_dwarf" }
             ]
         },
-
-        "a1p2": {
+        "a1_old_man": {
             "text": [
-            "The old man's snoring becomes grating as you near his rocking chair. You take a moment to watch the flames flicker against his face before patting his shoulder.",
-            "He does not wake up. You pat him again. He still does not wake up.",
-            "Player: “\"Hey—\"",
-            "You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes. Your face radiates with pain—he just hit you with his walking cane.",
-            "Old Man: “How rude of you to wake me. No fire, no attack, no reason.”"
-        ],
-        "sanity_change": 0,
-        "health_change": -5,
-        "choices": [
-            { "label": "\"No reason to hit me either.\"", "next_id": "d2b1"},
-            { "label": "\"Sorry, I just wanted to talk.\"", "next_id": "d2b2"},
-            { "label": "Hit him back", "next_id": "d2b3"}
-        ]
+                "The old man's snoring becomes grating as you near his rocking chair.",
+                "You take a moment to watch the flames flicker against his face before patting his shoulder. He does not wake up.",
+                "You pat him again. He still does not wake up.",
+                "Player: \"Hey—\"",
+                "You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes.",
+                "Your face radiates with pain, your skin stinging and pulsing with heat.",
+                "The old man places down a walking cane beside him; the cane that he just hit you with.",
+                "Old Man: \"How rude of you to wake me. No fire, no attack, no reason.\""
+            ],
+            "sanity_change": 0,
+            "health_change": -5,
+            "choices": [
+                { "label": "\"No reason to hit me either.\"", "next_id": "old_reaction_even" },
+                { "label": "\"Sorry, I just wanted to talk.\"", "next_id": "old_reaction_apology" },
+                { "label": "Hit him back", "next_id": "old_hit_back" }
+            ]
         },
-
-        "d2b1": {
+        "old_reaction_even": {
             "text": [
-                "Old Man:\n\"Then we're even. What do you want to know?\""
+                "Old Man: \"Then we're even.\"",
+                "Old Man: \"What do you want to know?\""
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "\"Any good quests around here?\"", "next_id": "a1p3"},
-                { "label": "\"Know where to find shelter for the night?\"", "next_id": "a1p3"},
-                { "label": "\"Just wanted some conversation, if you'll indulge me.\"", "next_id": "a1p4"}
+                { "label": "\"Any good quests around here?\"", "next_id": "old_quests" },
+                { "label": "\"Know where to find shelter for the night?\"", "next_id": "old_shelter" },
+                { "label": "\"Just wanted some conversation, if you'll indulge me.\"", "next_id": "old_conversation" }
             ]
         },
-
-        "d2b2": {
+        "old_reaction_apology": {
             "text": [
-                "Old Man:\n\"The absolute gall of you…\"",
-                "Old Man:\n\"What do you want to know?\""
+                "Old Man: \"The absolute gall of you…\"",
+                "Old Man: \"What do you want to know?\""
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "\"Any good quests around here?\"", "next_id": "a1p3"},
-                { "label": "\"Know where to find shelter for the night?\"", "next_id": "a1p3"},
-                { "label": "\"Just wanted some conversation, if you'll indulge me.\"", "next_id": "a1p4"}
+                { "label": "\"Any good quests around here?\"", "next_id": "old_quests" },
+                { "label": "\"Know where to find shelter for the night?\"", "next_id": "old_shelter" },
+                { "label": "\"Just wanted some conversation, if you'll indulge me.\"", "next_id": "old_conversation" }
             ]
         },
-
-        "d2b3": {
+        "old_hit_back": {
             "text": [
                 "In a blink, you snatch up his walking cane and whack his face with a loud smack.",
-                "Old Man:\n\"You fu—\"",
-                "Throwing down his cane, you stomp to the questboard and grab the only parchment posted: \"Now Hiring: Helper — Heavensborough.\"",
-                "As you hurry out into the midnight woods, you hear the faint cursings of the old man behind you: \"—hear that song too!\""
+                "Old Man: \"You fu—\"",
+                "Throwing down his cane, you ignore him in favor of stomping to the questboard.",
+                "As you hurry out the guild, into the depths of midnight, you hear the old man's faint cursings.",
+                "Old Man: \"—hear that song too!\""
             ],
             "sanity_change": -10,
             "health_change": 0,
             "choices": [
-                { "label": "Start your journey to Heavensborough", "next_id": "heavensborough_road" }
+                { "label": "Proceed to Quest 1", "next_id": "quest_one" }
             ]
         },
-
-        "a1p3": {
+        "old_quests": {
             "text": [
+                "Old Man: \"Only the one.\"",
                 "He gestures to the questboard, indicating the only quest available in this guildhall.",
-                "Old Man:\n\"Every night, I pray that someone finishes it. I can't stand its face anymore.\""
+                "Old Man: \"Every night, I pray that someone finishes it. I can't stand its face anymore.\"",
+                "The dramatic whining of an old man, you think."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Take the quest and head toward Heavensborough", "next_id": "a1p4" }
+                { "label": "\"Looks like I'll be that 'someone'.\"", "next_id": "quest_one_quest_doubt" },
+                { "label": "\"Don't worry, I'll take it.\"", "next_id": "quest_one_quest_late" },
+                { "label": "\"What's it to you?\"", "next_id": "quest_one_quest_hearing" }
             ]
         },
-
-        "a1p4": {
+        "old_shelter": {
             "text": [
-                "Old Man:\n\"Shove it. Come morning, it'll be like you were never here.\"",
-                "You step away to the questboard and pull down the crumbling parchment: “Now Hiring: Helper — Heavensborough! Housing and meals will be provided. Reward: the house you use during your stay.”",
-                "With a light heart, you step out into the midnight air and start your trek to Heavensborough."
+                "Old Man: \"If you don't mind slaving for a free house, take that.\"",
+                "He gestures to the questboard, indicating the only quest available in this guildhall.",
+                "Old Man: \"Every night, I pray that someone finishes it. I can't stand its face anymore.\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "\"Looks like I'll be that 'someone'.\"", "next_id": "quest_one_quest_doubt" },
+                { "label": "\"The house is mine after?\"", "next_id": "quest_one_house" },
+                { "label": "\"Slaving away?\"", "next_id": "quest_one_slaving" }
+            ]
+        },
+        "old_conversation": {
+            "text": [
+                "Old Man: \"Just take that and go.\"",
+                "He gestures to the questboard, indicating the only quest available in this guildhall.",
+                "Old Man: \"Every night, I pray that someone finishes it. I can't stand its face anymore.\"",
+                "Old Man: \"Shove it. Come morning, it'll be like you were never here.\"",
+                "If he were a more violent creature, he might've just erased you off the face of Faerun.",
+                "Better get going.",
+                "Player: \"I'll leave you to rest.\"",
+                "The old man doesn't reply as you step away to approach the questboard."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Approach the questboard", "next_id": "quest_one" }
+            ]
+        },
+        "quest_one_quest_doubt": {
+            "text": [ "Old Man: \"I doubt you'll be anyone.\"" ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "quest_one_quest_late": {
+            "text": [ "Old Man: \"It's far too late for worry.\"" ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "quest_one_quest_hearing": {
+            "text": [ "Old Man: \"Didn't end up losing my hearing in my old age. It's getting harder to ignore.\"" ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "quest_one_house": {
+            "text": [ "Old Man: \"Pray to Lady Luck that it will be.\"" ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "quest_one_slaving": {
+            "text": [ "Old Man: \"For a bunch of country nobodies who farm potatoes and shovel horse shit. Everybody knows everybody.\"" ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "a1_elf": {
+            "text": [
+                "As you approach the elf it pays you no heed.",
+                "As you get closer you seem to make out a book he is reading, but it is in elvish so you do not understand it.",
+                "Finally, while you are almost at the table, he notices your presence.",
+                "Elf: \"Ah, how curious. I have not seen you around, so you must be new here. Nato ru yoor buw, it is nice to meet you.\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "It is nice to meet you too", "next_id": "elf_meet" },
+                { "label": "What is the book you are reading?", "next_id": "elf_book" },
+                { "label": "Where might I find the quest board?", "next_id": "elf_board" },
+                { "label": "*Silence*", "next_id": "elf_silence" }
+            ]
+        },
+        "elf_meet": {
+            "text": [
+                "Elf: \"What brings you here to this small guild? It is quite uncommon to see someone new around here. As you might have guessed, it is not the most popular of locations.\"",
+                "Player: \"I have come looking for work. Tell me, where might I find the questboard and take on quests?\"",
+                "Elf: \"You can take any quest you may want on the board. Just be sure to tell the receptionist which quest you take for more information.\"",
+                "As you walk away he gives you a smile.",
+                "Elf: \"Guud emurwol ronr nwvlotr, I wish you luck.\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [ { "label": "Approach the questboard", "next_id": "quest_one" } ]
+        },
+        "elf_book": {
+            "text": [
+                "Elf: \"This? It is a book, nothing more or nothing less. Something to pass the time in such a dreary place.\"",
+                "He looks to his book and almost flips a page before closing it instead.",
+                "Elf: \"Although it seems that something more interesting has appeared. It is quite rare to see a new face around here. Are you an adventurer?\"",
+                "You nod, affirming that you are.",
+                "Elf: \"I see. Well, it is nice to have more hands around here. There are very few of us, making it quite difficult for some quests.\"",
+                "He points toward a board with paper pinned on it.",
+                "Elf: \"You can get quests there. I wish you luck on your adventure.\"",
+                "As you leave to the quest board you hear a faint whisper: \"Guud emurwol ronr nwvlotr.\""
             ],
             "sanity_change": -5,
-             "health_change": 0,
-             "choices": [
-                { "label": "Continue down the midnight road", "next_id": "heavensborough_road" }
-            ]
+            "health_change": 0,
+            "choices": [ { "label": "Approach the questboard", "next_id": "quest_one" } ]
         },
-
-        "a1_elf_placeholder": {
+        "elf_board": {
             "text": [
-                "[Placeholder: Elf conversation branch]"
+                "Elf: \"Umm. Must you interrupt my book for such a mundane reason? It is in the back dwyvenn.\"",
+                "As you look, you do see a quest board.",
+                "As you begin to walk towards it, the elf whispers something you do not understand and returns to his book.",
+                "Elf: \"Guud emurwol ronr nwvlotr.\""
+            ],
+            "sanity_change": -5,
+            "health_change": 0,
+            "choices": [ { "label": "Approach the questboard", "next_id": "quest_one" } ]
+        },
+        "elf_silence": {
+            "text": [
+                "As you stand there, not responding to the elf, he looks at you puzzled.",
+                "Elf: \"If you do not wish to converse with me, why come to me?\"",
+                "You continue to keep quiet, unwavering in your stance, staring at the elf.",
+                "Elf: \"Given that you have not responded, I request you leave me alone and allow me to return to my book.\"",
+                "You leave without saying a word.",
+                "Elf: \"Gloer emurwol nasomr umo.\""
+            ],
+            "sanity_change": -10,
+            "health_change": 0,
+            "choices": [ { "label": "Return to the guildhall entrance", "next_id": "a1p1" } ]
+        },
+        "a1_dwarf": {
+            "text": [
+                "You approach what looks like the front desk, where a dwarf and a receptionist are speaking.",
+                "The dwarf suddenly spins around to you.",
+                "Dwarf: \"Aye you daft or something. Got wax in your ears? I am trying to talk to you and you keep saying weird things.\""
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Return to the center of the guildhall", "next_id": "a1p1"}
+                { "label": "\"I said nothing, you must be mistaken.\"", "next_id": "dwarf_fight" },
+                { "label": "\"What is it to you?\"", "next_id": "dwarf_fight" },
+                { "label": "\"Where do 2 headed dogs' butts go?\"", "next_id": "dwarf_fight" },
+                { "label": "*Silence*", "next_id": "dwarf_fight" }
             ]
         },
-
-        "a1_gm_placeholder": {
+        "dwarf_fight": {
             "text": [
-                "[Placeholder: Guildmaster conversation branch]"
+                "As you begin to speak, he takes a right punch at you, missing to your side.",
+                "Dwarf: \"That's it, I will take no insult from you!\"",
+                "He wobbles toward you with a mug in his left hand, pouring onto the floor.",
+                "Roll a d20: 10 or lower means failure; 11 or higher means victory."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Return to the center of the guildhall", "next_id": "a1p1"}
+                { "label": "Fight the dwarf", "next_id": "dwarf_roll" }
             ]
         },
-
-        "heavensborough_road": {
+        "dwarf_roll": {
+            "text": [ "The dwarf lunges as the dice decide the outcome." ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": []
+        },
+        "dwarf_win": {
             "text": [
-                "Somewhere along the way, you pick shiny black berries off a nearby bush to sate your hunger...",
-                "[Act 1 Checkpoint reached! Next up: the deadly nightshade scene and waking up in Francesca's house.]"
+                "The dwarf charges, swinging wide. You duck beneath his arm, throw him off balance, and land one clean punch. He staggers back, clutching his nose as the receptionist rushes between you.",
+                "Receptionist: \"ENOUGH! I will tolerate no more fighting in the guild.\"",
+                "Receptionist: \"Bramwell, I will speak to you later but go fix up that nose with the apothecary.\"",
+                "The dwarf does not respond and slowly stumbles outside, mumbling something you do not understand.",
+                "Receptionist: \"Now, I assume you have come here not to cause trouble but to take a quest. Please take one and leave.\"",
+                "You nod in confirmation and walk to the board."
+            ],
+            "sanity_change": -5,
+            "health_change": 0,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "dwarf_loss": {
+            "text": [
+                "His mug slips from his hand as he barrels into you. You try to block, but his punch catches your jaw and sends you crashing to the floor. The guildhall fades to black.",
+                "After losing, you soon wake up on the floor. The dwarf is long gone.",
+                "Receptionist: \"You alright? He knocked you out for a good while. Fortunately not many people come around here, so we did not need to move you.\"",
+                "You gather your wits and stand up.",
+                "Receptionist: \"Hey, I am surprised you can stand right now. You must be pretty hardy to get up after a fight with Bramwell.\"",
+                "Receptionist: \"Well, I assume you did not come to cause trouble. The quest board is located there.\"",
+                "The receptionist points toward a board with a few pieces of paper on it.",
+                "Receptionist: \"Feel free to take one, and I would recommend getting yourself patched up before you meet the client.\""
+            ],
+            "sanity_change": -10,
+            "health_change": -15,
+            "choices": [ { "label": "Take the quest", "next_id": "quest_one" } ]
+        },
+        "quest_one": {
+            "text": [
+                "Nailed down to the very center is an old parchment crumbling at the edges.",
+                "\"Now Hiring: Helper\" is printed at the top in fading black ink.",
+                "\"We're looking for strong hands and a friendly face to help out our village: Heavensborough! It takes a team to get all of our farms, markets, and homes running.",
+                "With some extra help, we'll be able to survive the winter, no problem. Housing and meals will be provided.",
+                "Tasks may include: chopping firewood, harvesting crops, tilling farmland, delivering packages to homes, home cleaning, and hunting.",
+                "Reward: the house you use during your stay at Heavensborough.\"",
+                "It almost seems too good to be true. Maybe the grass really is greener in the countryside.",
+                "There's a map to Heavensborough on the back of the parchment.",
+                "You memorize the route; it is almost a straight line.",
+                "You look up at the sky to see the moon directly above. It is midnight.",
+                "The trek to Heavensborough will take until sunrise, but it will be worth it.",
+                "You will finally have a safe haven to settle at. Your life as a mercenary might finally be over.",
+                "With a light heart, you start your journey to Heavensborough."
+            ],
+            "sanity_change": -5,
+            "health_change": 0,
+            "choices": [ { "label": "Continue down the road", "next_id": "nightshade_road" } ]
+        },
+        "nightshade_road": {
+            "text": [
+                "Somewhere along the way, you pick berries off a nearby bush to sate your hunger.",
+                "Their shiny, black skin glitters in the moonlight.",
+                "It's unfortunate that they taste like tomatoes. You hate tomatoes.",
+                "You only eat a few and throw the rest somewhere in the thicket.",
+                "Just as the beginnings of dawn creep into the horizon, the hunger pangs in your stomach turn into gnawing pain.",
+                "The dryness in your mouth and throat becomes unbearable, and your head begins pounding.",
+                "You've long since run out of water.",
+                "Those berries were poisonous—deadly nightshade. You were stupid enough not to check.",
+                "You must make it to Heavensborough. They will save you.",
+                "Pushing through the pain spreading across your entire body, you keep your pace.",
+                "Heavensborough is near. The rising sun tells you that you will arrive soon.",
+                "Your vision blackens and you stumble, almost falling to the ground.",
+                "The edges of Heavensborough appear in what remains of your vision.",
+                "You see party lights, hear chatter and bottle clinking, and pass open and closed doors.",
+                "But this time, when you stumble, you fall.",
+                "There is no party, no festival, and no people coming to help.",
+                "Except one, who runs toward you in a state of panic.",
+                "A man, surrounded by a halo of light, kneels beside you.",
+                "Before you finally pass out, you faintly hear the hum of your mother singing you to sleep."
             ],
             "sanity_change": -15,
             "health_change": -20,
+            "choices": [ { "label": "Lose consciousness", "next_id": "awakening" } ]
+        },
+        "awakening": {
+            "text": [
+                "You startle awake in a soft bed, surrounded by homely walls.",
+                "Your mother is long-dead. You have already forgotten her voice.",
+                "???: \"Awake now? You got lucky, you know.\"",
+                "You startle again to see a woman at your bedside.",
+                "Woman: \"You only ate a few of those berries.\"",
+                "She hands you a wooden cup filled with water. You drink it down hastily.",
+                "It feels like you haven't had water in days.",
+                "Woman: \"We were afraid you were in a coma. It's been three days since we found you.\"",
+                "Oh. It has been days.",
+                "The woman has a startling resemblance to the man that found you.",
+                "Even in your poisoned state, you were able to remember his face."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
             "choices": [
-                { "label": "Play again from the guildhall", "next_id": "a1p1" }
+                { "label": "\"Thank you for saving me. I really thought it was the end.\"", "next_id": "ending_gratitude" },
+                { "label": "\"Your brother's a real life-saver.\"", "next_id": "ending_brother" }
             ]
+        },
+        "ending_gratitude": {
+            "text": [
+                "Woman: \"Of course! When I saw you laying there, I couldn't just leave you.\"",
+                "Player: \"Thank you, truly. How can I repay you?\"",
+                "The woman's face softens; a smile appears on her lips.",
+                "Woman: \"Seeing as you accepted our request for help, you'll be doing a lot of repaying in these parts.\"",
+                "She extends a hand.",
+                "Woman: \"I'm Francesca. Welcome to Heavensborough.\"",
+                "You take Francesca's hand in a firm handshake and mirror her smile."
+            ],
+            "sanity_change": 5,
+            "health_change": 20,
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+        },
+        "ending_brother": {
+            "text": [
+                "She looks confused at your words.",
+                "Woman: \"Brother? What do you mean?\"",
+                "Player: \"The man who found me. Was he your brother? You two look a great deal alike.\"",
+                "The woman seems at a loss for words.",
+                "Woman: \"Who are you talking about? I was the one who found you. You're in my home.\"",
+                "You look at her, also confused. Another nightshade hallucination?"
+            ],
+            "sanity_change": -5,
+            "health_change": 0,
+            "choices": [
+                { "label": "\"Sorry, I don't remember it very clearly. I probably hallucinated it.\"", "next_id": "brother_hallucinated" },
+                { "label": "\"Disregard that, my memory is spotty. How can I ever repay you?\"", "next_id": "brother_memory" },
+                { "label": "\"How could it have been you? It was someone else—like your sibling or something.\"", "next_id": "brother_sibling" }
+            ]
+        },
+        "brother_hallucinated": {
+            "text": [
+                "The woman immediately softens her face, a smile on her lips.",
+                "Woman: \"Well, now that makes more sense.\"",
+                "She extends a hand.",
+                "Woman: \"I'm Francesca. Welcome to Heavensborough.\"",
+                "You take Francesca's hand in a firm handshake and mirror her smile."
+            ],
+            "sanity_change": 5,
+            "health_change": 20,
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+        },
+        "brother_memory": {
+            "text": [
+                "The woman shakes her head, a smile on her lips.",
+                "Woman: \"If you say so, then. Seeing as you accepted our request for help, you'll be doing a lot of repaying in these parts.\"",
+                "She extends a hand.",
+                "Woman: \"I'm Francesca. Welcome to Heavensborough.\"",
+                "You take Francesca's hand in a firm handshake and mirror her smile."
+            ],
+            "sanity_change": 5,
+            "health_change": 20,
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+        },
+        "brother_sibling": {
+            "text": [
+                "The woman's face softens in understanding.",
+                "Woman: \"What a dangerous thing nightshade is. It made you see someone else that night.\"",
+                "That memory of a man running to you; his horrified face.",
+                "The lull of a song before he faded away.",
+                "You should stay away from berries from now on.",
+                "Player: \"You're right. Sorry, I didn't mean to accuse you of anything.\"",
+                "A smile forms on her lips.",
+                "Woman: \"It's alright. I'm Francesca, by the way.\"",
+                "She extends a hand.",
+                "Francesca: \"Welcome to Heavensborough.\"",
+                "You take her hand in a firm handshake and mirror her smile."
+            ],
+            "sanity_change": 5,
+            "health_change": 20,
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+        },
+        "end_demo": {
+            "text": [ "End of Demo" ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": []
         }
     }
 }

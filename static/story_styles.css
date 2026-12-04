@@ -52,6 +52,25 @@ form {
     padding: 20px;
 }
 
+#choices {
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 12px;
+    width: min(1300px, calc(100vw - 52px));
+    height: auto;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+#choices .choice_button {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 a {
     font-size: 25px;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
