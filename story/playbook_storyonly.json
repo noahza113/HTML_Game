@@ -1,0 +1,230 @@
+{
+    "playerStatus": {
+        "Health": 100,
+        "Mana": 200,
+        "Sanity": 100
+    },
+    "playerInv": {
+        "Quest": 1,
+        "Sword": 1,
+        "Tunic": 1,
+        "Leggings": 1
+    },
+    "endings": {
+        "Ending1": 0,
+        "Ending2": 0,
+        "Ending3": 0,
+        "Ending4": 0,
+        "Ending5": 0,
+        "Ending6": 0
+    },
+    "a1p1": [
+        "The door creaks as you push it open, the dust inside blowing out into the dark woods behind you.",
+        "A hollow, distant groaning follows your back as you enter the local guild.",
+        "Warm light greets you as you walk farther into the structure.",
+        "To your right, a scant fire blazes in a brick hearth, a feeble old man snoring in the nearby rocking chair.",
+        "To your left, a figure sits eerily still at the only table. They are so curled into themselves it's difficult to tell if they're a man or a woman.",
+        "At the front desk, a dwarf speaks to the receptionist about something you can't quite understand.",
+        "Time is ticking. You must take a quest and leave to find shelter.",
+        "But perhaps, one conversation wouldn't hurt. Only one."
+    ],
+    "a1p2": [
+        "The old man's snoring becomes grating as you near his rocking chair.",
+        "You take a moment to watch the flames flicker against his face before patting his shoulder.",
+        "He does not wake up. You pat him again. He still does not wake up.",
+        "Player:\n\"Hey—\"",
+        "You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes.",
+        "Your face radiates with pain, your skin stinging and pulsing with heat.",
+        "The old man places down a walking cane beside him; the cane that he just hit you with.",
+        "As you clutch your cheek, trying to recover from the attack, the old man settles back and regards you with disdain.",
+        "Old Man:\n\"How rude of you to wake me. No fire, no attack, no reason.\""
+    ],
+    "a1d1": [
+        "Speak with the old man",
+        "Speak with the elf",
+        "Speak with the dwarf"
+    ],
+    "a1d2": [
+        "\"No reason to hit me either.\"",
+        "\"Sorry, I just wanted to talk.\"",
+        "Hit him back"
+    ],
+    "d2b1": [
+        "Old Man:\n\"Then we're even.\""
+    ],
+    "d2b2": [
+        "Old Man:\n\"The absolute gall of you…\""
+    ],
+    "d2b3": [
+        "In a blink, you snatch up his walking cane and whack his face with a loud smack.",
+        "Old Man:\n\"You fu—\"",
+        "Throwing down his cane, you ignore him in favor of stomping to the questboard.",
+        "As you hurry out the guild, into the depths of midnight, you hear the faint cursings of the old man.",
+        "Old Man:\n\"—hear that song too!\""
+    ],
+    "a1d3": [
+        "\"Any good quests around here?\"",
+        "\"Know where to find shelter for the night?\"",
+        "\"Just wanted some conversation, if you'll indulge me.\""
+    ],
+    "d3b1": "Old Man:\n\"Only the one.\"",
+    "d3b2": "Old Man:\n\"If you don't mind slaving for a free house, take that.\"",
+    "d3b3": "Old Man:\n\"Just take that and go.\"",
+    "a1p3": [
+        "Nailed down to the very center is an old parchment crumbling at the edges.",
+        "\"Now Hiring: Helper\" is printed at the top in fading black ink.",
+        "\"We're looking for strong hands and a friendly face to help out our village: Heavensborough! It takes a team to get all of our farms, markets, and homes running.",
+        "With some extra help, we'll be able to survive the winter, no problem. Housing and meals will be provided.",
+        "Tasks may include: chopping firewood, harvesting crops, tilling farmland, delivering packages to homes, home cleaning, and hunting.",
+        "Reward: the house you use during your stay at Heavenborough.\"",
+        "It almost seems too good to be true. Maybe the grass really is greener in the countryside.",
+        "There's a map to Heavensborough on the other side of the parchment.",
+        "You look up at the sky to see the moon directly above. It's midnight.",
+        "The trek to Heavensborough will take until sunrise.",
+        "With a light heart, you start your journey."
+    ],
+    "elf": [
+        "As you approach the elf it pays you no heed.",
+        "As you get closer you seem to make out a book he is reading, but it is in elvish so you do not understand it.",
+        "Elf:\n\"Ah, how curious. I have not seen you around, so you must be new here. Nato ru yoor buw, it is nice to meet you.\""
+    ],
+    "elf_choices": [
+        "It is nice to meet you too",
+        "What is the book you are reading?",
+        "Where might I find the quest board?",
+        "*Silence*"
+    ],
+    "elf_nice_to_meet": [
+        "Elf:\n\"What brings you here to this small guild? It is quite uncommon to see someone new around here. As you might have guessed, it is not the most popular of locations.\"",
+        "Player:\n\"I have come looking for work. Tell me, where might I find the questboard and take on quests?\"",
+        "Elf:\n\"You can take any quest you may want on the board. Just be sure to tell the receptionist which quest you take for more information.\"",
+        "Elf:\n\"Guud emurwol ronr nwvlotr, I wish you luck.\""
+    ],
+    "elf_book": [
+        "Elf:\n\"This? It is a book, nothing more or nothing less. Something to pass the time in such a dreary place.\"",
+        "He looks to his book and almost flips a page before closing it instead.",
+        "Elf:\n\"Although it seems that something more interesting has appeared. It is quite rare to see a new face around here. Are you an adventurer?\"",
+        "Elf:\n\"I see. Well, it is nice to have more hands around here. There are very few of us, making it quite difficult for some quests.\"",
+        "Elf:\n\"You can get quests there. I wish you luck on your adventure.\"",
+        "Elf:\n\"Guud emurwol ronr nwvlotr.\""
+    ],
+    "elf_board": [
+        "Elf:\n\"Umm. Must you interrupt my book for such a mundane reason? It is in the back dwyvenn.\"",
+        "As you look, you do see a quest board.",
+        "The elf whispers something you do not understand and returns to his book.",
+        "Elf:\n\"Guud emurwol ronr nwvlotr.\""
+    ],
+    "elf_silence": [
+        "As you stand there without responding, the elf looks at you puzzled.",
+        "Elf:\n\"If you do not wish to converse with me, why come to me?\"",
+        "Elf:\n\"Given that you have not responded, I request you leave me alone and allow me to return to my book.\"",
+        "Elf:\n\"Gloer emurwol nasomr umo.\""
+    ],
+    "dwarf": [
+        "You approach what looks like the front desk with a dwarf and a receptionist speaking to each other.",
+        "Dwarf:\n\"Aye you daft or something. Got wax in your ears? I am trying to talk to you and you keep saying weird things.\""
+    ],
+    "dwarf_choices": [
+        "\"I said nothing, you must be mistaken.\"",
+        "\"What is it to you?\"",
+        "\"Where do 2 headed dogs' butts go?\"",
+        "*Silence*"
+    ],
+    "dwarf_fight": [
+        "As you begin to speak, he takes a right punch at you, missing to your side.",
+        "Dwarf:\n\"That's it, I will take no insult from you!\"",
+        "He wobbles towards you with a mug in his left hand, pouring onto the floor.",
+        "Roll a d20: 10 or lower means failure; 11 or higher means victory."
+    ],
+    "dwarf_win": [
+        "The dwarf charges, swinging wide. You duck beneath his arm, throw him off balance, and land one clean punch. He staggers back, clutching his nose as the receptionist rushes between you.",
+        "Receptionist:\n\"ENOUGH! I will tolerate no more fighting in the guild.\"",
+        "Receptionist:\n\"Bramwell, I will speak to you later but go fix up that nose with the apothecary.\"",
+        "The dwarf slowly stumbles outside, mumbling something you do not understand.",
+        "Receptionist:\n\"Now, I assume you have come here not to cause trouble but to take a quest. Please take one and leave.\"",
+        "You walk to the board."
+    ],
+    "dwarf_loss": [
+        "Faster than you can react, he kicks you straight in the stomach, followed by a punch to the face, knocking you out cold.",
+        "After losing, you soon wake up on the floor. The dwarf is long gone.",
+        "Receptionist:\n\"You alright? He knocked you out for a good while. Fortunately not many people come around here, so we did not need to move you.\"",
+        "Receptionist:\n\"I am surprised you can stand right now. You must be pretty hardy to get up after a fight with Bramwell.\"",
+        "Receptionist:\n\"The quest board is located there. Feel free to take one and I would recommend getting patched up before you meet the client.\""
+    ],
+    "a1p5": [
+        "Somewhere along the way, you pick berries off a nearby bush to sate your hunger.",
+        "Their shiny, black skin glitters in the moonlight.",
+        "It's unfortunate that they taste like tomatoes. You hate tomatoes.",
+        "You only eat a few and throw the rest somewhere in the thicket.",
+        "Just as the beginnings of dawn creep into the horizon, the hunger pangs in your stomach turn into gnawing pain.",
+        "The dryness in your mouth and throat is unbearable, and your head is pounding.",
+        "You've long since run out of water.",
+        "Those berries were poisonous—deadly nightshade.",
+        "You must make it to Heavensborough. They will save you.",
+        "Pushing through the pain, you keep your pace.",
+        "Heavensborough is near.",
+        "Your vision blackens and you stumble.",
+        "You see party lights and hear chatter before falling at the outskirts.",
+        "There is no party, no festival, and no people coming to help.",
+        "Except one, running toward you in a state of panic.",
+        "A man, surrounded by a halo of light.",
+        "Before you pass out, you faintly hear the hum of your mother singing you to sleep."
+    ],
+    "a1p6": [
+        "You startle awake in a soft bed, surrounded by homely walls.",
+        "Your mother is long-dead. You have already forgotten her voice.",
+        "???:\n\"Awake now? You got lucky, you know.\"",
+        "You startle again to see a woman at your bedside.",
+        "Woman:\n\"You only ate a few of those berries.\"",
+        "She hands you a wooden cup filled with water.",
+        "Woman:\n\"We were afraid you were in a coma. It's been three days since we found you.\"",
+        "The woman has a startling resemblance to the man that found you."
+    ],
+    "a1d6": [
+        "\"Thank you for saving me. I really thought it was the end.\"",
+        "\"Your brother's a real life-saver.\""
+    ],
+    "d6b1": [
+        "Woman:\n\"Of course! When I saw you laying there, I couldn't just leave you.\"",
+        "Player:\n\"Thank you, truly. How can I repay you?\"",
+        "Woman:\n\"Seeing as you accepted our request for help, you'll be doing a lot of repaying in these parts.\"",
+        "She extends a hand.",
+        "Woman:\n\"I'm Francesca. Welcome to Heavensborough.\"",
+        "You take Francesca's hand in a firm handshake and mirror her smile."
+    ],
+    "d6b2": [
+        "She looks confused.",
+        "Woman:\n\"Brother? What do you mean?\"",
+        "Player:\n\"The man who found me. Was he your brother? You two look a great deal alike.\"",
+        "The woman seems at a loss for words.",
+        "Woman:\n\"Who are you talking about? I was the one who found you. You're in my home.\""
+    ],
+    "a1d7": [
+        "\"Sorry, I don't remember it very clearly. I probably hallucinated it.\"",
+        "\"Disregard that, my memory is spotty. How can I ever repay you?\"",
+        "\"How could it have been you? It was someone else—like your sibling or something.\""
+    ],
+    "d7b1": [
+        "The woman immediately softens her face.",
+        "Woman:\n\"Well, now that makes more sense.\"",
+        "She extends a hand.",
+        "Woman:\n\"I'm Francesca. Welcome to Heavensborough.\""
+    ],
+    "d7b2": [
+        "The woman shakes her head, a smile on her lips.",
+        "Woman:\n\"If you say so, then. Seeing as you accepted our request for help, you'll be doing a lot of repaying in these parts.\"",
+        "She extends a hand.",
+        "Woman:\n\"I'm Francesca. Welcome to Heavensborough.\""
+    ],
+    "d7b3": [
+        "The woman's face softens in understanding.",
+        "Woman:\n\"What a dangerous thing nightshade is. It made you see someone else that night.\"",
+        "You should stay away from berries from now on.",
+        "Player:\n\"You're right. Sorry, I didn't mean to accuse you of anything.\"",
+        "Woman:\n\"It's alright. I'm Francesca, by the way.\"",
+        "Francesca:\n\"Welcome to Heavensborough.\""
+    ],
+    "end_demo": [
+        "End of Demo"
+    ]
+}

@@ -1,1 +1,20 @@
-Index
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset ="UTF-8">
+    <title>Welcome to Heavensborough</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index_styles.css') }}">
+  </head>
+  <body>
+      <div>
+      <h1>Welcome to <br> Heavensborough</h1>
+      <p>
+          <a href="{{ url_for('story') }}">New Game</a>
+      </p>
+      <br>
+      <p>
+          <a href="{{ url_for('story') }}">Load Game</a>
+      </p>
+  </div>
+  </body>
+</html>

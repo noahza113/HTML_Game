@@ -1,0 +1,45 @@
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: start;
+    text-align: left;
+    margin: 50px;
+    background-image:url("https://images.presentationgo.com/2025/07/dark-brushes-background-texture.jpg");
+    background-size:cover;
+    background-repeat:no-repeat;
+    }
+
+
+h1 {
+    font-size: 110px;
+    color:#EECF6D;
+    padding:20px;
+    font-family:"Monotype Corsiva", "Apple Chancery", "ITC Zapf Chancery", "URW Chancery L", cursive;
+    }
+
+
+p {
+    font-size: 45px;
+    color:#FFEEDD;
+    display:inline-block;
+    padding:5px;
+    margin: 17px;
+    font-family: "Tahoma";
+    }
+    
+.text-color {
+    color:#FFEEDD;
+    text-decoration: none;
+}
+
+
+a {
+    color:#FFEEDD;
+    text-decoration: none;
+}
+
+
+a:hover {
+    color:#D5AC4E;
+    text-decoration: none;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Welcome to Heavensborough</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='story_styles.css') }}">
+  </head>
+  <body>
+    <main class="container">
+      <header>
+          <div id="stats-bar">
+            <b>Health:</b> {{ state.playerStatus.Health }}
+            <br>
+            <b>Sanity:</b> {{ state.playerStatus.Sanity }}
+            {% if state.last_roll %}
+              <br>
+              <b>Last roll:</b> {{ state.last_roll.roll }}
+              ({{ "Success" if state.last_roll.passed else "Failure" }})
+            {% endif %}
+          </div>
+          <div id="inventory-bar">
+            <strong>Inventory:</strong>
+            {% for item, count in state.playerInv.items() %}
+              {% if count > 0 %}
+                <span class="inv-tag">{{ item }} ({{ count }})</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </header>
+      
+        
+        {% if scene is not none %}
+          <form action="{{ url_for('story') }}" method="POST">
+            <p>{{ scene if scene is not none else "" }}</p>
+            {% if not is_terminal %}
+              <button type="submit" name="page_next" value="page_next" class="next_button">
+                →
+              </button>
+            {% endif %}
+          </form>
+        {% else %}
+          <form id="choices" action="{{ url_for('choice') }}" method="POST">
+          {% for choice in choices %}
+            <button type="submit" name="next_id" value="{{ choice.next_id }}" class="choice_button">
+              {{ choice.label }}
+            </button>
+          {% endfor %}
+          </form>
+        {% endif %}
+        <br>
+        <footer>
+            <a href="/reset">New Game</a>
+        </footer>
+      </main>
+  </body>
+</html>
