@@ -25,7 +25,7 @@
                 "Warm light greets you as you walk farther into the structure. Your view of the room expands to reveal a guild that is barely a guild at all.",
                 "To your right, a scant fire blazes in a brick hearth, a feeble old man snoring in the nearby rocking chair.",
                 "To your left, a figure sits eerily still at the only table. They are so curled into themselves it's difficult to tell if they're a man or a woman. You can only make out the telltale sign of an elf: pointed ears.",
-                "At the front desk, a dwarf speaks to the receptionist about something you can't quite understand.",
+                "As you walk further into the guild, you notice a dwarf ranting furiously to the receptionist. It’s difficult to make out any words.",
                 "Time is ticking. You must take a quest and leave to find shelter.",
                 "But perhaps, one conversation wouldn't hurt. Only one."
             ],
@@ -46,7 +46,7 @@
                 "You barely have a word out of your mouth when he startles awake, looking at you with bulging eyes.",
                 "Your face radiates with pain, your skin stinging and pulsing with heat.",
                 "The old man places down a walking cane beside him; the cane that he just hit you with.",
-                "Old Man: \"How rude of you to wake me. No fire, no attack, no reason.\""
+                "Old Man: \"How rude of you to wake me. No emergency in sight.\""
             ],
             "sanity_change": 0,
             "health_change": -5,
@@ -131,7 +131,7 @@
                 "He gestures to the questboard, indicating the only quest available in this guildhall.",
                 "Old Man: \"Every night, I pray that someone finishes it. I can't stand its face anymore.\"",
                 "Old Man: \"Shove it. Come morning, it'll be like you were never here.\"",
-                "If he were a more violent creature, he might've just erased you off the face of Faerun.",
+                "If he were a more violent creature, he might've just erased you off the face of this world.",
                 "Better get going.",
                 "Player: \"I'll leave you to rest.\"",
                 "The old man doesn't reply as you step away to approach the questboard."
@@ -174,27 +174,26 @@
         },
         "a1_elf": {
             "text": [
-                "As you approach the elf it pays you no heed.",
-                "As you get closer you seem to make out a book he is reading, but it is in elvish so you do not understand it.",
-                "Finally, while you are almost at the table, he notices your presence.",
-                "Elf: \"Ah, how curious. I have not seen you around, so you must be new here. Nato ru yoor buw, it is nice to meet you.\""
+                "As you approach the elf, they pay you no heed. It takes several more steps before you can make out a book in their hands.",
+                "The book seems to be in Elvish, covered in sprawling letters that you can not comprehend. The elf only notices you after you've loomed over their shoulder for a few moments.",
+                "Elf: \"Ah, how curious. I have not seen you around here. You must be new.\""
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "It is nice to meet you too", "next_id": "elf_meet" },
-                { "label": "What is the book you are reading?", "next_id": "elf_book" },
-                { "label": "Where might I find the quest board?", "next_id": "elf_board" },
-                { "label": "*Silence*", "next_id": "elf_silence" }
+                { "label": "\"It's nice to meet you too.\"", "next_id": "elf_meet" },
+                { "label": "\"What is that book you're reading?\"", "next_id": "elf_book" },
+                { "label": "\"Where's the quest board?\"", "next_id": "elf_board" },
+                { "label": "Stay silent", "next_id": "elf_silence" }
             ]
         },
         "elf_meet": {
             "text": [
-                "Elf: \"What brings you here to this small guild? It is quite uncommon to see someone new around here. As you might have guessed, it is not the most popular of locations.\"",
-                "Player: \"I have come looking for work. Tell me, where might I find the questboard and take on quests?\"",
-                "Elf: \"You can take any quest you may want on the board. Just be sure to tell the receptionist which quest you take for more information.\"",
-                "As you walk away he gives you a smile.",
-                "Elf: \"Guud emurwol ronr nwvlotr, I wish you luck.\""
+                "Elf: \"What brings you to this small guild? It is quite uncommon to see travelers here. As you might have noticed, it is quite lacking in—well—everything.\"",
+                "Player: \"Just trying to find shelter for the night, or a quest that’ll give me one. Care to give me any pointers?\"",
+                "Elf: \"You may take any quest from the board. My only ‘pointer’ for you is to read all of the details. Every single one.\"",
+                "Before you turn to walk away, he gives you a smile.",
+                "Elf: \"Guud emurwol ronr nwvlotr. I wish you luck.\""
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -202,14 +201,16 @@
         },
         "elf_book": {
             "text": [
-                "Elf: \"This? It is a book, nothing more or nothing less. Something to pass the time in such a dreary place.\"",
-                "He looks to his book and almost flips a page before closing it instead.",
-                "Elf: \"Although it seems that something more interesting has appeared. It is quite rare to see a new face around here. Are you an adventurer?\"",
-                "You nod, affirming that you are.",
-                "Elf: \"I see. Well, it is nice to have more hands around here. There are very few of us, making it quite difficult for some quests.\"",
-                "He points toward a board with paper pinned on it.",
-                "Elf: \"You can get quests there. I wish you luck on your adventure.\"",
-                "As you leave to the quest board you hear a faint whisper: \"Guud emurwol ronr nwvlotr.\""
+                "Elf: \"This? It is a book; nothing more, nothing less. Something to pass the time in this dreary place.\"",
+                "When he finishes speaking, he looks down at his book to flip a page.",
+                "However, there is hesitation in his movements, his finger resting at the page's corner. With a quick snap, he closes his book and turns back toward you.",
+                "Elf: \"Although, it seems that something more interesting has appeared. It is quite rare to see a new face around here. Are you an adventurer?\"",
+                "You nod. You think it's obvious that you are.",
+                "Elf: \"I see. Well, it is nice to have more hands here. There are very few of us—and only one quest to split among us.\"",
+                "He points towards a board with a parchment pinned to the center.",
+                "Elf: \"You can see it there, in the center. I wish you luck on your adventure.\"",
+                "As you walk to the quest board, you hear a faint whisper.",
+                "Elf: \"Guud emurwol ronr nwvlotr.\""
             ],
             "sanity_change": -5,
             "health_change": 0,
@@ -217,9 +218,9 @@
         },
         "elf_board": {
             "text": [
-                "Elf: \"Umm. Must you interrupt my book for such a mundane reason? It is in the back dwyvenn.\"",
-                "As you look, you do see a quest board.",
-                "As you begin to walk towards it, the elf whispers something you do not understand and returns to his book.",
+                "Elf: \"Must you interrupt my book for such a mundane question? It is in the back, dwyvenn.\"",
+                "A quick look over your shoulder confirms the quest board's location.",
+                "As you begin to walk towards it, the elf returns to his book, whispering strange words under his breath. Words you do not understand.",
                 "Elf: \"Guud emurwol ronr nwvlotr.\""
             ],
             "sanity_change": -5,
@@ -228,11 +229,11 @@
         },
         "elf_silence": {
             "text": [
-                "As you stand there, not responding to the elf, he looks at you puzzled.",
+                "You keep your mouth shut, gazing down at the elf with questioning eyes. He looks back at you, puzzled.",
                 "Elf: \"If you do not wish to converse with me, why come to me?\"",
-                "You continue to keep quiet, unwavering in your stance, staring at the elf.",
-                "Elf: \"Given that you have not responded, I request you leave me alone and allow me to return to my book.\"",
-                "You leave without saying a word.",
+                "You continue to keep quiet, unwavering in your stance. Your eyes start to burn the longer you stare at the elf.",
+                "Elf: \"Given that you have not responded, I request that you leave me alone and allow me to return to my book.\"",
+                "Very direct, this elf. Respecting his request, you return back to the center of the guildhall.",
                 "Elf: \"Gloer emurwol nasomr umo.\""
             ],
             "sanity_change": -10,
@@ -241,25 +242,25 @@
         },
         "a1_dwarf": {
             "text": [
-                "You approach what looks like the front desk, where a dwarf and a receptionist are speaking.",
-                "The dwarf suddenly spins around to you.",
-                "Dwarf: \"Aye you daft or something. Got wax in your ears? I am trying to talk to you and you keep saying weird things.\""
+                "You approach the front desk, keeping your steps quiet so as to not alert the angry dwarf. The receptionist spots you quickly, however. There is resignation in their eyes.",
+                "As you draw closer, you can make out a few words. Before you can begin comprehending them, the dwarf suddenly spins around.",
+                "Dwarf: \"Aye, you daft or somethin’? Got wax in your ears? You keep flapping your flabby mouth, but nothin’ is making sense.\""
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "\"I said nothing, you must be mistaken.\"", "next_id": "dwarf_fight" },
-                { "label": "\"What is it to you?\"", "next_id": "dwarf_fight" },
-                { "label": "\"Where do 2 headed dogs' butts go?\"", "next_id": "dwarf_fight" },
-                { "label": "*Silence*", "next_id": "dwarf_fight" }
+                { "label": "\"I just got here.\"", "next_id": "dwarf_fight" },
+                { "label": "\"What's it to you?\"", "next_id": "dwarf_fight" },
+                { "label": "\"Where do two-headed dogs' butts go?\"", "next_id": "dwarf_fight" },
+                { "label": "Stay silent", "next_id": "dwarf_fight" }
             ]
         },
         "dwarf_fight": {
             "text": [
-                "As you begin to speak, he takes a right punch at you, missing to your side.",
-                "Dwarf: \"That's it, I will take no insult from you!\"",
-                "He wobbles toward you with a mug in his left hand, pouring onto the floor.",
-                "Roll a d20: 10 or lower means failure; 11 or higher means victory."
+                "The first word barely makes it out of your mouth before his fist swings toward your face, missing you by a hairsbreadth.",
+                "Dwarf: \"I will take no insult from you!\"",
+                "He wobbles towards you, revealing a full mug in his other hand, its contents pouring onto the floor at each erratic movement.",
+                "Roll a d20 to fight the dwarf: 10 or lower means failure; 11 or higher means victory."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -275,12 +276,11 @@
         },
         "dwarf_win": {
             "text": [
-                "The dwarf charges, swinging wide. You duck beneath his arm, throw him off balance, and land one clean punch. He staggers back, clutching his nose as the receptionist rushes between you.",
-                "Receptionist: \"ENOUGH! I will tolerate no more fighting in the guild.\"",
-                "Receptionist: \"Bramwell, I will speak to you later but go fix up that nose with the apothecary.\"",
+                "The dwarf charges, swinging wide. You duck beneath his arm, throwing him off balance, and land one clean punch. He staggers back, clutching his nose as the receptionist rushes between you.",
+                "Receptionist: \"Enough! I will not tolerate fighting in this guild. Bramwell, I will speak to you later, but I’d worry about your nose first. The apothecary’s gonna have a fun time with that.\"",
                 "The dwarf does not respond and slowly stumbles outside, mumbling something you do not understand.",
-                "Receptionist: \"Now, I assume you have come here not to cause trouble but to take a quest. Please take one and leave.\"",
-                "You nod in confirmation and walk to the board."
+                "Receptionist: \"Now, I assume you’re here for a quest. Please take one and leave. There’s been too much trouble lately for my taste.\"",
+                "You give them a mock salute before walking over to the quest board."
             ],
             "sanity_change": -5,
             "health_change": 0,
@@ -288,14 +288,14 @@
         },
         "dwarf_loss": {
             "text": [
-                "Faster than you can react, he kicks you straight in the stomach, followed by a punch to the face, knocking you out cold.",
-                "After losing, you soon wake up on the floor. The dwarf is long gone.",
-                "Receptionist: \"You alright? He knocked you out for a good while. Fortunately not many people come around here, so we did not need to move you.\"",
-                "You gather your wits and stand up.",
-                "Receptionist: \"Hey, I am surprised you can stand right now. You must be pretty hardy to get up after a fight with Bramwell.\"",
-                "Receptionist: \"Well, I assume you did not come to cause trouble. The quest board is located there.\"",
-                "The receptionist points toward a board with a few pieces of paper on it.",
-                "Receptionist: \"Feel free to take one, and I would recommend getting yourself patched up before you meet the client.\""
+                "Faster than you can react, he kicks you straight in the stomach, followed by a punch to the face. You're knocked out cold.",
+                "You wake up with a start, your head pounding and your body strangely moist. The dwarf is long gone.",
+                "Receptionist: \"You alright? He knocked you out for a good while there. You’re lucky this place doesn’t tend to draw crowds, or else I would have hauled you outside myself.\"",
+                "You quickly gather your wits, shaking feeling back into your arms before springing up off the floor.",
+                "Receptionist: \"I’m surprised you can stand. You must be pretty hardy if you can get up after a fight with Bramwell.\"",
+                "Receptionist: \"Now, I assume you’re here for a quest. Please take one and leave. There’s been too much trouble lately for my taste.\"",
+                "The receptionist points towards a board with a parchment pinned to its center.",
+                "Receptionist: \"Feel free to take that one, but I recommend patching yourself up before traveling there. Your face is purple.\""
             ],
             "sanity_change": -10,
             "health_change": -15,
