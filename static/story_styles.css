@@ -43,6 +43,7 @@ form {
     bottom: 0px;
 }
 
+
 .choice_button {
     font-size: 23px;
     margin: 15px;
@@ -51,6 +52,7 @@ form {
     border-color: black;
     padding: 20px;
 }
+
 
 #choices {
     box-sizing: border-box;
@@ -62,6 +64,7 @@ form {
     overflow-y: auto;
 }
 
+
 #choices .choice_button {
     box-sizing: border-box;
     width: 100%;
@@ -70,6 +73,7 @@ form {
     white-space: normal;
     overflow-wrap: anywhere;
 }
+
 
 a {
     font-size: 25px;
@@ -81,4 +85,12 @@ a {
     border-color: black;
     padding:10px;
     margin:10px;
+}
+
+.reading-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 10px;
+    font-family: Arial, sans-serif;
 }
