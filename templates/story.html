@@ -4,7 +4,7 @@
     <title>Welcome to Heavensborough</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='story_styles.css') }}">
   </head>
-  <body>
+  <body class ="{% if low_sanity %}low-sanity{% endif %}">
     <main class="container">
       <header>
           <div id="stats-bar">
@@ -38,6 +38,11 @@
             </div>
           {% endif %}
         </header>
+                {% if low_sanity %}
+          <div class="memory-warning" role="status">
+            [MEMORY ERASED] The last few moments are difficult to recall.
+          </div>
+        {% endif %}
       
         
         {% if scene is not none %}
