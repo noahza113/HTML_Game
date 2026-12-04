@@ -246,7 +246,7 @@
                 "As you draw closer, you can make out a few words. Before you can begin comprehending them, the dwarf suddenly spins around.",
                 "Dwarf: \"Aye, you daft or somethin'? Got wax in your ears? You keep flapping your flabby mouth, but nothin' is making sense.\""
             ],
-            "sanity_change": 0,
+            "sanity_change": -30,
             "health_change": 0,
             "choices": [
                 { "label": "\"I just got here.\"", "next_id": "dwarf_fight" },

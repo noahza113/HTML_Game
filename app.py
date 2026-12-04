@@ -51,6 +51,7 @@ def index():
 
     return render_template("index.html")
 
+
 @app.route("/story", methods=["GET", "POST"])
 def story():
     if "game_state" not in session:
@@ -68,6 +69,16 @@ def story():
     current_scene = scenes.get(scene_id)
     if current_scene is None:
         return "Current scene not found", 500
+
+    # Handle roll results for specific scenes
+    roll_result = (
+        state.get("last_roll")
+        if scene_id in ("dwarf_win", "dwarf_loss")
+        else None
+    )
+    roll_outcome = None
+    if roll_result:
+        rolle_outcome = "SUCCESS" if scene_id == "dwarf_win" else "KNOCKED OUT"
 
     text_lines = current_scene.get("text", [])
     if scene_id in ("dwarf_win", "dwarf_loss") and state.get("last_roll"):
@@ -100,6 +111,8 @@ def story():
         sanity=sanity,
         state=state,
         low_sanity=low_sanity,
+        roll_result=roll_result,
+        roll_outcome=roll_outcome
     )
 
 

@@ -4,7 +4,7 @@
     <title>Welcome to Heavensborough</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='story_styles.css') }}">
   </head>
-  <body>
+  <body class ="{% if low_sanity %}low-sanity{% endif %}">
     <main class="container">
       <header>
           <div id="stats-bar">
@@ -25,7 +25,24 @@
               {% endif %}
             {% endfor %}
           </div>
+          {% if roll_result and roll_outcome %}
+            <div class="roll-badge {{ 'success' if roll_outcome == 'SUCCESS' else 'failure' }}"
+                 role="status">
+              <strong>d20 Roll:</strong>
+              {{ roll_result.roll }}
+              {% if roll_result.modifier %}
+                {{ "+" if roll_result.modifier > 0 else "" }}{{ roll_result.modifier }}
+                = {{ roll_result.total }}
+              {% endif %}
+              vs DC {{ roll_result.dc }} — {{ roll_outcome }}
+            </div>
+          {% endif %}
         </header>
+                {% if low_sanity %}
+          <div class="memory-warning" role="status">
+            [MEMORY ERASED] The last few moments are difficult to recall.
+          </div>
+        {% endif %}
       
         
         {% if scene is not none %}
