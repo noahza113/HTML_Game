@@ -94,3 +94,24 @@ a {
     margin: 10px;
     font-family: Arial, sans-serif;
 }
+
+.roll-badge {
+    display: inline-block;
+    margin: 12px;
+    padding: 10px 16px;
+    border: 2px solid;
+    border-radius: 8px;
+    font: bold 1.2rem Arial, sans-serif;
+}
+
+.roll-badge.success {
+    color: #155724;
+    background: #d4edda;
+    border-color: #28a745;
+}
+
+.roll-badge.failure {
+    color: #721c24;
+    background: #f8d7da;
+    border-color: #dc3545;
+}
