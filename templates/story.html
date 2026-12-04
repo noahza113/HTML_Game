@@ -29,10 +29,31 @@
       
         
         {% if scene is not none %}
+          <div class="reading-controls">
+            <label for="text-speed">Text speed:</label>
+            <select id="text-speed">
+              <option value="0">Instant</option>
+              <option value="10">Fast</option>
+              <option value="30" selected>Normal</option>
+              <option value="60">Slow</option>
+            </select>
+
+            <label>
+              <input type="checkbox" id="auto-advance">
+              Auto-advance
+            </label>
+          </div>
+
           <form action="{{ url_for('story') }}" method="POST">
-            <p>{{ scene if scene is not none else "" }}</p>
+            <p id="story-text">{{ scene }}</p>
             {% if not is_terminal %}
-              <button type="submit" name="page_next" value="page_next" class="next_button">
+              <button 
+                type="submit" 
+                name="page_next" 
+                value="page_next" 
+                class="next_button"
+                id="next-button"
+              >
                 →
               </button>
             {% endif %}
@@ -51,5 +72,74 @@
             <a href="/reset">New Game</a>
         </footer>
       </main>
+      <script>
+        const text = document.getElementById("story-text");
+        const speedControl = document.getElementById("text-speed");
+        const autoAdvance = document.getElementById("auto-advance");
+
+        if (text && speedControl && autoAdvance) {
+          const savedSpeed = localStorage.getItem("storyTextSpeed");
+          if (
+            savedSpeed !== null &&
+            [...speedControl.options].some((option) => option.value === savedSpeed)
+          ) {
+            speedControl.value = savedSpeed;
+          }
+
+          const savedAuto = localStorage.getItem("storyAutoAdvance");
+          if (savedAuto !== null) {
+            autoAdvance.checked = savedAuto == "true";
+          }
+
+          const fullText = text.textContent;
+          const delay = Number(speedControl.value);
+          const nextButton = document.getElementById("next-button");
+          let typing = delay > 0;
+          let autoTimer;
+
+          function scheduleAutoAdvance() {
+            clearTimeout(autoTimer);
+
+            if (autoAdvance.checked && nextButton && !typing) {
+              autoTimer = setTimeout(() => {
+                if (autoAdvance.checked) {
+                  nextButton.form.requestSubmit(nextButton);
+                }
+              }, 1800);
+            }
+          }
+
+          if (delay === 0) {
+            scheduleAutoAdvance();
+          } else {
+            text.textContent = "";
+            let position = 0;
+
+            const typingTimer = setInterval(() => {
+              position += 1;
+              text.textContent = fullText.slice(0, position);
+
+              if (position >= fullText.length) {
+                clearInterval(typingTimer);
+                typing = false;
+                scheduleAutoAdvance();
+              }
+            }, delay);
+          }
+
+          speedControl.addEventListener("change", () => {
+            localStorage.setItem("storyTextSpeed", speedControl.value);
+          });
+
+          autoAdvance.addEventListener("change", () => {
+            localStorage.setItem("storyAutoAdvance", autoAdvance.checked);
+            if (autoAdvance.checked) {
+              scheduleAutoAdvance();
+            } else {
+              clearTimeout(autoTimer);
+            }
+          });
+        }
+      </script>
   </body>
 </html>
