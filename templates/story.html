@@ -17,14 +17,21 @@
               ({{ "Success" if state.last_roll.passed else "Failure" }})
             {% endif %}
           </div>
-          <div id="inventory-bar">
-            <strong>Inventory:</strong>
-            {% for item, count in state.playerInv.items() %}
-              {% if count > 0 %}
-                <span class="inv-tag">{{ item }} ({{ count }})</span>
+          <details id="inventory-panel">
+            <summary class="inventory-toggle">Inventory</summary>
+            <div id="inventory-bar">
+              {% set has_items = namespace(value=false) %}
+              {% for item, count in state.playerInv.items() %}
+                {% if count > 0 %}
+                  {% set has_items.value = true %}
+                  <span class="inv-tag">{{ item }} ({{ count }})</span>
+                {% endif %}
+              {% endfor %}
+              {% if not has_items.value %}
+                <span class="inventory-empty">No items</span>
               {% endif %}
-            {% endfor %}
-          </div>
+            </div>
+          </details>
           {% if roll_result and roll_outcome %}
             <div class="roll-badge {{ 'success' if roll_outcome == 'SUCCESS' else 'failure' }}"
                  role="status">
@@ -46,22 +53,21 @@
       
         
         {% if scene is not none %}
-          <div class="reading-controls">
-            <label for="text-speed">Text speed:</label>
-            <select id="text-speed">
-              <option value="0">Instant</option>
-              <option value="10">Fast</option>
-              <option value="30" selected>Normal</option>
-              <option value="60">Slow</option>
-            </select>
+          <form id="story-form" action="{{ url_for('story') }}" method="POST">
+            <div class="reading-controls">
+              <label for="text-speed">Text speed:</label>
+              <select id="text-speed">
+                <option value="0">Instant</option>
+                <option value="10">Fast</option>
+                <option value="30" selected>Normal</option>
+                <option value="60">Slow</option>
+              </select>
 
-            <label>
-              <input type="checkbox" id="auto-advance">
-              Auto-advance
-            </label>
-          </div>
-
-          <form action="{{ url_for('story') }}" method="POST">
+              <label>
+                <input type="checkbox" id="auto-advance">
+                Auto-advance
+              </label>
+            </div>
             <p id="story-text">{{ scene }}</p>
             {% if not is_terminal %}
               <button 
@@ -86,13 +92,23 @@
         {% endif %}
         <br>
         <footer>
-            <a href="/reset">New Game</a>
+            <a href="/reset">Restart Game</a>
         </footer>
       </main>
       <script>
         const text = document.getElementById("story-text");
         const speedControl = document.getElementById("text-speed");
         const autoAdvance = document.getElementById("auto-advance");
+
+        if (speedControl) {
+          speedControl.style.color = "black";
+          speedControl.style.backgroundColor = "#FFEEDD";
+          speedControl.style.padding = "1px";
+          speedControl.style.borderRadius = "1px";
+          speedControl.style.borderColor = "#FFEEDD";
+          speedControl.style.fontFamily = "'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif";
+          speedControl.style.fontSize = "16px";
+        }
 
         if (text && speedControl && autoAdvance) {
           const savedSpeed = localStorage.getItem("storyTextSpeed");

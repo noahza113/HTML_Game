@@ -70,7 +70,7 @@ def story():
     if current_scene is None:
         return "Current scene not found", 500
 
-    # Handle roll results for specific scenes
+# Handle roll results for speific scenes
     roll_result = (
         state.get("last_roll")
         if scene_id in ("dwarf_win", "dwarf_loss")
