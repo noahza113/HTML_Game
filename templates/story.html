@@ -7,6 +7,7 @@
   <body class ="{% if low_sanity %}low-sanity{% endif %}">
     <main class="container">
       <header>
+        <div id="stats-container">
           <div id="stats-bar">
             <b>Health:</b> {{ state.playerStatus.Health }}
             <br>
@@ -17,6 +18,8 @@
               ({{ "Success" if state.last_roll.passed else "Failure" }})
             {% endif %}
           </div>
+          <a href="/reset">↻</a>
+        </div>
           <details id="inventory-panel">
             <summary class="inventory-toggle">Inventory</summary>
             <div id="inventory-bar">
@@ -46,15 +49,16 @@
           {% endif %}
         </header>
                 {% if low_sanity %}
-          <div class="memory-warning" role="status">
-            [MEMORY ERASED] The last few moments are difficult to recall.
+          <div class="sanity-warning" role="status">
+            [SANITY DOWN] Something is not right. You are missing something.
           </div>
         {% endif %}
       
         
         {% if scene is not none %}
           <form id="story-form" action="{{ url_for('story') }}" method="POST">
-            <div class="reading-controls">
+            <span style="color:black">
+              <div class="reading-controls">
               <label for="text-speed">Text speed:</label>
               <select id="text-speed">
                 <option value="0">Instant</option>
@@ -68,6 +72,7 @@
                 Auto-advance
               </label>
             </div>
+            </span>
             <p id="story-text">{{ scene }}</p>
             {% if not is_terminal %}
               <button 
@@ -91,9 +96,6 @@
           </form>
         {% endif %}
         <br>
-        <footer>
-            <a href="/reset">Restart Game</a>
-        </footer>
       </main>
       <script>
         const text = document.getElementById("story-text");
