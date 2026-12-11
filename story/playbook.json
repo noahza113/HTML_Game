@@ -226,8 +226,8 @@
         "elf_meet": {
             "text": [
                 "Elf: \"What brings you to this small guild? It is quite uncommon to see travelers here. As you might have noticed, it is quite lacking in—well—everything.\"",
-                "Player: \"Just trying to find shelter for the night, or a quest that’ll give me one. Care to give me any pointers?\"",
-                "Elf: \"You may take any quest from the board. My only ‘pointer’ for you is to read all of the details. Every single one.\"",
+                "Player: \"Just trying to find shelter for the night, or a quest that'll give me one. Care to give me any pointers?\"",
+                "Elf: \"You may take any quest from the board. My only ‘pointer' for you is to read all of the details. Every single one.\"",
                 "Before you turn to walk away, he gives you a smile.",
                 "Elf: \"Guud emurwol ronr nwvlotr. I wish you luck.\""
             ],
@@ -313,7 +313,7 @@
         "dwarf_win": {
             "text": [
                 "The dwarf charges, swinging wide. You duck beneath his arm, throwing him off balance, and land one clean punch. He staggers back, clutching his nose as the receptionist rushes between you.",
-                "Receptionist: \"Enough! I will not tolerate fighting in this guild. Bramwell, I will speak to you later, but I'd worry about your nose first. The apothecary’s gonna have a fun time with that.\"",
+                "Receptionist: \"Enough! I will not tolerate fighting in this guild. Bramwell, I will speak to you later, but I'd worry about your nose first. The apothecary's gonna have a fun time with that.\"",
                 "The dwarf does not respond and slowly stumbles outside, mumbling something you do not understand.",
                 "Receptionist: \"Now, I assume you're here for a quest. Please take one and leave. There's been too much trouble lately for my taste.\"",
                 "You give them a mock salute before walking over to the quest board."
@@ -326,10 +326,10 @@
             "text": [
                 "Faster than you can react, he kicks you straight in the stomach, followed by a punch to the face. You're knocked out cold.",
                 "You wake up with a start, your head pounding and your body strangely moist. The dwarf is long gone.",
-                "Receptionist: \"You alright? He knocked you out for a good while there. You’re lucky this place doesn’t tend to draw crowds, or else I would have hauled you outside myself.\"",
+                "Receptionist: \"You alright? He knocked you out for a good while there. You're lucky this place doesn't tend to draw crowds, or else I would have hauled you outside myself.\"",
                 "You quickly gather your wits, shaking feeling back into your arms before springing up off the floor.",
-                "Receptionist: \"I’m surprised you can stand. You must be pretty hardy if you can get up after a fight with Bramwell.\"",
-                "Receptionist: \"Now, I assume you’re here for a quest. Please take one and leave. There’s been too much trouble lately for my taste.\"",
+                "Receptionist: \"I'm surprised you can stand. You must be pretty hardy if you can get up after a fight with Bramwell.\"",
+                "Receptionist: \"Now, I assume you're here for a quest. Please take one and leave. There's been too much trouble lately for my taste.\"",
                 "The receptionist points towards a board with a parchment pinned to its center.",
                 "Receptionist: \"Feel free to take that one, but I recommend patching yourself up before traveling there. Your face is purple.\""
             ],
@@ -486,14 +486,14 @@
         },
         "a2p1": {
             "text": [
-                "The acrid poison in your stomach barely settles before you’re off on your first task:",
+                "The acrid poison in your stomach barely settles before you're off on your first task:",
                 "Picking berries.",
-                "Francesca laughed in your face when you told her where you were going. Her nice attitude didn’t last very long after you got out of bed.",
+                "Francesca laughed in your face when you told her where you were going. Her nice attitude didn't last very long after you got out of bed.",
                 "Your boots squelch against the ground as you trek further into the woods surrounding Heavensborough, the mulch and mud soft from night rain.",
                 "There are no berry shrubs in sight. Only dark canopies and fungi-infected ash trees.",
                 "Or so you think, before you hear the trickle of a nearby stream.",
-                "Following the sound of splashing water, you make your way over. The buzzing of cicadas grows louder with every step you take, though it’s barely more than a whisper in your ear.",
-                "It’s almost as if someone is calling your name, just behind your shoulder."
+                "Following the sound of splashing water, you make your way over. The buzzing of cicadas grows louder with every step you take, though it's barely more than a whisper in your ear.",
+                "It's almost as if someone is calling your name, just behind your shoulder."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -504,22 +504,196 @@
         },
         "berry_turn": {
             "text": [
-                "You have a feeling Francesca followed you to make sure you didn’t poison yourself again.",
+                "You have a feeling Francesca followed you to make sure you didn't poison yourself again.",
                 "Putting on an exasperated face, you turn around.",
                 "Except no one is there.",
                 "A shiver goes down your spine. You have this irrational feeling that there are eyes peeking at you from behind every trunk in the woods.",
-               "The trees seem like they are covered in eyes, yet is it only the rotten bulbs of oyster mushrooms emerging from below the bark.",
+                "The trees seem like they are covered in eyes, yet is it only the rotten bulbs of oyster mushrooms emerging from below the bark.",
                 "You try to shake off your nerves, scolding yourself for being so paranoid of nothing. As you turn around to continue on your way, the tension in your shoulders ease.",
-                "Your blood freezes cold and you are barely able to smother the scream climbing up your throat. Your fright doesn’t last long, however.",
+                "Your blood freezes cold and you are barely able to smother the scream climbing up your throat. Your fright doesn't last long, however.",
                 "This is the man that found you outside of Heavensborough."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Oh, it’s you! I’ve been meaning to thank you.", "next_id": "berry_turn" },
-            { "label": "My gods, you almost brought me back to the grave.", "next_id": "berry_walk" },
-            { "label": "Wait. You were the one who first found me, right?", "next_id": "berry_turn" },
-            { "label": "Swat at him to make sure he’s real", "next_id": "berry_walk" }
+            { "label": "\"Oh, it's you! I've been meaning to thank you.\"", "next_id": "berry_thank" },
+            { "label": "\"My gods, you almost brought me back to the grave.\"", "next_id": "berry_scare" },
+            { "label": "\"Wait. You were the one who first found me, right?\"", "next_id": "berry_found" },
+            { "label": "Swat at him to make sure he's real", "next_id": "berry_hit" }
+            ]
+        },
+        "berry_thank": {
+            "text": [
+                "The man simply gives you a small smile, his eyes difficult to read.",
+                "???: \"When I saw you laying there, I couldn't just leave you. \"",
+                "He says it exactly like how Francesca said it. Their bond is obviously set in blood. Even their faces look like copies of each other.",
+                "Before you can respond, he shoves his hand inside his pocket to rummage around. His hand seems to twist and contort inside, the expression on his face never changing.",
+                "You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
+                "???: \"Few…berries.\"",
+                "You take them carefully, checking each one to make sure he didn't end up collecting nightshade.",
+                "Satisfied with the berries, you look up to thank him, but all you see are swaying vines and dead foliage. You swear you can hear a faint melody echoing around you.",
+                "He is gone."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Turn around", "next_id": "berry_turn" },
+            { "label": "Continue walking", "next_id": "berry_walk" }
+            ]
+        },
+        "berry_scare": {
+            "text": [
+                "The man simply gives you a small smile, his eyes difficult to read.",
+                "???: \"Afraid?\"",
+                "Player: \"Yes, afraid! I really, truly am grateful to you for finding me that night, but—\"",
+                "Without waiting for you to finish, he shoves his hand inside his pocket to rummage around. His hand seems to twist and contort inside, the expression on his face never changing.",
+                "You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
+                "???: \"Few…berries.\"",
+                "Deciding to be patient, you take them carefully, checking each one to make sure he didn't end up collecting nightshade.",
+                "Satisfied with the berries, you look up to thank him, but all you see are swaying vines and dead foliage. You swear you can hear a faint melody echoing around you.",
+                "He is gone."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Turn around", "next_id": "berry_turn" },
+            { "label": "Continue walking", "next_id": "berry_walk" }
+            ]
+        },
+        "berry_found": {
+            "text": [
+                "The man simply gives you a small smile, his eyes difficult to read.",
+                "???: \"I was the one who found you.\"",
+                "Player: \"I knew it was you! Do you know Francesca?\"",
+                "The man's body seems to shudder at the name, but his face remains placid. His skin looks pallid and sunken, as if food had run short in Heavensborough.",
+                "???: \"Francesca…dangerous thing.\"",
+                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that  drenches your entire body."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "berry_impossible" },
+            { "label": "\"What do you mean\"", "next_id": "berry_question" }
+            ]
+        },
+        "berry_hit": {
+            "text": [
+                "The man simply gives you a small smile, his eyes difficult to read.",
+                "???: \"I was the one who found you.\"",
+                "Player: \"I knew it was you! Do you know Francesca?\"",
+                "The man's body seems to shudder at the name, but his face remains placid. His skin looks pallid and sunken, as if food had run short in Heavensborough.",
+                "???: \"Francesca…dangerous thing.\"",
+                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that  drenches your entire body."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "berry_impossible" },
+            { "label": "\"What do you mean\"", "next_id": "berry_question" }
+            ]
+        },
+        "berry_impossible": {
+            "text": [
+                "His smile grows wider, but his eyes grow impossibly more empty. It's like staring at a fresh corpse; a flame snuffed out.",
+                "You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death.",
+                "You reach into [long glitch], nails clawing [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
+            ],
+            "sanity_change": -10,
+            "health_change": 0,
+            "choices":[
+            { "label": "Resist", "next_id": "stew_extra" },
+            { "label": "Resist", "next_id": "stew_extra" },
+            { "label": "Resist", "next_id": "stew_extra" }
+            ]
+        },
+        "stew_extra": {
+            "text": [
+                "Francesca: \"Wow, you found these pretty fast. Our gatherers usually take twice as long to even find any.\"",
+                "She inspects the berries, holding them up to the window as delicate sunlight shines through. Purple, red, and blue seem to swirl together in her hands.",
+                "Your hands and arms are scratched bloody from moving aside thorned branches, dried dirt slashing up your arm like old wounds.",
+                "Francesca: \"I'll get these packed up nice and pretty so Ciacco doesn't raise a fuss about it.\"",
+                "You barely look up from your meal to give her a quick nod, your mouth filled to the brim with hearty stew.",
+                "Before she leaves the room, she gives a pat on the back. The warmth in her hand lingers for a few moments.",
+                "You are alone. The house is impossibly quiet. As you eat, you take the time to observe Francesca's humble kitchen.",
+                "Almost everything is entirely wooden, except for the misshapen stone countertops. The stone has been polished to a slight shine, but the edges are still jagged at the corners.",
+                "Turning your attention back to the table, you stare at the third bowl of stew still steaming across from you.",
+                "You have your own serving, but perhaps another one wouldn't hurt. Francesca put an extra bowl aside for you, after all."
+            ],
+            "sanity_change": 0,
+            "health_change": -5,
+            "choices":[
+            { "label": "Take the stew", "next_id": "stew_take" },
+            { "label": "Ask Francesca about it", "next_id": "stew_extra" }
+            ]
+        },
+        "stew_take": {
+            "text": [
+                "In just a few breaths, you return to your seat with the bowl of stew. The savory smell wafts up to your face, and you begin to salivate as if you haven't already finished a bowl.",
+                "Your spoon dips into the stew, stirring up the fresh vegetables inside. It glistens in the sunlight, dripping like sweet ichor, as you bring a spoonful to your mouth.",
+                "Francesca: \"Hey!\"",
+                "An elbow meets your chest , then the bowl is snatched up from the table and stew splashes onto your tunic. Your spoon clatters to the floor, right next to the basket of berries Francesca had set down in a hurry.",
+                "You try to slop off chunks of potato with your hand, staring up at her, aghast."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "\"What's gotten into you?\"", "next_id": "stew_question" },
+            { "label": "\"Overreacting, much?\"", "next_id": "stew_overreact" },
+            { "label": "\"What, was it yours?\"", "next_id": "stew_yours" }
+            ]
+        },
+        "stew_question": {
+            "text": [
+                "Francesca's face turns from furious to blank. She looks at the bowl of stew in her hand as if she doesn't know how it got there.", 
+                "Francesca: \"When did I make this much…?\"",
+                "She murmurs it to herself, swirling the stew from side to side. She slowly puts it down before looking back at you.",
+                "Francesca: \"I haven't been sleeping well lately—I must have spaced out. I'm sorry.\""
+            ],
+            "sanity_change": -5,
+            "health_change": 0,
+            "choices":[
+            { "label": "\"What—\"", "next_id": "stew_leave" }
+            ]
+        },
+        "stew_overreact": {
+            "text": [
+                "Francesca: \"Well, it's not yours, so—\"",
+                "It's not long before she grows confused at her own words. There is a bowl for her, still full. A bowl for you, which you have already emptied into your stomach.",
+                "Who did this bowl belong to?",
+                "Francesca tries to keep the furious expression on her face, but fails to hide her growing confusion. Her eyes wander around the kitchen, as if to look for something, or someone, that isn't there.",
+                "She hands the bowl back to you, her gaze landing on anywhere but your face.",
+                "Francesca: \"I haven't been sleeping well lately—I must have spaced out. I'm sorry.\""
+            ],
+            "sanity_change": -5,
+            "health_change": 0,
+            "choices":[
+            { "label": "\"What—\"", "next_id": "stew_leave" }
+            ]
+        },
+        "stew_yours": {
+            "text": [
+                "Francesca looks like she wants to put you back into a coma.",
+                "Francesca: \"I'm saving it for later! Why didn't you ask me before you just up and decided to take it?\"",
+                "Player: \"I'm sorry, but you already have a bowl—”",
+                "Francesca: \"It doesn't matter anymore, just take it! I don't want your leftovers.\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "\"What—\"", "next_id": "stew_leave" }
+            ]
+        },
+        "stew_leave": {
+            "text": [
+                "She doesn't give you a chance to respond, turning to leave the room once again. The quiet returns in full force.",
+                "You quietly finish the rest of the stew, dwelling on Francesca's reaction.",
+                "She must be horribly tired from taking care of you. You must make sure not to trouble her any further.",
+                "Steadfast in your conviction, you quickly gather your things and the basket of berries. At the edge of your vision, the empty bowl seems to yawn open like [glitch]."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Deliver the berries to Ciacco's bakery", "next_id": "stew_deliver" }
             ]
         }
     }
