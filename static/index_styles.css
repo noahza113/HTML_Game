@@ -43,3 +43,20 @@ a:hover {
     color:#D5AC4E;
     text-decoration: none;
 }
+
+#background-music-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    padding: 10px 14px;
+    border: 2px solid #EECF6D;
+    background: #FFEEDD;
+    color: #222;
+    font: 16px Tahoma, sans-serif;
+    cursor: pointer;
+}
+
+#background-music-toggle:hover {
+    background: #D5AC4E;
+}

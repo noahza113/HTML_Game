@@ -5,6 +5,30 @@ import app as game
 
 
 class ChoiceTests(unittest.TestCase):
+    def test_dice_roll_choice_has_audio_marker(self):
+        client = game.app.test_client()
+        with client.session_transaction() as session:
+            session["game_state"] = {
+                "current_scene_id": "dwarf_fight",
+                "page": 4,
+                "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
+                "playerInv": copy.deepcopy(game.PLAYBOOK["playerInv"]),
+                "last_roll": None,
+            }
+
+        response = client.get("/story")
+        self.addCleanup(response.close)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"data-dice-roll", response.data)
+
+    def test_dice_roll_sound_is_served(self):
+        response = game.app.test_client().get("/sounds/dice-roll")
+        self.addCleanup(response.close)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "audio/mpeg")
+
     def test_every_choice_transitions_to_its_target(self):
         game.app.config["TESTING"] = True
 
@@ -36,8 +60,12 @@ class ChoiceTests(unittest.TestCase):
                     with client.session_transaction() as session:
                         actual_scene = session["game_state"]["current_scene_id"]
 
-                    if choice["next_id"] == "dwarf_roll":
-                        self.assertIn(actual_scene, {"dwarf_win", "dwarf_loss"})
+                    if choice.get("dice_roll"):
+                        dice_roll = choice["dice_roll"]
+                        self.assertIn(
+                            actual_scene,
+                            {dice_roll["success_scene"], dice_roll["failure_scene"]},
+                        )
                     else:
                         self.assertEqual(actual_scene, choice["next_id"])
 

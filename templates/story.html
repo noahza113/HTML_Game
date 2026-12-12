@@ -89,7 +89,9 @@
         {% else %}
           <form id="choices" action="{{ url_for('choice') }}" method="POST">
           {% for choice in choices %}
-            <button type="submit" name="next_id" value="{{ choice.next_id }}" class="choice_button">
+            <button type="submit" name="next_id" value="{{ choice.next_id }}" class="choice_button"
+                    {% if choice.dice_roll %}data-dice-roll{% endif %}
+                    {% if choice.sanity_loss %}data-sanity-loss="true"{% endif %}>
               {{ choice.label }}
             </button>
           {% endfor %}
@@ -97,84 +99,211 @@
         {% endif %}
         <br>
       </main>
+      <audio id="dice-roll-audio" preload="auto" src="{{ url_for('dice_roll_sound') }}"></audio>
+      <audio id="sanity-loss-audio" preload="auto" src="{{ url_for('sanity_loss_sound') }}"></audio>
       <script>
-        const text = document.getElementById("story-text");
-        const speedControl = document.getElementById("text-speed");
-        const autoAdvance = document.getElementById("auto-advance");
+        let autoAdvanceTimer;
+        let typingTimer;
+        let isFetchingStoryPage = false;
 
-        if (speedControl) {
-          speedControl.style.color = "black";
-          speedControl.style.backgroundColor = "#FFEEDD";
-          speedControl.style.padding = "1px";
-          speedControl.style.borderRadius = "1px";
-          speedControl.style.borderColor = "#FFEEDD";
-          speedControl.style.fontFamily = "'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif";
-          speedControl.style.fontSize = "16px";
-        }
+        function initializeStoryPage() {
+          clearTimeout(autoAdvanceTimer);
+          clearInterval(typingTimer);
+          autoAdvanceTimer = null;
+          typingTimer = null;
 
-        if (text && speedControl && autoAdvance) {
-          const savedSpeed = localStorage.getItem("storyTextSpeed");
-          if (
-            savedSpeed !== null &&
-            [...speedControl.options].some((option) => option.value === savedSpeed)
-          ) {
-            speedControl.value = savedSpeed;
-          }
+          const choicesForm = document.getElementById("choices");
+          const diceRollAudio = document.getElementById("dice-roll-audio");
+          const sanityLossAudio = document.getElementById("sanity-loss-audio");
 
-          const savedAuto = localStorage.getItem("storyAutoAdvance");
-          if (savedAuto !== null) {
-            autoAdvance.checked = savedAuto == "true";
-          }
-
-          const fullText = text.textContent;
-          const delay = Number(speedControl.value);
-          const nextButton = document.getElementById("next-button");
-          let typing = delay > 0;
-          let autoTimer;
-
-          function scheduleAutoAdvance() {
-            clearTimeout(autoTimer);
-
-            if (autoAdvance.checked && nextButton && !typing) {
-              autoTimer = setTimeout(() => {
-                if (autoAdvance.checked) {
-                  nextButton.form.requestSubmit(nextButton);
-                }
-              }, 1800);
-            }
-          }
-
-          if (delay === 0) {
-            scheduleAutoAdvance();
-          } else {
-            text.textContent = "";
-            let position = 0;
-
-            const typingTimer = setInterval(() => {
-              position += 1;
-              text.textContent = fullText.slice(0, position);
-
-              if (position >= fullText.length) {
-                clearInterval(typingTimer);
-                typing = false;
-                scheduleAutoAdvance();
+          if (choicesForm && diceRollAudio) {
+            let waitingForAudioEffects = false;
+            choicesForm.addEventListener("submit", (event) => {
+              const submitter = event.submitter;
+              if (waitingForAudioEffects || !submitter || submitter.name !== "next_id") {
+                return;
               }
-            }, delay);
+
+              const audioEffects = [];
+              if (submitter.hasAttribute("data-dice-roll")) {
+                audioEffects.push(diceRollAudio);
+              }
+              if (submitter.dataset.sanityLoss === "true") {
+                audioEffects.push(sanityLossAudio);
+              }
+              if (audioEffects.length === 0) {
+                return;
+              }
+
+              event.preventDefault();
+              waitingForAudioEffects = true;
+
+              const playAudioEffect = (index) => {
+                if (index >= audioEffects.length) {
+                  choicesForm.requestSubmit(submitter);
+                  return;
+                }
+
+                const audio = audioEffects[index];
+                let effectFinished = false;
+                const finishEffect = () => {
+                  if (effectFinished) {
+                    return;
+                  }
+                  effectFinished = true;
+                  audio.removeEventListener("ended", finishEffect);
+                  audio.removeEventListener("error", soundError);
+                  playAudioEffect(index + 1);
+                };
+                const soundError = () => {
+                  console.error(`Could not load audio effect ${audio.src}.`);
+                  finishEffect();
+                };
+
+                audio.addEventListener("ended", finishEffect, { once: true });
+                audio.addEventListener("error", soundError, { once: true });
+                audio.currentTime = 0;
+                audio.play().catch((error) => {
+                  console.error(`Could not play audio effect ${audio.src}:`, error);
+                  finishEffect();
+                });
+              };
+
+              playAudioEffect(0);
+            });
           }
 
-          speedControl.addEventListener("change", () => {
-            localStorage.setItem("storyTextSpeed", speedControl.value);
-          });
+          const storyForm = document.getElementById("story-form");
+          if (storyForm) {
+            storyForm.addEventListener("submit", async (event) => {
+              const submitter = event.submitter;
+              if (
+                !submitter ||
+                submitter.name !== "page_next"
+              ) {
+                return;
+              }
 
-          autoAdvance.addEventListener("change", () => {
-            localStorage.setItem("storyAutoAdvance", autoAdvance.checked);
-            if (autoAdvance.checked) {
+              event.preventDefault();
+              if (isFetchingStoryPage) {
+                return;
+              }
+              isFetchingStoryPage = true;
+              const formData = new FormData(storyForm, submitter);
+              submitter.disabled = true;
+
+              try {
+                const response = await fetch(storyForm.action, {
+                  method: "POST",
+                  body: formData,
+                });
+                if (!response.ok) {
+                  throw new Error(`Story request failed with status ${response.status}.`);
+                }
+
+                const responseDocument = new DOMParser().parseFromString(
+                  await response.text(),
+                  "text/html",
+                );
+                const updatedMain = responseDocument.querySelector("main.container");
+                const currentMain = document.querySelector("main.container");
+                if (!updatedMain || !currentMain) {
+                  throw new Error("The updated story page is missing its main content.");
+                }
+
+                currentMain.replaceWith(updatedMain);
+                isFetchingStoryPage = false;
+                initializeStoryPage();
+              } catch (error) {
+                console.error("Could not advance the story without reloading:", error);
+                isFetchingStoryPage = false;
+                window.location.reload();
+              }
+            });
+          }
+
+          const text = document.getElementById("story-text");
+          const speedControl = document.getElementById("text-speed");
+          const autoAdvance = document.getElementById("auto-advance");
+
+          if (speedControl) {
+            speedControl.style.color = "black";
+            speedControl.style.backgroundColor = "#FFEEDD";
+            speedControl.style.padding = "1px";
+            speedControl.style.borderRadius = "1px";
+            speedControl.style.borderColor = "#FFEEDD";
+            speedControl.style.fontFamily = "'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif";
+            speedControl.style.fontSize = "16px";
+          }
+
+          if (text && speedControl && autoAdvance) {
+            const savedSpeed = localStorage.getItem("storyTextSpeed");
+            if (
+              savedSpeed !== null &&
+              [...speedControl.options].some((option) => option.value === savedSpeed)
+            ) {
+              speedControl.value = savedSpeed;
+            }
+
+            const savedAuto = localStorage.getItem("storyAutoAdvance");
+            if (savedAuto !== null) {
+              autoAdvance.checked = savedAuto == "true";
+            }
+
+            const fullText = text.textContent;
+            const delay = Number(speedControl.value);
+            const nextButton = document.getElementById("next-button");
+            let typing = delay > 0;
+
+            function scheduleAutoAdvance() {
+              clearTimeout(autoAdvanceTimer);
+
+              if (autoAdvance.checked && nextButton && !typing) {
+                autoAdvanceTimer = setTimeout(() => {
+                  if (autoAdvance.checked) {
+                    nextButton.form.requestSubmit(nextButton);
+                  }
+                }, 1800);
+              }
+            }
+
+            if (delay === 0) {
               scheduleAutoAdvance();
             } else {
-              clearTimeout(autoTimer);
+              text.textContent = "";
+              let position = 0;
+
+              typingTimer = setInterval(() => {
+                position += 1;
+                text.textContent = fullText.slice(0, position);
+
+                if (position >= fullText.length) {
+                  clearInterval(typingTimer);
+                  typing = false;
+                  scheduleAutoAdvance();
+                }
+              }, delay);
             }
-          });
+
+            speedControl.addEventListener("change", () => {
+              localStorage.setItem("storyTextSpeed", speedControl.value);
+            });
+
+            autoAdvance.addEventListener("change", () => {
+              localStorage.setItem("storyAutoAdvance", autoAdvance.checked);
+              if (autoAdvance.checked) {
+                scheduleAutoAdvance();
+              } else {
+                clearTimeout(autoAdvanceTimer);
+              }
+            });
+          }
         }
+
+        initializeStoryPage();
       </script>
+      <audio id="background-music" loop preload="metadata" src="{{ url_for('background_music') }}"></audio>
+      <button id="background-music-toggle" type="button" aria-pressed="false">Play music</button>
+      <script src="{{ url_for('static', filename='background_music.js') }}"></script>
   </body>
 </html>

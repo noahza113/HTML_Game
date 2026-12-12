@@ -16,5 +16,8 @@
           <a href="{{ url_for('story') }}">Load Game</a>
       </p>
   </div>
+  <audio id="background-music" loop preload="metadata" src="{{ url_for('background_music') }}"></audio>
+  <button id="background-music-toggle" type="button" aria-pressed="false">Play music</button>
+  <script src="{{ url_for('static', filename='background_music.js') }}"></script>
   </body>
 </html>

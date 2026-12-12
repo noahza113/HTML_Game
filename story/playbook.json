@@ -301,7 +301,15 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Fight the dwarf", "next_id": "dwarf_roll" }
+                {
+                    "label": "Fight the dwarf",
+                    "next_id": "dwarf_roll",
+                    "dice_roll": {
+                        "dc": 11,
+                        "success_scene": "dwarf_win",
+                        "failure_scene": "dwarf_loss"
+                    }
+                }
             ]
         },
         "dwarf_roll": {

@@ -105,6 +105,23 @@ header {
     color: #555;
 }
 
+#background-music-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 20px;
+    z-index: 1001;
+    padding: 10px 14px;
+    border: 2px solid black;
+    background-color: #FFEEDD;
+    color: #222;
+    font: 16px 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    cursor: pointer;
+}
+
+#background-music-toggle:hover {
+    background-color: #D5AC4E;
+}
+
 form {
     width:1300px;
     height: 120px;

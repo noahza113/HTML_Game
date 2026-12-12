@@ -4,7 +4,7 @@ import copy
 import json
 import os
 import random
-from flask import Flask, render_template, request, session, redirect, url_for
+from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory
 
 app = Flask(__name__)
 app.secret_key = "heavensborough_secret_key"
@@ -52,6 +52,36 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/sounds/dice-roll")
+def dice_roll_sound():
+    sounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sounds")
+    return send_from_directory(
+        sounds_path,
+        "shake-and-roll-dice-soundbible.mp3",
+        mimetype="audio/mpeg",
+    )
+
+
+@app.route("/sounds/sanity-loss")
+def sanity_loss_sound():
+    sounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sounds")
+    return send_from_directory(
+        sounds_path,
+        "heartbeatloop.mp3",
+        mimetype="audio/mpeg",
+    )
+
+
+@app.route("/sounds/background-music")
+def background_music():
+    sounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sounds")
+    return send_from_directory(
+        sounds_path,
+        "Come Play with Me.mp3",
+        mimetype="audio/mpeg",
+    )
+
+
 @app.route("/story", methods=["GET", "POST"])
 def story():
     if "game_state" not in session:
@@ -96,7 +126,18 @@ def story():
     for choice in current_scene.get("choices", []):
         req_item = choice.get("required_item")
         if not req_item or state["playerInv"].get(req_item, 0) > 0:
-            available_choices.append(choice)
+            choice_for_template = dict(choice)
+            dice_roll = choice.get("dice_roll")
+            possible_scenes = (
+                [dice_roll.get("success_scene"), dice_roll.get("failure_scene")]
+                if dice_roll
+                else [choice.get("next_id")]
+            )
+            choice_for_template["sanity_loss"] = bool(possible_scenes) and all(
+                scenes.get(possible_scene, {}).get("sanity_change", 0) < 0
+                for possible_scene in possible_scenes
+            )
+            available_choices.append(choice_for_template)
 
     low_sanity = state["playerStatus"].get("Sanity", 100) < 75
     health = state["playerStatus"].get("Health", 100)
@@ -138,10 +179,19 @@ def choice():
     if selected is None or next_id not in scenes:
         return "Invalid choice", 400
 
-    if next_id == "dwarf_roll":
-        roll_result = roll_d20(dc=11)
+    dice_roll = selected.get("dice_roll")
+    if dice_roll:
+        success_scene = dice_roll.get("success_scene")
+        failure_scene = dice_roll.get("failure_scene")
+        if success_scene not in scenes or failure_scene not in scenes:
+            return "Invalid dice roll configuration", 500
+
+        roll_result = roll_d20(
+            modifier=dice_roll.get("modifier", 0),
+            dc=dice_roll.get("dc", 10),
+        )
         state["last_roll"] = roll_result
-        next_id = "dwarf_win" if roll_result["passed"] else "dwarf_loss"
+        next_id = success_scene if roll_result["passed"] else failure_scene
 
     state["last_roll"] = state.get("last_roll") if next_id not in ("dwarf_win", "dwarf_loss") else state["last_roll"]
     next_scene = scenes[next_id]
