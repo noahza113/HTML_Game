@@ -682,7 +682,7 @@
             "text": [
                 "Francesca looks like she wants to put you back into a coma.",
                 "Francesca: \"I'm saving it for later! Why didn't you ask me before you just up and decided to take it?\"",
-                "Player: \"I'm sorry, but you already have a bowl—”",
+                "Player: \"I'm sorry, but you already have a bowl—\"",
                 "Francesca: \"It doesn't matter anymore, just take it! I don't want your leftovers.\""
             ],
             "sanity_change": 0,
@@ -701,7 +701,77 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Deliver the berries to Ciacco's bakery", "next_id": "stew_deliver" }
+            { "label": "Deliver the berries to Ciacco's bakery", "next_id": "bakery_deliver" }
+            ]
+        },
+        "bakery_deliver": {
+            "text": [
+                "Gravel digs into the thin soles of your boots as you walk to Ciacco’s bakery. The sun is still high in the sky, but winter has dimmed its light to a dull gray.",
+                "Droves of people walk along the web of Heavensborough’s pathways, returning to their homes and shops with baskets of freshly harvested crops.",
+                "You spot a woman digging through discarded boxes, scavenging for valuables. Strangely, there is not a hint of wealth in this small village.",
+                "A chime rings above you as you step through the doors of Ciacco’s bakery, announcing your presence to an empty shop.",
+                "Loaves of bread line the countertops; the warm smell of baked goods permeating the air. Flaky tarts and pastries sit on stone platters, vibrant and impossibly enticing.",
+                "Even though you have had two bowls of stew, it still seems like the perfect time for dessert.",
+                "You call out for Ciacco, going to the front of the counter in anticipation of a small treat.",
+                "But he never comes.",
+                "Impatient, you search for him throughout the bakery.",
+                "You can not find him in the kitchen or his living quarters. Every time you call for him, his name echoes back to you.",
+                "Perhaps someone will know where he has gone. There are plenty of people in the streets to ask.",
+                "Returning back outside, the first person you see is the woman digging through old boxes. Apprehension takes over as you debate whether to ask her or ask Francesca, who is probably still out of sorts."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Ask the woman", "next_id": "bakery_woman" },
+            { "label": "Ask Francesca", "next_id": "bakery_francesca" }
+            ]
+        },
+        "bakery_woman": {
+            "text": [
+                "Heaving a big sigh, you approach the woman slowly. Your ears pick up on quiet humming as you near her. In an awkward attempt to get her attention, you noisily clear your throat.",
+                "She doesn’t look up. You resign yourself to your fate.",
+                "Player: \"You know where Ciacco went?\"",
+                "Your voice sounds as if it has just learned how to walk. Fortunately, it was enough to get her attention.",
+                "???: \"Who?\"",
+                "She sounds woozy and disoriented, as if drunk on too many pints of ale. The people of Heavensborough might actually be day drinkers. It would explain Francesca’s behavior.",
+                "Player: \"Ciacco? The baker?\"",
+                "The woman squints her eyes, looking through you rather than at you.",
+                "???: \"What baker? Are you lost?\"",
+                "Player: \"Nevermind…\"",
+                "You decide to move on to another person. Anybody would give you a better answer than a drunk woman.",
+                "But the next person says the same thing.",
+                "And the next, then the next.",
+                "You want to believe you have the wrong person, but you heard Francesca say his name clear as day.",
+                "Just as you saw the man that first found you. Francesca didn’t know him either.",
+                "There is buzzing in your ears. Your head is pounding, mind reeling. Something is missing."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Try to remember", "next_id": "bakery_remember" },
+            { "label": "Try to forget", "next_id": "bakery_forget" }
+            ]
+        },
+        "bakery_forget": {
+            "text": [
+                "It becomes more difficult to ignore the buzzing in your ears by the second, the noise growing and never stopping. You crouch down into a ball, eyes shut and hands tight over your ears as if that could stop your mind from consuming you.",
+                "You feel like a child, waiting for monsters to go away.",
+                "The buzzing is muffled, yet persistent. You feel like your thoughts have become less clouded, but currently, your mind is not filled with many thoughts at all.",
+                "You tentatively open one eye, peeking at your surroundings to see if anyone has stopped to goggle at you.",
+                "As if woken from a dream, the world around you has changed completely.",
+                "Every person you look at is close to death, their skin gray with sickness. Their limbs are as thin as bone, their flesh atrophied from starvation.",
+                "Their baskets, once filled with fresh harvest, are now filled with lumps of decaying matter that have long passed their harvest day.",
+                "The smell of rot floods your nose, and you almost gag at the strength of it.",
+                "Across the street, you hear the drunk woman’s singing turn into a shrieking, painful keeling. You turn to see her caressing a baby’s bassinet, empty save for the ragged remains of a baby’s blanket.",
+                "Past her screaming, you recognize the lilting cadence of a country lullaby.",
+                "Your eyes, now wide open, bounce from person to person. This can not be real.",
+                "Yet your hands press tighter to your ears and every shred of doubt in your mind disappears. For the first time since you have arrived in Heavensborough, you are sure that something is wrong with this place.",
+                "Out of the corner of your eye, a sliver of white slithers out of sight."
+            ],
+            "sanity_change": 15,
+            "health_change": 0,
+            "choices":[
+            { "label": "Return to Francesca", "next_id": "a3p1" }
             ]
         }
     }
