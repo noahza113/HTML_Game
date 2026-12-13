@@ -57,7 +57,40 @@
       
         
         {% if scene is not none %}
-          <form id="story-form" action="{{ url_for('story') }}" method="POST">
+          <form id="story-form" action="{{ url_for('story') }}" method="POST"
+                {% if dice_roll %}class="has-dice"{% endif %}>
+            {% if dice_roll %}
+              {% set dice_result = "Success" if dice_roll.passed else "Failure" %}
+              <div class="dice-roll {{ dice_result | lower }}"
+                   data-roll="{{ dice_roll.roll }}"
+                   role="img"
+                   aria-label="d20 roll: {{ dice_roll.roll }}. Total {{ dice_roll.total }} against DC {{ dice_roll.dc }}. {{ dice_result }}.">
+                <div class="dice-caption" aria-hidden="true">
+                  <span class="dice-math">
+                    {% if dice_roll.modifier %}
+                      {{ dice_roll.roll }} {{ "+" if dice_roll.modifier > 0 else "−" }} {{ dice_roll.modifier | abs }} = {{ dice_roll.total }}
+                    {% else %}
+                      Rolled {{ dice_roll.total }}
+                    {% endif %}
+                    vs DC {{ dice_roll.dc }}
+                  </span>
+                  <strong class="dice-outcome">
+                    {% if dice_roll.roll == 20 %}Critical {% elif dice_roll.roll == 1 %}Critical {% endif %}{{ dice_result }}
+                  </strong>
+                </div>
+                <svg class="dice-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <polygon class="dice-face" points="50,3 93,27 93,73 50,97 7,73 7,27" />
+                  <polygon class="dice-inner" points="50,22 80,72 20,72" />
+                  <polyline class="dice-edge" points="50,3 50,22" />
+                  <polyline class="dice-edge" points="93,27 80,72 93,73" />
+                  <polyline class="dice-edge" points="7,27 20,72 7,73" />
+                  <polyline class="dice-edge" points="50,97 80,72" />
+                  <polyline class="dice-edge" points="50,97 20,72" />
+                  <polyline class="dice-edge" points="7,27 50,22 93,27" />
+                  <text class="dice-number" x="50" y="58" text-anchor="middle" dominant-baseline="middle">{{ dice_roll.roll }}</text>
+                </svg>
+              </div>
+            {% endif %}
             <span style="color:black">
               <div class="reading-controls">
               <label for="text-speed">Text speed:</label>
@@ -221,6 +254,33 @@
                 window.location.reload();
               }
             });
+          }
+
+          const dice = document.querySelector(".dice-roll");
+          if (dice && !dice.dataset.animated) {
+            dice.dataset.animated = "true";
+            const diceNumber = dice.querySelector(".dice-number");
+            const finalRoll = dice.dataset.roll;
+            const land = () => {
+              diceNumber.textContent = finalRoll;
+              dice.classList.remove("rolling");
+              dice.classList.add("landed");
+            };
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              land();
+            } else {
+              dice.classList.add("rolling");
+              let ticks = 0;
+              const diceTimer = setInterval(() => {
+                ticks += 1;
+                diceNumber.textContent = String(1 + Math.floor(Math.random() * 20));
+                if (ticks >= 14) {
+                  clearInterval(diceTimer);
+                  land();
+                }
+              }, 70);
+            }
           }
 
           const text = document.getElementById("story-text");

@@ -24,6 +24,16 @@ def load_playbook():
 PLAYBOOK = load_playbook()
 page = 0
 
+# Scenes reached by a dice roll: their first page shows the rolled d20
+DICE_RESULT_SCENES = {
+    scene_id
+    for scene in PLAYBOOK.get("scenes", {}).values()
+    for choice in scene.get("choices", [])
+    if choice.get("dice_roll")
+    for scene_id in (choice["dice_roll"].get("success_scene"), choice["dice_roll"].get("failure_scene"))
+    if scene_id
+}
+
 def init_game_state():
     # Initializes a fresh player session from playbook defaults
     session["game_state"] = {
@@ -120,6 +130,11 @@ def story():
         ]
     page = state.get("page", 0)
     scene = text_lines[page] if page < len(text_lines) else None
+    dice_display = (
+        state.get("last_roll")
+        if scene_id in DICE_RESULT_SCENES and page == 0 and scene is not None
+        else None
+    )
 
     # Filter choices that require a specific inventory item > 0
     available_choices = []
@@ -153,7 +168,8 @@ def story():
         state=state,
         low_sanity=low_sanity,
         roll_result=roll_result,
-        roll_outcome=roll_outcome
+        roll_outcome=roll_outcome,
+        dice_roll=dice_display,
     )
 
 
