@@ -28,6 +28,7 @@ def init_game_state():
     # Initializes a fresh player session from playbook defaults
     session["game_state"] = {
         "current_scene_id": "a1p1",
+        "current_background": PLAYBOOK.get("scenes", {}).get("a1p1", {}).get("background"),
         "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Sanity": 100})),
         "playerInv": copy.deepcopy(PLAYBOOK.get("PlayerInv", {})),
         "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Mana": 200, "Sanity": 100})),
@@ -82,6 +83,12 @@ def background_music():
     )
 
 
+@app.route("/backgrounds/<path:filename>")
+def story_background(filename):
+    backgrounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backgrounds")
+    return send_from_directory(backgrounds_path, filename)
+
+
 @app.route("/story", methods=["GET", "POST"])
 def story():
     if "game_state" not in session:
@@ -99,6 +106,10 @@ def story():
     current_scene = scenes.get(scene_id)
     if current_scene is None:
         return "Current scene not found", 500
+
+    if not state.get("current_background") and current_scene.get("background"):
+        state["current_background"] = current_scene["background"]
+        session["game_state"] = state
 
 # Handle roll results for speific scenes
     roll_result = (
@@ -151,6 +162,11 @@ def story():
         health=health,
         sanity=sanity,
         state=state,
+        background_url=(
+            url_for("story_background", filename=state["current_background"])
+            if state.get("current_background")
+            else ""
+        ),
         low_sanity=low_sanity,
         roll_result=roll_result,
         roll_outcome=roll_outcome
@@ -195,6 +211,10 @@ def choice():
 
     state["last_roll"] = state.get("last_roll") if next_id not in ("dwarf_win", "dwarf_loss") else state["last_roll"]
     next_scene = scenes[next_id]
+    if not state.get("current_background"):
+        state["current_background"] = current_scene.get("background")
+    if next_scene.get("background"):
+        state["current_background"] = next_scene["background"]
     state["current_scene_id"] = next_id
     state["page"] = 0
     state["playerStatus"]["Health"] += next_scene.get("health_change", 0)

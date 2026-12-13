@@ -30,6 +30,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"guildhall.jpeg",
             "choices": [
                 { "label": "Speak with the old man", "next_id": "a1_old_man" },
                 { "label": "Speak with the elf", "next_id": "a1_elf" },
@@ -374,6 +375,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"forest_berry.jpeg",
             "choices": [ { "label": "Continue on your journey", "next_id": "nightshade_faint" } ]
         },
         "nightshade_faint": {
@@ -396,6 +398,7 @@
             ],
             "sanity_change": 0,
             "health_change": -40,
+            "background":"forest_town.jpeg",
             "choices": [ { "label": "Close your eyes", "next_id": "awakening" } ]
         },
         "awakening": {
@@ -414,6 +417,7 @@
             ],
             "sanity_change": 0,
             "health_change": 40,
+            "background":"bed_dawn.png",
             "choices": [
                 { "label": "\"Thank you for saving me. I really thought it was the end.\"", "next_id": "ending_gratitude" },
                 { "label": "\"Your brother's a real life-saver.\"", "next_id": "ending_brother" }
@@ -505,6 +509,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"forest_dark.jpeg",
             "choices":[
             { "label": "Turn around", "next_id": "berry_turn" },
             { "label": "Continue walking", "next_id": "berry_walk" }
@@ -629,6 +634,7 @@
             ],
             "sanity_change": 0,
             "health_change": -5,
+            "background":"kitchen_day.png",
             "choices":[
             { "label": "Take the stew", "next_id": "stew_take" },
             { "label": "Ask Francesca about it", "next_id": "stew_extra" }
@@ -708,7 +714,17 @@
             "text": [
                 "Gravel digs into the thin soles of your boots as you walk to Ciacco’s bakery. The sun is still high in the sky, but winter has dimmed its light to a dull gray.",
                 "Droves of people walk along the web of Heavensborough’s pathways, returning to their homes and shops with baskets of freshly harvested crops.",
-                "You spot a woman digging through discarded boxes, scavenging for valuables. Strangely, there is not a hint of wealth in this small village.",
+                "You spot a woman digging through discarded boxes, scavenging for valuables. Strangely, there is not a hint of wealth in this small village."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "background":"town_day.jpg",
+            "choices":[
+            { "label": "Enter the bakery", "next_id": "bakery_enter" }
+            ]
+        },
+        "bakery_enter": {
+            "text": [
                 "A chime rings above you as you step through the doors of Ciacco’s bakery, announcing your presence to an empty shop.",
                 "Loaves of bread line the countertops; the warm smell of baked goods permeating the air. Flaky tarts and pastries sit on stone platters, vibrant and impossibly enticing.",
                 "Even though you have had two bowls of stew, it still seems like the perfect time for dessert.",
@@ -717,10 +733,11 @@
                 "Impatient, you search for him throughout the bakery.",
                 "You can not find him in the kitchen or his living quarters. Every time you call for him, his name echoes back to you.",
                 "Perhaps someone will know where he has gone. There are plenty of people in the streets to ask.",
-                "Returning back outside, the first person you see is the woman digging through old boxes. Apprehension takes over as you debate whether to ask her or ask Francesca, who is probably still out of sorts."
+                "Peeking outside, the first person you see is the woman digging through old boxes. Apprehension takes over as you debate whether to ask her or ask Francesca, who is probably still out of sorts."
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"bakery.jpeg",
             "choices":[
             { "label": "Ask the woman", "next_id": "bakery_woman" },
             { "label": "Ask Francesca", "next_id": "bakery_francesca" }
@@ -728,7 +745,7 @@
         },
         "bakery_woman": {
             "text": [
-                "Heaving a big sigh, you approach the woman slowly. Your ears pick up on quiet humming as you near her. In an awkward attempt to get her attention, you noisily clear your throat.",
+                "Heaving a big sigh, you exit to approach the woman slowly. Your ears pick up on quiet humming as you near her. In an awkward attempt to get her attention, you noisily clear your throat.",
                 "She doesn’t look up. You resign yourself to your fate.",
                 "Player: \"You know where Ciacco went?\"",
                 "Your voice sounds as if it has just learned how to walk. Fortunately, it was enough to get her attention.",
@@ -742,6 +759,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"town_day.jpg",
             "choices":[
             { "label": "Move on", "next_id": "bakery_missing" }
             ]
@@ -779,6 +797,7 @@
             ],
             "sanity_change": 15,
             "health_change": 0,
+            "background":"town_dull.jpeg",
             "choices":[
             { "label": "Return to Francesca", "next_id": "a3p1" }
             ]

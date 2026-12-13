@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='story_styles.css') }}">
   </head>
   <body class ="{% if low_sanity %}low-sanity{% endif %}">
-    <main class="container">
+    <main class="container" data-background-image="{{ background_url }}">
       <header>
         <div id="stats-container">
           <div id="stats-bar">
@@ -106,7 +106,16 @@
         let typingTimer;
         let isFetchingStoryPage = false;
 
+        function applyStoryBackground() {
+          const main = document.querySelector("main.container");
+          const backgroundImage = main?.dataset.backgroundImage;
+          document.body.style.backgroundImage = backgroundImage
+            ? `url("${backgroundImage}")`
+            : "";
+        }
+
         function initializeStoryPage() {
+          applyStoryBackground();
           clearTimeout(autoAdvanceTimer);
           clearInterval(typingTimer);
           autoAdvanceTimer = null;

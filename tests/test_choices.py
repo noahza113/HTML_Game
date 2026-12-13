@@ -5,6 +5,61 @@ import app as game
 
 
 class ChoiceTests(unittest.TestCase):
+    def test_story_background_persists_when_next_scene_has_no_background(self):
+        client = game.app.test_client()
+        with client.session_transaction() as session:
+            session["game_state"] = {
+                "current_scene_id": "a1p1",
+                "page": 0,
+                "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
+                "playerInv": copy.deepcopy(game.PLAYBOOK["playerInv"]),
+                "last_roll": None,
+            }
+
+        response = client.get("/story")
+        self.addCleanup(response.close)
+        self.assertIn(b'data-background-image="/backgrounds/guildhall.jpeg"', response.data)
+
+        response = client.post("/choice", data={"next_id": "a1_old_man"})
+        self.addCleanup(response.close)
+        self.assertEqual(response.status_code, 302)
+
+        with client.session_transaction() as session:
+            self.assertEqual(
+                session["game_state"]["current_background"],
+                "guildhall.jpeg",
+            )
+
+        response = client.get("/backgrounds/guildhall.jpeg")
+        self.addCleanup(response.close)
+        self.assertEqual(response.status_code, 200)
+
+    def test_story_background_updates_when_scene_sets_a_new_background(self):
+        client = game.app.test_client()
+        next_scene = game.PLAYBOOK["scenes"]["nightshade_road"]
+        with client.session_transaction() as session:
+            session["game_state"] = {
+                "current_scene_id": "quest_one",
+                "current_background": "guildhall.jpeg",
+                "page": 0,
+                "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
+                "playerInv": copy.deepcopy(game.PLAYBOOK["playerInv"]),
+                "last_roll": None,
+            }
+
+        response = client.post(
+            "/choice",
+            data={"next_id": "nightshade_road"},
+        )
+        self.addCleanup(response.close)
+        self.assertEqual(response.status_code, 302)
+
+        with client.session_transaction() as session:
+            self.assertEqual(
+                session["game_state"]["current_background"],
+                next_scene["background"],
+            )
+
     def test_dice_roll_choice_has_audio_marker(self):
         client = game.app.test_client()
         with client.session_transaction() as session:
