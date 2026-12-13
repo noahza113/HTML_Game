@@ -738,14 +738,23 @@
                 "The woman squints her eyes, looking through you rather than at you.",
                 "???: \"What baker? Are you lost?\"",
                 "Player: \"Nevermind…\"",
-                "You decide to move on to another person. Anybody would give you a better answer than a drunk woman.",
+                "You decide to move on to another person. Anybody would give you a better answer than a drunk woman."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Move on", "next_id": "bakery_missing" }
+            ]
+        },
+        "bakery_missing": {
+            "text": [
                 "But the next person says the same thing.",
                 "And the next, then the next.",
                 "You want to believe you have the wrong person, but you heard Francesca say his name clear as day.",
                 "Just as you saw the man that first found you. Francesca didn’t know him either.",
                 "There is buzzing in your ears. Your head is pounding, mind reeling. Something is missing."
             ],
-            "sanity_change": 0,
+            "sanity_change": -10,
             "health_change": 0,
             "choices":[
             { "label": "Try to remember", "next_id": "bakery_remember" },
