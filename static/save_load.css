@@ -1,0 +1,112 @@
+#save-load-controls {
+    position: fixed;
+    left: 25px;
+    bottom: 20px;
+    z-index: 1001;
+    display: flex;
+    gap: 10px;
+}
+
+.save-load-button {
+    padding: 10px 14px;
+    border: 2px solid black;
+    background-color: #FFEEDD;
+    color: #222;
+    font: 16px 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    cursor: pointer;
+}
+
+.save-load-button:hover {
+    background-color: #D5AC4E;
+}
+
+#save-load-dialog {
+    box-sizing: border-box;
+    width: min(560px, calc(100vw - 32px));
+    padding: 20px 24px;
+    border: 2px solid black;
+    background-color: #FFEEDD;
+    color: #222;
+    font: 16px 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+#save-load-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#save-load-dialog h2 {
+    margin: 0 0 14px;
+    font-size: 24px;
+}
+
+#save-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.save-slot {
+    display: flex;
+    gap: 8px;
+}
+
+.save-slot-button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 2px solid black;
+    background: white;
+    color: #222;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.save-slot-button:hover:not(:disabled) {
+    background: #F3DFA8;
+}
+
+.save-slot-button:disabled {
+    color: #777;
+    cursor: default;
+}
+
+.save-slot-details {
+    font-size: 14px;
+}
+
+.save-slot-preview {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    color: #444;
+}
+
+.save-slot-delete,
+#save-load-close {
+    padding: 6px 12px;
+    border: 2px solid black;
+    background: #FFEEDD;
+    color: #222;
+    font: inherit;
+    cursor: pointer;
+}
+
+.save-slot-delete:hover,
+#save-load-close:hover {
+    background: #D5AC4E;
+}
+
+#save-load-status {
+    min-height: 1.2em;
+    margin: 12px 0;
+}
+
+#save-load-status.error {
+    color: #8b001b;
+}

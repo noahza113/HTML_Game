@@ -4,20 +4,22 @@
     <meta charset ="UTF-8">
     <title>Welcome to Heavensborough</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='index_styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='save_load.css') }}">
   </head>
   <body>
       <div>
       <h1>Welcome to <br> Heavensborough</h1>
       <p>
-          <a href="{{ url_for('story') }}">New Game</a>
+          <a href="{{ url_for('new_game') }}">New Game</a>
       </p>
       <br>
       <p>
-          <a href="{{ url_for('story') }}">Load Game</a>
+          <a href="#" data-save-load="load">Load Game</a>
       </p>
   </div>
   <audio id="background-music" loop preload="metadata" src="{{ url_for('background_music') }}"></audio>
   <button id="background-music-toggle" type="button" aria-pressed="false">Play music</button>
   <script src="{{ url_for('static', filename='background_music.js') }}"></script>
+  <script src="{{ url_for('static', filename='save_load.js') }}"></script>
   </body>
 </html>
