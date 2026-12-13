@@ -3,6 +3,7 @@
   <head>
     <title>Welcome to Heavensborough</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='story_styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='save_load.css') }}">
   </head>
   <body class ="{% if low_sanity %}low-sanity{% endif %}">
     <main class="container">
@@ -305,5 +306,10 @@
       <audio id="background-music" loop preload="metadata" src="{{ url_for('background_music') }}"></audio>
       <button id="background-music-toggle" type="button" aria-pressed="true">🔈</button>
       <script src="{{ url_for('static', filename='background_music.js') }}"></script>
+      <div id="save-load-controls">
+        <button type="button" class="save-load-button" data-save-load="save">Save</button>
+        <button type="button" class="save-load-button" data-save-load="load">Load</button>
+      </div>
+      <script src="{{ url_for('static', filename='save_load.js') }}"></script>
   </body>
 </html>

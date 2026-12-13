@@ -4,7 +4,7 @@ import copy
 import json
 import os
 import random
-from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory
+from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory, jsonify
 
 app = Flask(__name__)
 app.secret_key = "heavensborough_secret_key"
@@ -208,6 +208,121 @@ def choice():
 def reset():
     session.clear()
     return redirect(url_for("index"))
+
+
+@app.route("/new_game")
+def new_game():
+    init_game_state()
+    return redirect(url_for("story"))
+
+
+# ---------- Save / Load ----------
+# Saves live in the player's browser (localStorage). The server builds the
+# snapshot and validates it on load, so an edited or outdated save can't
+# put the game into a broken state.
+
+SAVE_VERSION = 1
+MAX_STAT = 1_000_000
+
+
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool) and abs(value) <= MAX_STAT
+
+
+def _validate_int_dict(value, field, non_negative=False):
+    if not isinstance(value, dict):
+        raise ValueError(f"{field} must be an object")
+    for key, count in value.items():
+        if not isinstance(key, str) or not _is_int(count):
+            raise ValueError(f"{field} has an invalid entry")
+        if non_negative and count < 0:
+            raise ValueError(f"{field} cannot contain negative values")
+    return dict(value)
+
+
+def validate_save_state(data):
+    # Returns a clean game state built only from known, well-formed fields
+    if not isinstance(data, dict):
+        raise ValueError("Save data must be an object")
+
+    scenes = PLAYBOOK.get("scenes", {})
+    scene_id = data.get("current_scene_id")
+    if not isinstance(scene_id, str) or scene_id not in scenes:
+        raise ValueError("Save refers to an unknown scene")
+
+    page = data.get("page", 0)
+    # +1 allows for the roll-result line added to dwarf_win / dwarf_loss
+    max_page = len(scenes[scene_id].get("text", [])) + 1
+    if not _is_int(page) or not 0 <= page <= max_page:
+        raise ValueError("Save has an invalid page")
+
+    status = _validate_int_dict(data.get("playerStatus"), "playerStatus")
+    if "Health" not in status or "Sanity" not in status:
+        raise ValueError("playerStatus must include Health and Sanity")
+
+    inventory = _validate_int_dict(data.get("playerInv"), "playerInv", non_negative=True)
+    endings = _validate_int_dict(
+        data.get("endings", copy.deepcopy(PLAYBOOK.get("endings", {}))), "endings"
+    )
+
+    last_roll = data.get("last_roll")
+    if last_roll is not None:
+        if (
+            not isinstance(last_roll, dict)
+            or not all(_is_int(last_roll.get(k)) for k in ("roll", "modifier", "total", "dc"))
+            or not isinstance(last_roll.get("passed"), bool)
+        ):
+            raise ValueError("Save has an invalid dice roll")
+        last_roll = {k: last_roll[k] for k in ("roll", "modifier", "total", "dc", "passed")}
+
+    return {
+        "current_scene_id": scene_id,
+        "page": page,
+        "playerStatus": status,
+        "playerInv": inventory,
+        "endings": endings,
+        "last_roll": last_roll,
+    }
+
+
+def save_summary(state):
+    # Short description shown on a save slot
+    scene = PLAYBOOK.get("scenes", {}).get(state["current_scene_id"], {})
+    text_lines = scene.get("text", [])
+    preview = ""
+    if text_lines:
+        preview = text_lines[min(state.get("page", 0), len(text_lines) - 1)]
+        if len(preview) > 90:
+            preview = preview[:87].rstrip() + "..."
+    return {
+        "preview": preview,
+        "health": state["playerStatus"].get("Health"),
+        "sanity": state["playerStatus"].get("Sanity"),
+    }
+
+
+@app.route("/api/save", methods=["GET"])
+def api_save():
+    if "game_state" not in session:
+        return jsonify({"error": "No game in progress"}), 400
+    try:
+        state = validate_save_state(session["game_state"])
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    return jsonify({"version": SAVE_VERSION, "state": state, "summary": save_summary(state)})
+
+
+@app.route("/api/load", methods=["POST"])
+def api_load():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or payload.get("version") != SAVE_VERSION:
+        return jsonify({"error": "This save file is not compatible"}), 400
+    try:
+        state = validate_save_state(payload.get("state"))
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    session["game_state"] = state
+    return jsonify({"ok": True, "redirect": url_for("story")})
         
 
 if __name__ == "__main__":
