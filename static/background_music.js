@@ -5,7 +5,7 @@ const musicPositionKey = "backgroundMusicPosition";
 
 function updateMusicToggle() {
   const isPlaying = !backgroundMusic.paused;
-  musicToggle.textContent = isPlaying ? "Pause music" : "Play music";
+  musicToggle.textContent = isPlaying ? "🔇" : "🔈";
   musicToggle.setAttribute("aria-pressed", String(isPlaying));
 }
 

@@ -431,7 +431,7 @@
             ],
             "sanity_change": 5,
             "health_change": 0,
-            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "a2p1" } ]
         },
         "ending_brother": {
             "text": [
@@ -459,8 +459,8 @@
                 "You take Francesca's hand in a firm handshake and mirror her smile."
             ],
             "sanity_change": 5,
-            "health_change": 20,
-            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+            "health_change": 0,
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "a2p1" } ]
         },
         "brother_memory": {
             "text": [
@@ -472,7 +472,7 @@
             ],
             "sanity_change": 5,
             "health_change": 20,
-            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "end_demo" } ]
+            "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "a2p1" } ]
         },
         "brother_sibling": {
             "text": [
