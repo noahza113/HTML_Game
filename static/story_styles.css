@@ -27,6 +27,7 @@ header {
 
 #stats-bar {
     position: static;
+    order: 0;
     padding: 10px 14px;
     border: 2px solid black;
     background-color: #FFEEDD;
@@ -34,8 +35,69 @@ header {
     line-height: 1.35;
 }
 
+#last-roll {
+    margin-top: 8px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.stat-value.stat-decreased {
+    animation: stat-decrease 900ms ease-out;
+}
+
+.stat-value.stat-increased {
+    animation: stat-increase 900ms ease-out;
+}
+
+.stat-delta {
+    display: inline-block;
+    font-size: 0.8em;
+    font-weight: bold;
+    animation: stat-delta-fly 900ms ease-out both;
+}
+
+.stat-delta.stat-decreased {
+    color: #b3261e;
+}
+
+.stat-delta.stat-increased {
+    color: #247a38;
+}
+
+@keyframes stat-decrease {
+    0%, 45% { color: #b3261e; }
+    100% { color: inherit; }
+}
+
+@keyframes stat-increase {
+    0%, 45% { color: #247a38; }
+    100% { color: inherit; }
+}
+
+@keyframes stat-delta-fly {
+    0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+    20% { opacity: 1; transform: translateY(0) scale(1.1); }
+    100% { opacity: 0; transform: translateY(-18px) scale(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-value.stat-decreased,
+    .stat-value.stat-increased,
+    .stat-delta {
+        animation: none;
+    }
+
+    .stat-value.stat-decreased { color: #b3261e; }
+    .stat-value.stat-increased { color: #247a38; }
+}
+
 #stats-container a {
     position: static;
+    order: 1;
     margin: 10px 0 0;
 }
 

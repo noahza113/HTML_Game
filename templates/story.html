@@ -9,17 +9,35 @@
     <main class="container" data-background-image="{{ background_url }}">
       <header>
         <div id="stats-container">
+          {% set health_delta = status_change.get('health', 0) if status_change else 0 %}
+          {% set sanity_delta = status_change.get('sanity', 0) if status_change else 0 %}
           <div id="stats-bar">
-            <b>Health:</b> {{ state.playerStatus.Health }}
-            <br>
-            <b>Sanity:</b> {{ state.playerStatus.Sanity }}
+            <div class="stat-row">
+              <b>Health:</b>
+              <span class="stat-value {% if health_delta < 0 %}stat-decreased{% elif health_delta > 0 %}stat-increased{% endif %}"
+                    data-stat="health"
+                    data-previous="{{ state.playerStatus.Health - health_delta }}">{{ state.playerStatus.Health }}</span>
+              {% if health_delta %}
+                <span class="stat-delta {{ 'stat-decreased' if health_delta < 0 else 'stat-increased' }}" aria-hidden="true">{{ '+' if health_delta > 0 else '' }}{{ health_delta }}</span>
+              {% endif %}
+            </div>
+            <div class="stat-row">
+              <b>Sanity:</b>
+              <span class="stat-value {% if sanity_delta < 0 %}stat-decreased{% elif sanity_delta > 0 %}stat-increased{% endif %}"
+                    data-stat="sanity"
+                    data-previous="{{ state.playerStatus.Sanity - sanity_delta }}">{{ state.playerStatus.Sanity }}</span>
+              {% if sanity_delta %}
+                <span class="stat-delta {{ 'stat-decreased' if sanity_delta < 0 else 'stat-increased' }}" aria-hidden="true">{{ '+' if sanity_delta > 0 else '' }}{{ sanity_delta }}</span>
+              {% endif %}
+            </div>
             {% if state.last_roll %}
-              <br>
-              <b>Last roll:</b> {{ state.last_roll.roll }}
-              ({{ "Success" if state.last_roll.passed else "Failure" }})
+              <div id="last-roll">
+                <b>Last roll:</b> {{ state.last_roll.roll }}
+                ({{ "Success" if state.last_roll.passed else "Failure" }})
+              </div>
             {% endif %}
           </div>
-          <a href="/reset">↻</a>
+          <a href="/reset">↩</a>
         </div>
           <details id="inventory-panel">
             <summary class="inventory-toggle">Inventory</summary>
@@ -124,8 +142,7 @@
           <form id="choices" action="{{ url_for('choice') }}" method="POST">
           {% for choice in choices %}
             <button type="submit" name="next_id" value="{{ choice.next_id }}" class="choice_button"
-                    {% if choice.dice_roll %}data-dice-roll{% endif %}
-                    {% if choice.sanity_loss %}data-sanity-loss="true"{% endif %}>
+                    {% if choice.dice_roll %}data-dice-roll{% endif %}>
               {{ choice.label }}
             </button>
           {% endfor %}
@@ -135,6 +152,7 @@
       </main>
       <audio id="dice-roll-audio" preload="auto" src="{{ url_for('dice_roll_sound') }}"></audio>
       <audio id="sanity-loss-audio" preload="auto" src="{{ url_for('sanity_loss_sound') }}"></audio>
+      <audio id="hurt-sound-audio" preload="auto" src="{{ url_for('hurt_sound') }}"></audio>
       <script>
         let autoAdvanceTimer;
         let typingTimer;
@@ -155,10 +173,54 @@
           autoAdvanceTimer = null;
           typingTimer = null;
 
-          const choicesForm = document.getElementById("choices");
           const diceRollAudio = document.getElementById("dice-roll-audio");
           const sanityLossAudio = document.getElementById("sanity-loss-audio");
+          const hurtSoundAudio = document.getElementById("hurt-sound-audio");
 
+          document.querySelectorAll(".stat-value.stat-decreased, .stat-value.stat-increased")
+            .forEach((stat) => {
+              const previous = Number(stat.dataset.previous);
+              const current = Number(stat.textContent);
+              if (!Number.isFinite(previous) || !Number.isFinite(current)) {
+                return;
+              }
+
+              if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                stat.textContent = String(current);
+                return;
+              }
+
+              const startedAt = performance.now();
+              const duration = 650;
+              const animateValue = (now) => {
+                const progress = Math.min((now - startedAt) / duration, 1);
+                stat.textContent = String(Math.round(previous + (current - previous) * progress));
+                if (progress < 1) {
+                  requestAnimationFrame(animateValue);
+                }
+              };
+              requestAnimationFrame(animateValue);
+            });
+
+          if (
+            hurtSoundAudio &&
+            document.querySelector('.stat-value[data-stat="health"].stat-decreased')
+          ) {
+            hurtSoundAudio.play().catch((error) => {
+              console.error(`Could not play audio effect ${hurtSoundAudio.src}:`, error);
+            });
+          }
+
+          if (
+            sanityLossAudio &&
+            document.querySelector('.stat-value[data-stat="sanity"].stat-decreased')
+          ) {
+            sanityLossAudio.play().catch((error) => {
+              console.error(`Could not play audio effect ${sanityLossAudio.src}:`, error);
+            });
+          }
+
+          const choicesForm = document.getElementById("choices");
           if (choicesForm && diceRollAudio) {
             let waitingForAudioEffects = false;
             choicesForm.addEventListener("submit", (event) => {
@@ -170,9 +232,6 @@
               const audioEffects = [];
               if (submitter.hasAttribute("data-dice-roll")) {
                 audioEffects.push(diceRollAudio);
-              }
-              if (submitter.dataset.sanityLoss === "true") {
-                audioEffects.push(sanityLossAudio);
               }
               if (audioEffects.length === 0) {
                 return;

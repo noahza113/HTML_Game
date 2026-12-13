@@ -4,17 +4,23 @@ body {
     place-items: start;
     text-align: left;
     margin: 50px;
-    background-image:url("https://images.presentationgo.com/2025/07/dark-brushes-background-texture.jpg");
+    background-image: url("/backgrounds/title_page.jpeg");
     background-size:cover;
     background-repeat:no-repeat;
     }
 
+@font-face {
+    font-family: "POLTT";
+    src: url("/static/POLTT___.TTF") format("truetype");
+    font-display: swap;
+}
 
 h1 {
-    font-size: 110px;
+    font-size: 105px;
+    font-weight:lighter;
     color:#EECF6D;
     padding:20px;
-    font-family:"Monotype Corsiva", "Apple Chancery", "ITC Zapf Chancery", "URW Chancery L", cursive;
+    font-family:"POLTT", "Party LET", Papyrus, fantasy;
     }
 
 

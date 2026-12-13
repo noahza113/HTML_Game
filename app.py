@@ -83,6 +83,12 @@ def sanity_loss_sound():
     )
 
 
+@app.route("/sounds/hurt")
+def hurt_sound():
+    sounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sounds")
+    return send_from_directory(sounds_path, "hurt_sound.mp3", mimetype="audio/mpeg")
+
+
 @app.route("/sounds/background-music")
 def background_music():
     sounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sounds")
@@ -105,6 +111,8 @@ def story():
         init_game_state()
 
     state = session["game_state"]
+    status_change = state.pop("last_status_change", None)
+    session["game_state"] = state
     scenes = PLAYBOOK.get("scenes", {})
 
     if request.method == "POST" and request.form.get("page_next") == "page_next":
@@ -152,18 +160,7 @@ def story():
     for choice in current_scene.get("choices", []):
         req_item = choice.get("required_item")
         if not req_item or state["playerInv"].get(req_item, 0) > 0:
-            choice_for_template = dict(choice)
-            dice_roll = choice.get("dice_roll")
-            possible_scenes = (
-                [dice_roll.get("success_scene"), dice_roll.get("failure_scene")]
-                if dice_roll
-                else [choice.get("next_id")]
-            )
-            choice_for_template["sanity_loss"] = bool(possible_scenes) and all(
-                scenes.get(possible_scene, {}).get("sanity_change", 0) < 0
-                for possible_scene in possible_scenes
-            )
-            available_choices.append(choice_for_template)
+            available_choices.append(choice)
 
     low_sanity = state["playerStatus"].get("Sanity", 100) < 75
     health = state["playerStatus"].get("Health", 100)
@@ -177,6 +174,7 @@ def story():
         health=health,
         sanity=sanity,
         state=state,
+        status_change=status_change,
         background_url=(
             url_for("story_background", filename=state["current_background"])
             if state.get("current_background")
@@ -233,8 +231,15 @@ def choice():
         state["current_background"] = next_scene["background"]
     state["current_scene_id"] = next_id
     state["page"] = 0
-    state["playerStatus"]["Health"] += next_scene.get("health_change", 0)
-    state["playerStatus"]["Sanity"] += next_scene.get("sanity_change", 0)
+    health_change = next_scene.get("health_change", 0)
+    sanity_change = next_scene.get("sanity_change", 0)
+    state["playerStatus"]["Health"] += health_change
+    state["playerStatus"]["Sanity"] += sanity_change
+    state["last_status_change"] = (
+        {"health": health_change, "sanity": sanity_change}
+        if health_change or sanity_change
+        else None
+    )
 
     session["game_state"] = state
     return redirect(url_for("story"))

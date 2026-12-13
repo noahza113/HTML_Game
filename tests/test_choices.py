@@ -84,6 +84,40 @@ class ChoiceTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.mimetype, "audio/mpeg")
 
+    def test_hurt_sound_is_served(self):
+        response = game.app.test_client().get("/sounds/hurt")
+        self.addCleanup(response.close)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "audio/mpeg")
+
+    def test_stat_decrease_is_shown_once_after_scene_change(self):
+        client = game.app.test_client()
+        with client.session_transaction() as session:
+            session["game_state"] = {
+                "current_scene_id": "a1_old_man",
+                "page": 0,
+                "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
+                "playerInv": copy.deepcopy(game.PLAYBOOK["playerInv"]),
+                "last_roll": None,
+            }
+
+        response = client.post("/choice", data={"next_id": "a1_old_man_hit"})
+        self.assertEqual(response.status_code, 302)
+
+        response = client.get("/story")
+        self.addCleanup(response.close)
+        self.assertIn(b'data-previous="100">95</span>', response.data)
+        self.assertIn(b'class="stat-delta stat-decreased" aria-hidden="true">-5</span>', response.data)
+        self.assertIn(b'id="hurt-sound-audio"', response.data)
+
+        with client.session_transaction() as session:
+            self.assertNotIn("last_status_change", session["game_state"])
+
+        response = client.get("/story")
+        self.addCleanup(response.close)
+        self.assertNotIn(b'class="stat-delta stat-decreased"', response.data)
+
     def test_every_choice_transitions_to_its_target(self):
         game.app.config["TESTING"] = True
 
