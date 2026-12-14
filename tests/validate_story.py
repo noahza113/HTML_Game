@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-PLAYBOOK = Path(__file__).parent / "story" / "playbook.json"
+PLAYBOOK = Path(__file__).resolve().parent.parent / "story" / "playbook.json"
 
 
 def main():
