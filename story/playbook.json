@@ -489,6 +489,18 @@
             { "label": "Swat at him to make sure he's real", "next_id": "a2_berry_hit" }
             ]
         },
+        "a2_berry_walk": {
+            "text": [
+                "Your steps don't falter as you head further into the woods, swatting beside your ear as if to ward off every illusory sound that finds you. Very quickly, your feet come to a stop anyway, a wild thicket looming over you. You can tell it is the only thing barring you from the stream.",
+                "There are moving shadows between the trees, and relentless buzzing from the leaves. Vines hang down like lifeless arms, swinging and creaking in the brisk wind.",
+                "Careful of brambles and thorns, you squeeze past elms grown so close together that they almost form cages around you. The smell of blight follows you like a whisper of death. You are almost slapped in the face by a stray vine, your vision obstructed by decaying bark and your head dizzy from the swell."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Turn around", "next_id": "a2_berry_turn" }
+            ]
+        },
         "a2_berry_thank": {
             "text": [
                 "The man simply gives you a small smile, his eyes difficult to read.",
@@ -562,6 +574,19 @@
             { "label": "Resist", "next_id": "a2_stew_extra" },
             { "label": "Resist", "next_id": "a2_stew_extra" },
             { "label": "Resist", "next_id": "a2_stew_extra" }
+            ]
+        },
+        "a2_berry_question": {
+            "text": [
+                "He shoves his hand inside his pocket to rummage around. His had seems to twist anc contort inside, the expression on his face never changing. You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
+                "???: \"Berries.\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices": [
+                { "label": "Resist", "next_id": "a2_stew_extra" },
+                { "label": "Resist", "next_id": "a2_stew_extra" },
+                { "label": "Resist", "next_id": "a2_stew_extra" }
             ]
         },
         "a2_stew_extra": {
