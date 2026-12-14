@@ -115,6 +115,12 @@ def story():
     session["game_state"] = state
     scenes = PLAYBOOK.get("scenes", {})
 
+    # Handle page navigation
+    if request.method == "POST" and request.form.get("page_back") == "page_back":
+        state["page"] = max(0, state.get("page", 0) - 1)
+        session["game_state"] = state
+        return redirect(url_for("story"))
+
     if request.method == "POST" and request.form.get("page_next") == "page_next":
         state["page"] = state.get("page", 0) + 1
         session["game_state"] = state

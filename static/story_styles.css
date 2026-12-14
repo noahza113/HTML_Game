@@ -209,9 +209,13 @@ form {
     border-width: 2px;
     padding: 15px;
     padding-bottom: 15px;
-    position: fixed;
-    top:600px;
-    left:85px;
+    position: relative;
+}
+
+
+
+#story-form {
+    padding-bottom: 70px;
 }
 
 
@@ -243,17 +247,21 @@ form {
 }
 
 
+.back_button {
+    left: 10px;
+    right: auto;
+}
+
+
 #choices {
     box-sizing: border-box;
+    display: flex;
     flex-direction: column;
     gap: 12px;
     width: min(1300px, calc(100vw - 52px));
-    height: auto;
     max-height: calc(100vh - 40px);
     overflow-y: auto;
-    top: auto;
-    bottom: 4px;
-    margin-bottom: 110px;
+    margin: 0 auto;
 }
 
 
@@ -303,9 +311,8 @@ a {
 }
 
 #story-form .reading-controls {
-    position: absolute;
-    top: 156px;
-    left: 982px;
+    position: static;
+    margin: 0 0 16 px;
 }
 
 .roll-badge {

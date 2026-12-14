@@ -126,6 +126,16 @@
             </div>
             </span>
             <p id="story-text">{{ scene }}</p>
+            {% if state.get('page', 0) > 0 %}
+              <button
+                type="submit"
+                name="page_back"
+                value="page_back"
+                class="next_button back_button"
+              >
+                ← Back
+              </button>
+              {% endif %}
             {% if not is_terminal %}
               <button 
                 type="submit" 
