@@ -454,17 +454,12 @@
 
 
 
-        
+
         "a2p1": {
             "text": [
-                "The acrid poison in your stomach barely settles before you're off on your first task:",
-                "Picking berries.",
-                "Francesca laughed in your face when you told her where you were going. Her nice attitude didn't last very long after you got out of bed.",
-                "Your boots squelch against the ground as you trek further into the woods surrounding Heavensborough, the mulch and mud soft from night rain.",
-                "There are no berry shrubs in sight. Only dark canopies and fungi-infected ash trees.",
-                "Or so you think, before you hear the trickle of a nearby stream.",
-                "Following the sound of splashing water, you make your way over. The buzzing of cicadas grows louder with every step you take, though it's barely more than a whisper in your ear.",
-                "It's almost as if someone is calling your name, just behind your shoulder."
+                "The acrid poison in your stomach barely settles before you're off on your first task: Picking berries. Francesca laughed in your face when you told her where you were going. Her nice attitude didn't last very long after you got out of bed.",
+                "Your boots squelch against the ground as you trek further into the woods surrounding Heavensborough, the mulch and mud soft from night rain. There are no berry shrubs in sight. Only dark canopies and fungi-infected ash trees. Or so you think, before you hear the trickle of a nearby stream.",
+                "Following the sound of splashing water, you make your way over. The buzzing of cicadas grows louder with every step you take, though it's barely more than a whisper in your ear. It's almost as if someone is calling your name, just behind your shoulder."
             ],
             "sanity_change": 0,
             "health_change": 0,
