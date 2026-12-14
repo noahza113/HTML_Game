@@ -194,28 +194,26 @@ header {
 form {
     width:1300px;
     height: auto;
-    min-height: 120px;
+    min-height: 100px;
     text-align: left;
     font-family: "Georgia";
     font-weight: normal;
     font-size: 25px;
     color:white;
-    margin: 10px;
-    margin-bottom: 100px;
+    margin: 5x;
     background-color: rgb(17, 17, 17);
     border-style: solid;
     border-color: black;
     border-radius: 10px;
     border-width: 2px;
     padding: 15px;
-    padding-bottom: 15px;
     position: relative;
 }
 
 
 
 #story-form {
-    padding-bottom: 70px;
+    padding-bottom: 40px;
 }
 
 
@@ -227,7 +225,7 @@ form {
     border-color: black;
     padding: 6px;
     padding-top: 3px;
-    padding-bottom: 3px;
+    padding-bottom: 5px;
     position:absolute;
     right:0px;
     bottom: 0px;
@@ -268,7 +266,7 @@ form {
 #choices .choice_button {
     box-sizing: border-box;
     width: 100%;
-    margin: 0;
+    margin: 0px;
     text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -340,7 +338,7 @@ a {
     margin: 12px;
     padding: 12px 16px;
     position: fixed;
-    top: 768px;
+    top: 540px;
     left: 85px;
     border: 2px solid #a00020;
     background: #fff0f0;

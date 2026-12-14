@@ -545,7 +545,7 @@
             "health_change": 0,
             "choices":[
             { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "a2_berry_impossible" },
-            { "label": "\"What do you mean\"", "next_id": "a2_berry_question" }
+            { "label": "\"What do you mean?\"", "next_id": "a2_berry_question" }
             ]
         },
         "a2_berry_hit": {
@@ -792,7 +792,25 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
-            "background":"kitchen_day.png",
+            "choices":[
+            { "label": "Enter the room", "next_id": "a3_francesca_room" }
+            ]
+        },
+        "a3_francesca_wrong": {
+            "text": [
+                "Holding out the basket of berries, the question comes out sharp; a laid trap to snare her lies she believes to be true. You stare unblinkingly at Francesca, waiting for something that will confirm all your suspicions.",
+                "Even near death, she is as beautiful as the light of dawn.",
+                "Francesca: “What? What are you talking about? I told you Nessus wanted them for his horses.”",
+                "Francesca: “Oh gods, where were you this entire time? Did you hit your head on the way?”",
+                "You barely listen to her scoldings, looking at her home anew.",
+                "By the door hangs a leather hat Francesca has never worn, and no more than a step away, lies a pair of worn boots much too big for her.",
+                "In the hallway to her bedroom, shadows gather around the farthest room, the door ajar.",
+                "Before you left with the berries, you never once wondered what that room was. You never saw it in the first place.",
+                "You rush over to the room, ignoring Francesca’s increasingly frantic questions about your seemingly waning sanity."
+
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
             "choices":[
             { "label": "Enter the room", "next_id": "a3_francesca_room" }
             ]
@@ -949,6 +967,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"town_dull.jpeg",
             "choices":[
             { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape2" }
             ]
@@ -959,6 +978,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"forest_town.jpeg",
             "choices":[
             { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape3" }
             ]
@@ -970,6 +990,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"forest_berry.jpeg",
             "choices":[
             { "label": "Escape to the guildhall", "next_id": "a3_guildhall_enter" }
             ]
@@ -978,7 +999,17 @@
             "text": [
                 "The door creaks as you push it open, the light of the fireplace barely enough to illuminate the room.",
                 "Everything is as you left it, except for the singular piece of parchment stuck to the questboard. Even from the door, you can make out the lettering of Heavensborough.",
-                "The questions that had wanted to burst out in Francesca’s home return tenfold. Your mouth gasps open to yell something, anything, into the quiet room.",
+                "The questions that had wanted to burst out in Francesca’s home return tenfold. Your mouth gasps open to yell something, anything, into the quiet room."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "background":"guildhall.jpeg",
+            "choices":[
+            { "label": "Question them", "next_id": "a3_guildhall_hydra" }
+            ]
+        },
+        "a3_guildhall_hydra": {
+            "text": [
                 "Three heads and six eyes all turn to you in unison, the fire in the room flickering out to a puff of smoke. The words die in your throat.",
                 "The leathery white of their skin glows, even in the dark. Wide smiles carve into their faces as they all stare.",
                 "Every hair on your arm stands on end. Icy fear cuts into your spine.",
@@ -986,6 +1017,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"guildhall_dark.jpeg",
             "choices":[
             { "label": "Fight", "next_id": "a3_guildhall_fight" },
             { "label": "Run", "next_id": "a3_guildhall_run" }
@@ -1006,11 +1038,11 @@
             "choices":[
             { "label": "Slash the heads", "next_id": "a3_guildhall_slash" },
             { "label": "Pierce its body", "next_id": "a3_guildhall_pierce" },
-            { "label": "Light a fire", "next_id": "a3_guildhall_fire" },
+            { "label": "Light a fire", "next_id": "a3_guildhall_fire_attempt" },
             { "label": "Run", "next_id": "a3_guildhall_run" }
             ]
         },
-        "a3_guildhall_fire": {
+        "a3_guildhall_fire_attempt": {
             "text": [
                 "You run between the gargantuan heads and underneath its body, slick with purge and reeking of freshly-dug graves.",
                 "The heads follow you, surging forward to meet you at every step. You pray to every god you know, holding your breath every time you feel its presence beside you.",
@@ -1018,7 +1050,16 @@
                 "You skid to a stop at the edge of the fireplace, hands frantically searching for a tinderbox. Your fingers brush along weathered stones, old soot, and the molding wood of the mantle.",
                 "Cold metal bumps against your wrist, then a clink before you feel it drop to the floor.",
                 "You drop to the floor, scrambling to search for the flint and fire steel. Guttural groaning comes from behind you—the hair at your nape lifting at each dank breath the creature takes.",
-                "Blind and terrified, you scoop up the only objects within your reach. You whisper a quick prayer, striking them together hard enough to crack stone.",
+                "Blind and terrified, you scoop up the only objects within your reach. You whisper a quick prayer, striking them together hard enough to crack stone."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Light the fire", "next_id": "a3_guildhall_fire" }
+            ]
+        },
+        "a3_guildhall_fire": {
+            "text": [
                 "A fire blazes to life before you, and the groaning behind you stops. The creature has stopped breathing.",
                 "You slowly turn around.",
                 "All three heads have come to face you, lined up like smiling dolls. They have stilled so considerably, you wonder if the sight of fire was enough to kill it.",
@@ -1027,6 +1068,7 @@
             ],
             "sanity_change": 0,
             "health_change": 0,
+            "background":"guildhall_fire.jpeg",
             "choices":[
             { "label": "Swing",
                     "next_id": "a3_guildhall_roll",
@@ -1080,6 +1122,7 @@
             ],
             "sanity_change": 0,
             "health_change": -10,
+            "background":"guildhall.jpeg",
             "choices":[
             { "label": "Rest", "next_id": "ending6" }
             ]
