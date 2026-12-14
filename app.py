@@ -76,10 +76,7 @@ def dice_roll_sound():
 @app.route("/sounds/sanity-loss")
 def sanity_loss_sound():
     sounds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sounds")
-    return send_from_directory(
-        sounds_path,
-        "heartbeatloop.mp3",
-        mimetype="audio/mpeg",
+    return send_from_directory(sounds_path, "heartbeatloop.mp3", mimetype="audio/mpeg",
     )
 
 
