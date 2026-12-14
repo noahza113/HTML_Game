@@ -28,20 +28,20 @@ class DiceDisplayTests(unittest.TestCase):
         return response.get_data(as_text=True)
 
     def test_result_scenes_come_from_playbook(self):
-        self.assertEqual(game.DICE_RESULT_SCENES, {"dwarf_win", "dwarf_loss"})
+        self.assertEqual(game.DICE_RESULT_SCENES, {"a1_dwarf_win", "a1_dwarf_loss"})
 
     def test_dice_shown_on_first_page_of_result_scene(self):
-        html = self.render(roll_state("dwarf_win", 0, roll=14, modifier=2))
+        html = self.render(roll_state("a1_dwarf_win", 0, roll=14, modifier=2))
         self.assertIn('class="dice-roll success"', html)
         self.assertIn('data-roll="14"', html)
         self.assertIn("vs DC 11", html)
 
     def test_failed_roll_is_marked_failure(self):
-        html = self.render(roll_state("dwarf_loss", 0, roll=3))
+        html = self.render(roll_state("a1_dwarf_loss", 0, roll=3))
         self.assertIn('class="dice-roll failure"', html)
 
     def test_dice_hidden_on_later_pages_and_other_scenes(self):
-        self.assertNotIn('class="dice-roll', self.render(roll_state("dwarf_win", 1)))
+        self.assertNotIn('class="dice-roll', self.render(roll_state("a1_dwarf_win", 1)))
         self.assertNotIn('class="dice-roll', self.render(roll_state("a1p1", 0)))
 
 

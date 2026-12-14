@@ -36,10 +36,10 @@ class ChoiceTests(unittest.TestCase):
 
     def test_story_background_updates_when_scene_sets_a_new_background(self):
         client = game.app.test_client()
-        next_scene = game.PLAYBOOK["scenes"]["nightshade_road"]
+        next_scene = game.PLAYBOOK["scenes"]["a1_nightshade_road"]
         with client.session_transaction() as session:
             session["game_state"] = {
-                "current_scene_id": "quest_one",
+                "current_scene_id": "a1_quest_one",
                 "current_background": "guildhall.jpeg",
                 "page": 0,
                 "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
@@ -49,7 +49,7 @@ class ChoiceTests(unittest.TestCase):
 
         response = client.post(
             "/choice",
-            data={"next_id": "nightshade_road"},
+            data={"next_id": "a1_nightshade_road"},
         )
         self.addCleanup(response.close)
         self.assertEqual(response.status_code, 302)
@@ -64,7 +64,7 @@ class ChoiceTests(unittest.TestCase):
         client = game.app.test_client()
         with client.session_transaction() as session:
             session["game_state"] = {
-                "current_scene_id": "dwarf_fight",
+                "current_scene_id": "a1_dwarf_fight",
                 "page": 4,
                 "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
                 "playerInv": copy.deepcopy(game.PLAYBOOK["playerInv"]),

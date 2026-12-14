@@ -187,9 +187,14 @@ header {
     background-color: #D5AC4E;
 }
 
+#story-text {
+    white-space: pre-line;
+}
+
 form {
     width:1300px;
-    height: 120px;
+    height: auto;
+    min-height: 120px;
     text-align: left;
     font-family: "Georgia";
     font-weight: normal;
