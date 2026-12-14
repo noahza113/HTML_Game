@@ -455,6 +455,11 @@
 
 
 
+
+
+
+
+
         "a2p1": {
             "text": [
                 "The acrid poison in your stomach barely settles before you're off on your first task: Picking berries. Francesca laughed in your face when you told her where you were going. Her nice attitude didn't last very long after you got out of bed.",
@@ -465,152 +470,131 @@
             "health_change": 0,
             "background":"forest_dark.jpeg",
             "choices":[
-            { "label": "Turn around", "next_id": "berry_turn" },
-            { "label": "Continue walking", "next_id": "berry_walk" }
+            { "label": "Turn around", "next_id": "a2_berry_turn" },
+            { "label": "Continue walking", "next_id": "a2_berry_walk" }
             ]
         },
-        "berry_turn": {
+        "a2_berry_turn": {
             "text": [
-                "You have a feeling Francesca followed you to make sure you didn't poison yourself again.",
-                "Putting on an exasperated face, you turn around.",
-                "Except no one is there.",
-                "A shiver goes down your spine. You have this irrational feeling that there are eyes peeking at you from behind every trunk in the woods.",
-                "The trees seem like they are covered in eyes, yet is it only the rotten bulbs of oyster mushrooms emerging from below the bark.",
-                "You try to shake off your nerves, scolding yourself for being so paranoid of nothing. As you turn around to continue on your way, the tension in your shoulders ease.",
-                "Your blood freezes cold and you are barely able to smother the scream climbing up your throat. Your fright doesn't last long, however.",
-                "This is the man that found you outside of Heavensborough."
+                "You have a feeling Francesca followed you to make sure you didn't poison yourself again. Putting on an exasperated face, you turn around. Except no one is there.",
+                "A shiver goes down your spine. You have this irrational feeling that there are eyes peeking at you from behind every trunk in the woods. The trees seem like they are covered in eyes, yet is it only the rotten bulbs of oyster mushrooms emerging from below the bark. You try to shake off your nerves, scolding yourself for being so paranoid of nothing. As you turn around to continue on your way, the tension in your shoulders ease.",
+                "Your blood freezes cold and you are barely able to smother the scream climbing up your throat. Your fright doesn't last long, however. This is the man that found you outside of Heavensborough."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"Oh, it's you! I've been meaning to thank you.\"", "next_id": "berry_thank" },
-            { "label": "\"My gods, you almost brought me back to the grave.\"", "next_id": "berry_scare" },
-            { "label": "\"Wait. You were the one who first found me, right?\"", "next_id": "berry_found" },
-            { "label": "Swat at him to make sure he's real", "next_id": "berry_hit" }
+            { "label": "\"Oh, it's you! I've been meaning to thank you.\"", "next_id": "a2_berry_thank" },
+            { "label": "\"My gods, you almost brought me back to the grave.\"", "next_id": "a2_berry_scare" },
+            { "label": "\"Wait. You were the one who first found me, right?\"", "next_id": "a2_berry_found" },
+            { "label": "Swat at him to make sure he's real", "next_id": "a2_berry_hit" }
             ]
         },
-        "berry_thank": {
+        "a2_berry_thank": {
             "text": [
                 "The man simply gives you a small smile, his eyes difficult to read.",
                 "???: \"When I saw you laying there, I couldn't just leave you. \"",
-                "He says it exactly like how Francesca said it. Their bond is obviously set in blood. Even their faces look like copies of each other.",
-                "Before you can respond, he shoves his hand inside his pocket to rummage around. His hand seems to twist and contort inside, the expression on his face never changing.",
-                "You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
+                "He says it exactly like how Francesca said it. Their bond is obviously set in blood. Even their faces look like copies of each other. Before you can respond, he shoves his hand inside his pocket to rummage around. His hand seems to twist and contort inside, the expression on his face never changing. You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
                 "???: \"Few…berries.\"",
-                "You take them carefully, checking each one to make sure he didn't end up collecting nightshade.",
-                "Satisfied with the berries, you look up to thank him, but all you see are swaying vines and dead foliage. You swear you can hear a faint melody echoing around you.",
-                "He is gone."
+                "You take them carefully, checking each one to make sure he didn't end up collecting nightshade. Satisfied with the berries, you look up to thank him, but all you see are swaying vines and dead foliage. You swear you can hear a faint melody echoing around you. He is gone."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Turn around", "next_id": "berry_turn" },
-            { "label": "Continue walking", "next_id": "berry_walk" }
+            { "label": "Turn around", "next_id": "a2_berry_turn" },
+            { "label": "Continue walking", "next_id": "a2_berry_walk" }
             ]
         },
-        "berry_scare": {
+        "a2_berry_scare": {
             "text": [
                 "The man simply gives you a small smile, his eyes difficult to read.",
                 "???: \"Afraid?\"",
                 "Player: \"Yes, afraid! I really, truly am grateful to you for finding me that night, but—\"",
-                "Without waiting for you to finish, he shoves his hand inside his pocket to rummage around. His hand seems to twist and contort inside, the expression on his face never changing.",
-                "You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
+                "Without waiting for you to finish, he shoves his hand inside his pocket to rummage around. His hand seems to twist and contort inside, the expression on his face never changing. You aren't sure if his pockets are just bigger than they seem, when he pulls out a handful of berries. He presents them to you with the same placid smile on his face.",
                 "???: \"Few…berries.\"",
-                "Deciding to be patient, you take them carefully, checking each one to make sure he didn't end up collecting nightshade.",
-                "Satisfied with the berries, you look up to thank him, but all you see are swaying vines and dead foliage. You swear you can hear a faint melody echoing around you.",
-                "He is gone."
+                "Deciding to be patient, you take them carefully, checking each one to make sure he didn't end up collecting nightshade. Satisfied with the berries, you look up to thank him, but all you see are swaying vines and dead foliage. You swear you can hear a faint melody echoing around you. He is gone."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Turn around", "next_id": "berry_turn" },
-            { "label": "Continue walking", "next_id": "berry_walk" }
+            { "label": "Turn around", "next_id": "a2_berry_turn" },
+            { "label": "Continue walking", "next_id": "a2_berry_walk" }
             ]
         },
-        "berry_found": {
+        "a2_berry_found": {
             "text": [
                 "The man simply gives you a small smile, his eyes difficult to read.",
                 "???: \"I was the one who found you.\"",
                 "Player: \"I knew it was you! Do you know Francesca?\"",
                 "The man's body seems to shudder at the name, but his face remains placid. His skin looks pallid and sunken, as if food had run short in Heavensborough.",
                 "???: \"Francesca…dangerous thing.\"",
-                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that  drenches your entire body."
+                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that drenches your entire body."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "berry_impossible" },
-            { "label": "\"What do you mean\"", "next_id": "berry_question" }
+            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "a2_berry_impossible" },
+            { "label": "\"What do you mean\"", "next_id": "a2_berry_question" }
             ]
         },
-        "berry_hit": {
+        "a2_berry_hit": {
             "text": [
                 "The man simply gives you a small smile, his eyes difficult to read.",
                 "???: \"I was the one who found you.\"",
                 "Player: \"I knew it was you! Do you know Francesca?\"",
                 "The man's body seems to shudder at the name, but his face remains placid. His skin looks pallid and sunken, as if food had run short in Heavensborough.",
                 "???: \"Francesca…dangerous thing.\"",
-                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that  drenches your entire body."
+                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that drenches your entire body."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "berry_impossible" },
-            { "label": "\"What do you mean\"", "next_id": "berry_question" }
+            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "a2_berry_impossible" },
+            { "label": "\"What do you mean\"", "next_id": "a2_berry_question" }
             ]
         },
-        "berry_impossible": {
+        "a2_berry_impossible": {
             "text": [
-                "His smile grows wider, but his eyes grow impossibly more empty. It's like staring at a fresh corpse; a flame snuffed out.",
-                "You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death.",
-                "You reach into [long glitch], nails clawing [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
+                "His smile grows wider, but his eyes grow impossibly more empty. It's like staring at a fresh corpse; a flame snuffed out. You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death. You reach into [long glitch], nails clawing [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
             ],
             "sanity_change": -10,
             "health_change": 0,
             "choices":[
-            { "label": "Resist", "next_id": "stew_extra" },
-            { "label": "Resist", "next_id": "stew_extra" },
-            { "label": "Resist", "next_id": "stew_extra" }
+            { "label": "Resist", "next_id": "a2_stew_extra" },
+            { "label": "Resist", "next_id": "a2_stew_extra" },
+            { "label": "Resist", "next_id": "a2_stew_extra" }
             ]
         },
-        "stew_extra": {
+        "a2_stew_extra": {
             "text": [
                 "Francesca: \"Wow, you found these pretty fast. Our gatherers usually take twice as long to even find any.\"",
-                "She inspects the berries, holding them up to the window as delicate sunlight shines through. Purple, red, and blue seem to swirl together in her hands.",
-                "Your hands and arms are scratched bloody from moving aside thorned branches, dried dirt slashing up your arm like old wounds.",
+                "She inspects the berries, holding them up to the window as delicate sunlight shines through. Purple, red, and blue seem to swirl together in her hands. Your hands and arms are scratched bloody from moving aside thorned branches, dried dirt slashing up your arm like old wounds.",
                 "Francesca: \"I'll get these packed up nice and pretty so Ciacco doesn't raise a fuss about it.\"",
-                "You barely look up from your meal to give her a quick nod, your mouth filled to the brim with hearty stew.",
-                "Before she leaves the room, she gives a pat on the back. The warmth in her hand lingers for a few moments.",
-                "You are alone. The house is impossibly quiet. As you eat, you take the time to observe Francesca's humble kitchen.",
-                "Almost everything is entirely wooden, except for the misshapen stone countertops. The stone has been polished to a slight shine, but the edges are still jagged at the corners.",
-                "Turning your attention back to the table, you stare at the third bowl of stew still steaming across from you.",
-                "You have your own serving, but perhaps another one wouldn't hurt. Francesca put an extra bowl aside for you, after all."
+                "You barely look up from your meal to give her a quick nod, your mouth filled to the brim with hearty stew. Before she leaves the room, she gives a pat on the back. The warmth in her hand lingers for a few moments.",
+                "You are alone. The house is impossibly quiet. As you eat, you take the time to observe Francesca's humble kitchen. Almost everything is entirely wooden, except for the misshapen stone countertops. The stone has been polished to a slight shine, but the edges are still jagged at the corners. Turning your attention back to the table, you stare at the third bowl of stew still steaming across from you. You have your own serving, but perhaps another one wouldn't hurt. Francesca put an extra bowl aside for you, after all."
             ],
             "sanity_change": 0,
             "health_change": -5,
             "background":"kitchen_day.png",
             "choices":[
-            { "label": "Take the stew", "next_id": "stew_take" },
-            { "label": "Ask Francesca about it", "next_id": "stew_extra" }
+            { "label": "Take the stew", "next_id": "a2_stew_take" },
+            { "label": "Ask Francesca about it", "next_id": "a2_stew_extra" }
             ]
         },
-        "stew_take": {
+        "a2_stew_take": {
             "text": [
-                "In just a few breaths, you return to your seat with the bowl of stew. The savory smell wafts up to your face, and you begin to salivate as if you haven't already finished a bowl.",
-                "Your spoon dips into the stew, stirring up the fresh vegetables inside. It glistens in the sunlight, dripping like sweet ichor, as you bring a spoonful to your mouth.",
+                "In just a few breaths, you return to your seat with the bowl of stew. The savory smell wafts up to your face, and you begin to salivate as if you haven't already finished a bowl. Your spoon dips into the stew, stirring up the fresh vegetables inside. It glistens in the sunlight, dripping like sweet ichor, as you bring a spoonful to your mouth.",
                 "Francesca: \"Hey!\"",
-                "An elbow meets your chest , then the bowl is snatched up from the table and stew splashes onto your tunic. Your spoon clatters to the floor, right next to the basket of berries Francesca had set down in a hurry.",
-                "You try to slop off chunks of potato with your hand, staring up at her, aghast."
+                "An elbow meets your chest , then the bowl is snatched up from the table and stew splashes onto your tunic. Your spoon clatters to the floor, right next to the basket of berries Francesca had set down in a hurry. You try to slop off chunks of potato with your hand, staring up at her, aghast."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"What's gotten into you?\"", "next_id": "stew_question" },
-            { "label": "\"Overreacting, much?\"", "next_id": "stew_overreact" },
-            { "label": "\"What, was it yours?\"", "next_id": "stew_yours" }
+            { "label": "\"What's gotten into you?\"", "next_id": "a2_stew_question" },
+            { "label": "\"Overreacting, much?\"", "next_id": "a2_stew_overreact" },
+            { "label": "\"What, was it yours?\"", "next_id": "a2_stew_yours" }
             ]
         },
-        "stew_question": {
+        "a2_stew_question": {
             "text": [
                 "Francesca's face turns from furious to blank. She looks at the bowl of stew in her hand as if she doesn't know how it got there.", 
                 "Francesca: \"When did I make this much…?\"",
@@ -620,25 +604,22 @@
             "sanity_change": -5,
             "health_change": 0,
             "choices":[
-            { "label": "\"What—\"", "next_id": "stew_leave" }
+            { "label": "\"What—\"", "next_id": "a2_stew_leave" }
             ]
         },
-        "stew_overreact": {
+        "a2_stew_overreact": {
             "text": [
                 "Francesca: \"Well, it's not yours, so—\"",
-                "It's not long before she grows confused at her own words. There is a bowl for her, still full. A bowl for you, which you have already emptied into your stomach.",
-                "Who did this bowl belong to?",
-                "Francesca tries to keep the furious expression on her face, but fails to hide her growing confusion. Her eyes wander around the kitchen, as if to look for something, or someone, that isn't there.",
-                "She hands the bowl back to you, her gaze landing on anywhere but your face.",
+                "It's not long before she grows confused at her own words. There is a bowl for her, still full. A bowl for you, which you have already emptied into your stomach. Who did this bowl belong to? Francesca tries to keep the furious expression on her face, but fails to hide her growing confusion. Her eyes wander around the kitchen, as if to look for something, or someone, that isn't there. She hands the bowl back to you, her gaze landing on anywhere but your face.",
                 "Francesca: \"I haven't been sleeping well lately—I must have spaced out. I'm sorry.\""
             ],
             "sanity_change": -5,
             "health_change": 0,
             "choices":[
-            { "label": "\"What—\"", "next_id": "stew_leave" }
+            { "label": "\"What—\"", "next_id": "a2_stew_leave" }
             ]
         },
-        "stew_yours": {
+        "a2_stew_yours": {
             "text": [
                 "Francesca looks like she wants to put you back into a coma.",
                 "Francesca: \"I'm saving it for later! Why didn't you ask me before you just up and decided to take it?\"",
@@ -648,59 +629,49 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"What—\"", "next_id": "stew_leave" }
+            { "label": "\"What—\"", "next_id": "a2_stew_leave" }
             ]
         },
-        "stew_leave": {
+        "a2_stew_leave": {
             "text": [
-                "She doesn't give you a chance to respond, turning to leave the room once again. The quiet returns in full force.",
-                "You quietly finish the rest of the stew, dwelling on Francesca's reaction.",
-                "She must be horribly tired from taking care of you. You must make sure not to trouble her any further.",
+                "She doesn't give you a chance to respond, turning to leave the room once again. The quiet returns in full force. You quietly finish the rest of the stew, dwelling on Francesca's reaction. She must be horribly tired from taking care of you. You must make sure not to trouble her any further.",
                 "Steadfast in your conviction, you quickly gather your things and the basket of berries. At the edge of your vision, the empty bowl seems to yawn open like [glitch]."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Deliver the berries to Ciacco's bakery", "next_id": "bakery_deliver" }
+            { "label": "Deliver the berries to Ciacco's bakery", "next_id": "a2_bakery_deliver" }
             ]
         },
-        "bakery_deliver": {
+        "a2_bakery_deliver": {
             "text": [
-                "Gravel digs into the thin soles of your boots as you walk to Ciacco’s bakery. The sun is still high in the sky, but winter has dimmed its light to a dull gray.",
-                "Droves of people walk along the web of Heavensborough’s pathways, returning to their homes and shops with baskets of freshly harvested crops.",
-                "You spot a woman digging through discarded boxes, scavenging for valuables. Strangely, there is not a hint of wealth in this small village."
+                "Gravel digs into the thin soles of your boots as you walk to Ciacco’s bakery. The sun is still high in the sky, but winter has dimmed its light to a dull gray. Droves of people walk along the web of Heavensborough’s pathways, returning to their homes and shops with baskets of freshly harvested crops. You spot a woman digging through discarded boxes, scavenging for valuables. Strangely, there is not a hint of wealth in this small village."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "background":"town_day.jpg",
             "choices":[
-            { "label": "Enter the bakery", "next_id": "bakery_enter" }
+            { "label": "Enter the bakery", "next_id": "a2_bakery_enter" }
             ]
         },
-        "bakery_enter": {
+        "a2_bakery_enter": {
             "text": [
-                "A chime rings above you as you step through the doors of Ciacco’s bakery, announcing your presence to an empty shop.",
-                "Loaves of bread line the countertops; the warm smell of baked goods permeating the air. Flaky tarts and pastries sit on stone platters, vibrant and impossibly enticing.",
-                "Even though you have had two bowls of stew, it still seems like the perfect time for dessert.",
-                "You call out for Ciacco, going to the front of the counter in anticipation of a small treat.",
-                "But he never comes.",
-                "Impatient, you search for him throughout the bakery.",
-                "You can not find him in the kitchen or his living quarters. Every time you call for him, his name echoes back to you.",
-                "Perhaps someone will know where he has gone. There are plenty of people in the streets to ask.",
+                "A chime rings above you as you step through the doors of Ciacco’s bakery, announcing your presence to an empty shop. Loaves of bread line the countertops; the warm smell of baked goods permeating the air. Flaky tarts and pastries sit on stone platters, vibrant and impossibly enticing.",
+                "Even though you have had two bowls of stew, it still seems like the perfect time for dessert. You call out for Ciacco, going to the front of the counter in anticipation of a small treat. But he never comes.",
+                "Impatient, you search for him throughout the bakery. You can not find him in the kitchen or his living quarters. Every time you call for him, his name echoes back to you. Perhaps someone will know where he has gone. There are plenty of people in the streets to ask.",
                 "Peeking outside, the first person you see is the woman digging through old boxes. Apprehension takes over as you debate whether to ask her or ask Francesca, who is probably still out of sorts."
             ],
             "sanity_change": 0,
             "health_change": 0,
             "background":"bakery.jpeg",
             "choices":[
-            { "label": "Ask the woman", "next_id": "bakery_woman" },
-            { "label": "Ask Francesca", "next_id": "bakery_francesca" }
+            { "label": "Ask the woman", "next_id": "a2_bakery_woman" },
+            { "label": "Ask Francesca", "next_id": "a2_bakery_francesca" }
             ]
         },
-        "bakery_woman": {
+        "a2_bakery_woman": {
             "text": [
-                "Heaving a big sigh, you exit to approach the woman slowly. Your ears pick up on quiet humming as you near her. In an awkward attempt to get her attention, you noisily clear your throat.",
-                "She doesn’t look up. You resign yourself to your fate.",
+                "Heaving a big sigh, you exit to approach the woman slowly. Your ears pick up on quiet humming as you near her. In an awkward attempt to get her attention, you noisily clear your throat. She doesn’t look up. You resign yourself to your fate.",
                 "Player: \"You know where Ciacco went?\"",
                 "Your voice sounds as if it has just learned how to walk. Fortunately, it was enough to get her attention.",
                 "???: \"Who?\"",
@@ -715,41 +686,41 @@
             "health_change": 0,
             "background":"town_day.jpg",
             "choices":[
-            { "label": "Move on", "next_id": "bakery_missing" }
+            { "label": "Move on", "next_id": "a2_bakery_missing" }
             ]
         },
-        "bakery_missing": {
+        "a2_bakery_missing": {
             "text": [
-                "But the next person says the same thing.",
-                "And the next, then the next.",
-                "You want to believe you have the wrong person, but you heard Francesca say his name clear as day.",
-                "Just as you saw the man that first found you. Francesca didn’t know him either.",
-                "There is buzzing in your ears. Your head is pounding, mind reeling. Something is missing."
+                "But the next person says the same thing. And the next, then the next. You want to believe you have the wrong person, but you heard Francesca say his name clear as day. Just as you saw the man that first found you. Francesca didn’t know him either. There is buzzing in your ears. Your head is pounding, mind reeling. Something is missing."
             ],
             "sanity_change": -10,
             "health_change": 0,
             "choices":[
-            { "label": "Try to remember", "next_id": "bakery_remember" },
-            { "label": "Try to forget", "next_id": "bakery_forget" }
+            { "label": "Try to remember", "next_id": "a2_bakery_remember" },
+            { "label": "Try to forget", "next_id": "a2_bakery_forget" }
             ]
         },
-        "bakery_forget": {
+        "a2_bakery_remember": {
+            "text": [
+                "You try to grasp at memories that shouldn't exist, hidden in the depths of your broken mind. But you cannot recall anything. You can not recall memories you don't have.",
+                "The memories you have now are false. That is the only conclusion that you can reach. Hallucination has melded so seamlessly with reality that you can not tell lie from truth. You shouldn't stay here any longer."
+            ],
+            "sanity_change": -10,
+            "health_change": 0,
+            "choices": [
+                { "label": "Return to Francesca", "next_id": "a3p1" }
+            ]
+        },
+        "a2_bakery_forget": {
             "text": [
                 "It becomes more difficult to ignore the buzzing in your ears by the second, the noise growing and never stopping. You crouch down into a ball, eyes shut and hands tight over your ears as if that could stop your mind from consuming you.",
-                "You feel like a child, waiting for monsters to go away.",
-                "The buzzing is muffled, yet persistent. You feel like your thoughts have become less clouded, but currently, your mind is not filled with many thoughts at all.",
-                "You tentatively open one eye, peeking at your surroundings to see if anyone has stopped to goggle at you.",
-                "As if woken from a dream, the world around you has changed completely.",
-                "Every person you look at is close to death, their skin gray with sickness. Their limbs are as thin as bone, their flesh atrophied from starvation.",
-                "Their baskets, once filled with fresh harvest, are now filled with lumps of decaying matter that have long passed their harvest day.",
-                "The smell of rot floods your nose, and you almost gag at the strength of it.",
-                "Across the street, you hear the drunk woman’s singing turn into a shrieking, painful keeling. You turn to see her caressing a baby’s bassinet, empty save for the ragged remains of a baby’s blanket.",
-                "Past her screaming, you recognize the lilting cadence of a country lullaby.",
-                "Your eyes, now wide open, bounce from person to person. This can not be real.",
-                "Yet your hands press tighter to your ears and every shred of doubt in your mind disappears. For the first time since you have arrived in Heavensborough, you are sure that something is wrong with this place.",
-                "Out of the corner of your eye, a sliver of white slithers out of sight."
+                "You feel like a child, waiting for monsters to go away. The buzzing is muffled, yet persistent. You feel like your thoughts have become less clouded, but currently, your mind is not filled with many thoughts at all.",
+                "You tentatively open one eye, peeking at your surroundings to see if anyone has stopped to goggle at you. As if woken from a dream, the world around you has changed completely. Every person you look at is close to death, their skin gray with sickness. Their limbs are as thin as bone, their flesh atrophied from starvation.",
+                "Their baskets, once filled with fresh harvest, are now filled with lumps of decaying matter that have long passed their harvest day. The smell of rot floods your nose, and you almost gag at the strength of it.",
+                "Across the street, you hear the drunk woman’s singing turn into a shrieking, painful keeling. You turn to see her caressing a baby’s bassinet, empty save for the ragged remains of a baby’s blanket. Past her screaming, you recognize the lilting cadence of a country lullaby.",
+                "Your eyes, now wide open, bounce from person to person. This can not be real. Yet your hands press tighter to your ears and every shred of doubt in your mind disappears. For the first time since you have arrived in Heavensborough, you are sure that something is wrong with this place. Out of the corner of your eye, a sliver of white slithers out of sight."
             ],
-            "sanity_change": 15,
+            "sanity_change": -15,
             "health_change": 0,
             "background":"town_dull.jpeg",
             "choices":[
