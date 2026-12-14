@@ -763,7 +763,336 @@
 
         
         "a3p1": {
+            "text": [
+                "You watch Francesca jump from her chair in fright as the front door slams against the fragile walls. In your absence, she has returned to the kitchen to organize her assortment of spice jars.",
+                "She groans in annoyance at your loud entrance, walking over to you with a hand over her startled heart.",
+                "Francesca: “Be gentle with my doors, please!”",
+                "There are a thousand words fighting to make it past your lips, but you only manage to utter one question to her."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "background":"kitchen_day.png",
+            "choices":[
+            { "label": "“Where was I supposed to deliver these?”", "next_id": "a3_francesca_ask" },
+            { "label": "“I think something is wrong.”", "next_id": "a3_francesca_wrong" }
+            ]
+        },
+        "a3_francesca_ask": {
+            "text": [
+                "Holding out the basket of berries, the question comes out sharp; a laid trap to snare her lies she believes to be true. You stare unblinkingly at Francesca, waiting for something that will confirm all your suspicions.",
+                "Even near death, she is as beautiful as the light of dawn.",
+                "Francesca: “What? What are you talking about? I told you Nessus wanted them for his horses.”",
+                "Francesca: “Oh gods, where were you this entire time? Did you hit your head on the way?”",
+                "You barely listen to her scoldings, looking at her home anew.",
+                "By the door hangs a leather hat Francesca has never worn, and no more than a step away, lies a pair of worn boots much too big for her.",
+                "In the hallway to her bedroom, shadows gather around the farthest room, the door ajar.",
+                "Before you left with the berries, you never once wondered what that room was. You never saw it in the first place.",
+                "You rush over to the room, ignoring Francesca’s increasingly frantic questions about your seemingly waning sanity."
 
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "background":"kitchen_day.png",
+            "choices":[
+            { "label": "Enter the room", "next_id": "a3_francesca_room" }
+            ]
+        },
+        "a3_francesca_room": {
+            "text": [
+                "A basket similar to the one you’re holding sitting on the floor. An unmade bed and clothes strewn about the sheets. The smell of dust and mildew slowly creeping into the darkest corners.  A space that has been lived in for years, abruptly empty.",
+                "With each wild beat of your heart pumping bile into your throat, you turn to Francesca, who has stopped before the threshold. The expression on her face betrays nothing but concern and the faintest hint of fear."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "background":"dante_room.jpeg",
+            "choices":[
+            { "label": "“You lied to me!”", "next_id": "a3_francesca_lie" },
+            { "label": "“Who lives here?”", "next_id": "a3_francesca_live" },
+            { "label": "“What, are you scared of me?”", "next_id": "a3_francesca_scared" }
+            ]
+        },
+        "a3_francesca_live": {
+            "text": [
+                "Francesca’s face contorts, desperation and confusion carving deep lines into her sallow face.",
+                "Francesca: “I do!”",
+                "Shaking your head, you grab her arm in a vice grip, pulling her into the room. Starvation has left her with no strength to resist.",
+                "Her face lights with slow recognition, snatching her arm back.",
+                "Francesca: “Oh, I forgot this was here. This is a storage room.”",
+                "Even in the depths of your nightshade poisoning, you would not have mistaken this room for a storage room. Frustration burns through you as she still refuses to see reality for what it is."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Grab her by the head", "next_id": "a3_francesca_grab" },
+            { "label": "Shake her", "next_id": "a3_francesca_shake" },
+            { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_grab": {
+            "text": [
+                "Your hands close around her face, fingers clamping over her ears. Her mouth opens to scream, limbs flailing to defend herself.",
+                "Player: “I won’t hurt you. Be still.”",
+                "Eyes wide and breathing frantic, her body goes limp as she waits for you to let go.",
+                "It only takes a few moments for her eyes to begin wandering around the room again, her body stilling further. She shakes her head this way and that, blinking hard, as if waking from a nightmare.",
+                "Francesca: “Dante lives here.”",
+                "The words come out breathless, in slow realization. It was all you needed to hear.",
+                "Francesca: “Dante…!”",
+                "Your hold on her slackens the moment she moves to escape again, letting her stagger further into the room.",
+                "She makes futile attempts to search for him, but there are very few places to hide a body in such a bare room. Even more so if that body was still alive.",
+                "Francesca falls to a kneel before the bed, searching under the frame as if Dante had been hiding underneath the entire time. The jarring sound of bone hitting wood echoes around you, her knees nothing but ivory knobs.",
+                "When her search comes up empty once again, she does not stand back up.",
+                "Her gaze is stuck on her bony fingers, the sharpness of her wrist bone. She grazes a weak finger over her skin, prodding at the veins pumping sick blood into her heart.",
+                "Francesca: “How did I forget…?”"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "“What happened here?”", "next_id": "a3_francesca_happened" },
+            { "label": "“Who’s Dante?”", "next_id": "a3_francesca_dante" },
+            { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_dante": {
+            "text": [
+                "Francesca slams a hand down beside her, turning to face you with renewed fury.",
+                "Francesca: “Where is he?!”",
+                "Player: “I don’t know who he is—”",
+                "Even in starvation, she is light on her feet, appearing before you in a blink.",
+                "Francesca: “Ever since you showed up, I forgot him! What did you do to him?!”",
+                "Her hands grip around your tunic, your body suddenly being thrown backwards toward the wall."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Fend her off",
+                    "next_id": "a3_francesca_roll",
+                    "dice_roll": {
+                        "dc": 7,
+                        "success_scene": "a3_francesca_success",
+                        "failure_scene": "a3_francesca_fail"
+                    }
+                }
+            ]
+        },
+        "a3_francesca_roll": {
+            "text": [
+                "Momentum gathers as Francesca barrels you both toward the wall. The dice decides your fate."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
+        },
+        "a3_francesca_success": {
+            "text": [
+                "Your nails dig into the sides of your wrists, shoving her hands away. The fight leaves her the moment she loses hold of you.",
+                "Francesca: “Where—!”",
+                "Her voice cracks. She waits for your next words."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "“I saw him in the woods.”", "next_id": "a3_francesca_saw" },
+            { "label": "“I don't think he's coming back.”", "next_id": "a3_francesca_back" },
+            { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_fail": {
+            "text": [
+                "Your hands barely make it up to fend her off before your head slams into a wooden stud. Your vision blurs; pain in the back of your skull sears down your spine. You wait for the warm trickle of blood, but it does not come.",
+                "Francesca: “Where—!”",
+                "Her voice cracks, and suddenly, all the vicious rage in her eyes vanishes. Lip trembling, she sees wild desperation reflected back at her.",
+                "Francesca lets go of you, hands still shaking. She waits for your next words."
+            ],
+            "sanity_change": 0,
+            "health_change": -5,
+            "choices":[
+            { "label": "“I saw him in the woods.”", "next_id": "a3_francesca_saw" },
+            { "label": "“I don't think he's coming back.”", "next_id": "a3_francesca_back" },
+            { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_saw": {
+            "text": [
+                "Her brow furrows. All of the earlier violence she directed upon you is nowhere to be seen.",
+                "Francesca: “That can’t be. Why would he be out there for so long?”",
+                "You shrug at her, rubbing at the back of your head to relieve the lingering pain. Francesca’s eyes follow your movements, shaded in guilt.",
+                "Player: “There was something wrong with him. He did something to me that made me forget.”",
+                "Francesca scrutinizes you for a moment, searching for any sign of a lie. Disbelief spreads across her face when the grimness on your face holds, then determination.",
+                "Francesca: “Take me to him.”"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Take her to the woods", "next_id": "a3_francesca_woods" },
+            { "label": "Take her into town", "next_id": "a3_francesca_town" },
+            { "label": "Escape to the guildhall with her", "next_id": "a3_francesca_guildhall" }
+            ]
+        },
+        "a3_francesca_guildhall": {
+            "text": [
+                "Player: “Listen… I don’t think we’ll survive for long if we stay here. Let’s just leave, alright? I’ll take you to—”",
+                "Francesca’s face shutters, her eyes growing cold. She barely gives you a second’s glance as she turns to stomp out of the room, the harsh rasp of her voice trailing after her.",
+                "Francesca: “I never took you for a coward.”",
+                "Then, she is gone.",
+                "Once again, you are alone."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape1" }
+            ]
+        },
+        "a3_guildhall_escape1": {
+            "text": [
+                "You don’t see Francesca as you pass through the front door. There is no sign of her in town.",
+                "The ghastly faces of the townspeople are seared into your mind. You can still hear that woman’s lullaby in the distance."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape2" }
+            ]
+        },
+        "a3_guildhall_escape2": {
+            "text": [
+                "The forest welcomes you like an old friend. Mud, the color of rust, sticks to your boots as you begin making the trek back to the guildhall."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape3" }
+            ]
+        },
+        "a3_guildhall_escape3": {
+            "text": [
+                "Bushes abundant with deadly nightshade surround you. Your initial journey to Heavensborough flashes through your mind, and you can’t help reminiscing about the hope you had felt.",
+                "The moon is a bright sliver of silver in the night, just as it was before."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Escape to the guildhall", "next_id": "a3_guildhall_enter" }
+            ]
+        },
+        "a3_guildhall_enter": {
+            "text": [
+                "The door creaks as you push it open, the light of the fireplace barely enough to illuminate the room.",
+                "Everything is as you left it, except for the singular piece of parchment stuck to the questboard. Even from the door, you can make out the lettering of Heavensborough.",
+                "The questions that had wanted to burst out in Francesca’s home return tenfold. Your mouth gasps open to yell something, anything, into the quiet room.",
+                "Three heads and six eyes all turn to you in unison, the fire in the room flickering out to a puff of smoke. The words die in your throat.",
+                "The leathery white of their skin glows, even in the dark. Wide smiles carve into their faces as they all stare.",
+                "Every hair on your arm stands on end. Icy fear cuts into your spine.",
+                "There is something wrong with them too."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Fight", "next_id": "a3_guildhall_fight" },
+            { "label": "Run", "next_id": "a3_guildhall_run" }
+            ]
+        },
+        "a3_guildhall_fight": {
+            "text": [
+                "Trembling wracks your body as your limbs remain frozen stiff, but you don’t leave. You’re tired of running.",
+                "Their mouths open in unison. You barely have time to brace yourself before ear-splitting screaming floods your senses.",
+                "The voices of men and women pierce through. Underneath it all, you can pick out the shrieking cries of an infant.",
+                "In your fright, your mouth opens to scream with them.",
+                "And you come face to face with three heads, and six eyes. A monster with snow-white flesh—an alchemical experiment gone wrong.",
+                "Its necks swivel around you, the crunch of post-mortem flesh sounding after every movement.",
+                "The longer you sit with your decision to fight, the more you wish you had run."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Slash the heads", "next_id": "a3_guildhall_slash" },
+            { "label": "Pierce its body", "next_id": "a3_guildhall_pierce" },
+            { "label": "Light a fire", "next_id": "a3_guildhall_fire" },
+            { "label": "Run", "next_id": "a3_guildhall_run" }
+            ]
+        },
+        "a3_guildhall_fire": {
+            "text": [
+                "You run between the gargantuan heads and underneath its body, slick with purge and reeking of freshly-dug graves.",
+                "The heads follow you, surging forward to meet you at every step. You pray to every god you know, holding your breath every time you feel its presence beside you.",
+                "You begin to wonder why you have not died yet, given the speed of its heads. You are too afraid to look back, but you know all six eyes are watching you closely.",
+                "You skid to a stop at the edge of the fireplace, hands frantically searching for a tinderbox. Your fingers brush along weathered stones, old soot, and the molding wood of the mantle.",
+                "Cold metal bumps against your wrist, then a clink before you feel it drop to the floor.",
+                "You drop to the floor, scrambling to search for the flint and fire steel. Guttural groaning comes from behind you—the hair at your nape lifting at each dank breath the creature takes.",
+                "Blind and terrified, you scoop up the only objects within your reach. You whisper a quick prayer, striking them together hard enough to crack stone.",
+                "A fire blazes to life before you, and the groaning behind you stops. The creature has stopped breathing.",
+                "You slowly turn around.",
+                "All three heads have come to face you, lined up like smiling dolls. They have stilled so considerably, you wonder if the sight of fire was enough to kill it.",
+                "Then their jaws hinge open, mouths wide as caverns and infinitely as dark. One breath more, then you will be swallowed whole.",
+                "Without thinking, you thrust your hand behind you into the fireplace. Your fingers close around a burning log, the heat stinging bright hot along your arm."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Swing",
+                    "next_id": "a3_guildhall_roll",
+                    "dice_roll": {
+                        "dc": 13,
+                        "success_scene": "a3_guildhall_fire_success",
+                        "failure_scene": "a3_guildhall_fire_fail"
+                    }
+                }
+            ]
+        },
+        "a3_guildhall_roll": {
+            "text": [ "You swing towards the creature. The dice decides the outcome." ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
+        },
+        "a3_guildhall_fire_success": {
+            "text": [
+                "Blistering flames collide with one of the creature’s heads, hundreds of voices pouring out of its mouth in a deafening roar. Its necks flail wildly, crashing through the roof and into the walls.",
+                "It doesn’t take long for the flames to consume the head. The skin bubbles with sickening pops, its smile collapsing on itself.",
+                "Like tinder catching fire, the other heads erupt in a radiant blaze. Its disfigured arms shake, then buckle.",
+                "Pieces of rafter rain down around you, dust billowing into your eyes.",
+                "The grotesque beast looms over you for one long second, before it begins to crash down toward you.",
+                "You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Lose consciousness", "next_id": "a3_guildhall_faint" },
+            { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake" }
+            ]
+        },
+        "a3_guildhall_fire_fail": {
+            "text": [
+                "The flames barely singe the creature's skin, arcing straight down toward the floor.",
+                "A bottomless mouth appears at your feet, gaping. You have once chance left."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Try the swing again", "next_id": "a3_guildhall_fire" }
+            ]
+        },
+        "a3_guildhall_awake": {
+            "text": [
+                "Try as you might, your eyes still feel as heavy as iron. Your breathing grows slow, your limbs numb.",
+                "The scorched corpse of the creature lays still in front of the fireplace—its pale body a stark tumor.",
+                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back.",
+                "Before your eyes close, you see panic and terror on a familiar face."
+            ],
+            "sanity_change": 0,
+            "health_change": -10,
+            "choices":[
+            { "label": "Rest", "next_id": "ending6" }
+            ]
+        },
+        "ending6": {
+            "text": [
+                "Ending 6/6: Coda",
+                "You defeated the False Hydra.",
+                "Ready to start another journey? Click the back button."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
         }
     }
 }

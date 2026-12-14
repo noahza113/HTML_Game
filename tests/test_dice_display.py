@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import app as game
 
@@ -28,7 +29,17 @@ class DiceDisplayTests(unittest.TestCase):
         return response.get_data(as_text=True)
 
     def test_result_scenes_come_from_playbook(self):
-        self.assertEqual(game.DICE_RESULT_SCENES, {"a1_dwarf_win", "a1_dwarf_loss"})
+        self.assertEqual(
+            game.DICE_RESULT_SCENES,
+            {
+                "a1_dwarf_win",
+                "a1_dwarf_loss",
+                "a3_francesca_success",
+                "a3_francesca_fail",
+                "a3_guildhall_fire_success",
+                "a3_guildhall_fire_fail",
+            },
+        )
 
     def test_dice_shown_on_first_page_of_result_scene(self):
         html = self.render(roll_state("a1_dwarf_win", 0, roll=14, modifier=2))
@@ -43,6 +54,47 @@ class DiceDisplayTests(unittest.TestCase):
     def test_dice_hidden_on_later_pages_and_other_scenes(self):
         self.assertNotIn('class="dice-roll', self.render(roll_state("a1_dwarf_win", 1)))
         self.assertNotIn('class="dice-roll', self.render(roll_state("a1p1", 0)))
+
+    def test_a3_dice_choices_reach_and_display_both_outcomes(self):
+        checks = (
+            ("a3_francesca_dante", "a3_francesca_success", "a3_francesca_fail"),
+            ("a3_guildhall_fire", "a3_guildhall_fire_success", "a3_guildhall_fire_fail"),
+        )
+        for source_scene, success_scene, failure_scene in checks:
+            for passed, result_scene in ((True, success_scene), (False, failure_scene)):
+                with self.subTest(source_scene=source_scene, passed=passed):
+                    client = game.app.test_client()
+                    state = roll_state(source_scene, 0)
+                    with client.session_transaction() as session:
+                        session["game_state"] = state
+
+                    roll_result = {
+                        "roll": 18 if passed else 2,
+                        "modifier": 0,
+                        "total": 18 if passed else 2,
+                        "dc": 15,
+                        "passed": passed,
+                    }
+                    with patch.object(game, "roll_d20", return_value=roll_result):
+                        response = client.post(
+                            "/choice",
+                            data={"next_id": game.PLAYBOOK["scenes"][source_scene]["choices"][0]["next_id"]},
+                        )
+                    self.assertEqual(response.status_code, 302)
+
+                    with client.session_transaction() as session:
+                        self.assertEqual(
+                            session["game_state"]["current_scene_id"],
+                            result_scene,
+                        )
+                        self.assertEqual(session["game_state"]["last_roll"], roll_result)
+
+                    response = client.get("/story")
+                    html = response.get_data(as_text=True)
+                    self.assertIn(
+                        'class="dice-roll success"' if passed else 'class="dice-roll failure"',
+                        html,
+                    )
 
 
 if __name__ == "__main__":
