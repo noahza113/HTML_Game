@@ -1224,6 +1224,16 @@
                 { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake"}
             ]
         },
+        "a3_guildhall_pierce_fail": {
+            "text": [
+                "Your fingers, slick with sweat, fail to grab your sword’s hilt. Teeth clamp down around your flesh, tearing sinew and muscle from the bone. Blood trickles to the floor, your body in agony."
+            ],
+            "sanity_change": 0,
+            "health_change": -30,
+            "choices": [
+                { "label": "Try again", "next_id": "ending6"}
+            ]
+        },
         "a3_guildhall_run": {
             "text": [
                 "You will not defeat this monster. Every possible course of action gets overwritten by your sole instinct to run. Limbs scrambling to escape, you sprint toward the exit. The dark of the woods, for the first time, seems like the safest place in the world. Then, your body stills. Pressure surrounds your skull; hard, cold teeth clamp down on you. You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
