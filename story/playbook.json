@@ -779,15 +779,11 @@
         },
         "a3_francesca_ask": {
             "text": [
-                "Holding out the basket of berries, the question comes out sharp; a laid trap to snare her lies she believes to be true. You stare unblinkingly at Francesca, waiting for something that will confirm all your suspicions.",
-                "Even near death, she is as beautiful as the light of dawn.",
+                "Holding out the basket of berries, the question comes out sharp; a laid trap to snare her lies she believes to be true. You stare unblinkingly at Francesca, waiting for something that will confirm all your suspicions. Even near death, she is as beautiful as the light of dawn.",
                 "Francesca: “What? What are you talking about? I told you Nessus wanted them for his horses.”",
                 "Francesca: “Oh gods, where were you this entire time? Did you hit your head on the way?”",
-                "You barely listen to her scoldings, looking at her home anew.",
-                "By the door hangs a leather hat Francesca has never worn, and no more than a step away, lies a pair of worn boots much too big for her.",
-                "In the hallway to her bedroom, shadows gather around the farthest room, the door ajar.",
-                "Before you left with the berries, you never once wondered what that room was. You never saw it in the first place.",
-                "You rush over to the room, ignoring Francesca’s increasingly frantic questions about your seemingly waning sanity."
+                "You barely listen to her scoldings, looking at her home anew. By the door hangs a leather hat Francesca has never worn, and no more than a step away, lies a pair of worn boots much too big for her.",
+                "In the hallway to her bedroom, shadows gather around the farthest room, the door ajar. Before you left with the berries, you never once wondered what that room was. You never saw it in the first place. You rush over to the room, ignoring Francesca’s increasingly frantic questions about your seemingly waning sanity."
 
             ],
             "sanity_change": 0,
@@ -802,11 +798,8 @@
                 "Even near death, she is as beautiful as the light of dawn.",
                 "Francesca: “What? What are you talking about? I told you Nessus wanted them for his horses.”",
                 "Francesca: “Oh gods, where were you this entire time? Did you hit your head on the way?”",
-                "You barely listen to her scoldings, looking at her home anew.",
-                "By the door hangs a leather hat Francesca has never worn, and no more than a step away, lies a pair of worn boots much too big for her.",
-                "In the hallway to her bedroom, shadows gather around the farthest room, the door ajar.",
-                "Before you left with the berries, you never once wondered what that room was. You never saw it in the first place.",
-                "You rush over to the room, ignoring Francesca’s increasingly frantic questions about your seemingly waning sanity."
+                "You barely listen to her scoldings, looking at her home anew. By the door hangs a leather hat Francesca has never worn, and no more than a step away, lies a pair of worn boots much too big for her.",
+                "In the hallway to her bedroom, shadows gather around the farthest room, the door ajar. Before you left with the berries, you never once wondered what that room was. You never saw it in the first place. You rush over to the room, ignoring Francesca’s increasingly frantic questions about your seemingly waning sanity."
 
             ],
             "sanity_change": 0,
@@ -833,8 +826,7 @@
             "text": [
                 "Francesca’s face contorts, desperation and confusion carving deep lines into her sallow face.",
                 "Francesca: “I do!”",
-                "Shaking your head, you grab her arm in a vice grip, pulling her into the room. Starvation has left her with no strength to resist.",
-                "Her face lights with slow recognition, snatching her arm back.",
+                "Shaking your head, you grab her arm in a vice grip, pulling her into the room. Starvation has left her with no strength to resist. Her face lights with slow recognition, snatching her arm back.",
                 "Francesca: “Oh, I forgot this was here. This is a storage room.”",
                 "Even in the depths of your nightshade poisoning, you would not have mistaken this room for a storage room. Frustration burns through you as she still refuses to see reality for what it is."
             ],
@@ -850,16 +842,13 @@
             "text": [
                 "Your hands close around her face, fingers clamping over her ears. Her mouth opens to scream, limbs flailing to defend herself.",
                 "Player: “I won’t hurt you. Be still.”",
-                "Eyes wide and breathing frantic, her body goes limp as she waits for you to let go.",
-                "It only takes a few moments for her eyes to begin wandering around the room again, her body stilling further. She shakes her head this way and that, blinking hard, as if waking from a nightmare.",
+                "Eyes wide and breathing frantic, her body goes limp as she waits for you to let go. It only takes a few moments for her eyes to begin wandering around the room again, her body stilling further. She shakes her head this way and that, blinking hard, as if waking from a nightmare.",
                 "Francesca: “Dante lives here.”",
                 "The words come out breathless, in slow realization. It was all you needed to hear.",
                 "Francesca: “Dante…!”",
-                "Your hold on her slackens the moment she moves to escape again, letting her stagger further into the room.",
-                "She makes futile attempts to search for him, but there are very few places to hide a body in such a bare room. Even more so if that body was still alive.",
+                "Your hold on her slackens the moment she moves to escape again, letting her stagger further into the room. She makes futile attempts to search for him, but there are very few places to hide a body in such a bare room. Even more so if that body was still alive.",
                 "Francesca falls to a kneel before the bed, searching under the frame as if Dante had been hiding underneath the entire time. The jarring sound of bone hitting wood echoes around you, her knees nothing but ivory knobs.",
-                "When her search comes up empty once again, she does not stand back up.",
-                "Her gaze is stuck on her bony fingers, the sharpness of her wrist bone. She grazes a weak finger over her skin, prodding at the veins pumping sick blood into her heart.",
+                "When her search comes up empty once again, she does not stand back up. Her gaze is stuck on her bony fingers, the sharpness of her wrist bone. She grazes a weak finger over her skin, prodding at the veins pumping sick blood into her heart.",
                 "Francesca: “How did I forget…?”"
             ],
             "sanity_change": 0,
@@ -951,8 +940,7 @@
                 "Player: “Listen… I don’t think we’ll survive for long if we stay here. Let’s just leave, alright? I’ll take you to—”",
                 "Francesca’s face shutters, her eyes growing cold. She barely gives you a second’s glance as she turns to stomp out of the room, the harsh rasp of her voice trailing after her.",
                 "Francesca: “I never took you for a coward.”",
-                "Then, she is gone.",
-                "Once again, you are alone."
+                "Then, she is gone. Once again, you are alone."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -962,8 +950,7 @@
         },
         "a3_guildhall_escape1": {
             "text": [
-                "You don’t see Francesca as you pass through the front door. There is no sign of her in town.",
-                "The ghastly faces of the townspeople are seared into your mind. You can still hear that woman’s lullaby in the distance."
+                "You don’t see Francesca as you pass through the front door. There is no sign of her in town. The ghastly faces of the townspeople are seared into your mind. You can still hear that woman’s lullaby in the distance."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -985,8 +972,7 @@
         },
         "a3_guildhall_escape3": {
             "text": [
-                "Bushes abundant with deadly nightshade surround you. Your initial journey to Heavensborough flashes through your mind, and you can’t help reminiscing about the hope you had felt.",
-                "The moon is a bright sliver of silver in the night, just as it was before."
+                "Bushes abundant with deadly nightshade surround you. Your initial journey to Heavensborough flashes through your mind, and you can’t help reminiscing about the hope you had felt. The moon is a bright sliver of silver in the night, just as it was before."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -997,9 +983,7 @@
         },
         "a3_guildhall_enter": {
             "text": [
-                "The door creaks as you push it open, the light of the fireplace barely enough to illuminate the room.",
-                "Everything is as you left it, except for the singular piece of parchment stuck to the questboard. Even from the door, you can make out the lettering of Heavensborough.",
-                "The questions that had wanted to burst out in Francesca’s home return tenfold. Your mouth gasps open to yell something, anything, into the quiet room."
+                "The door creaks as you push it open, the light of the fireplace barely enough to illuminate the room. Everything is as you left it, except for the singular piece of parchment stuck to the questboard. Even from the door, you can make out the lettering of Heavensborough. The questions that had wanted to burst out in Francesca’s home return tenfold. Your mouth gasps open to yell something, anything, into the quiet room."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1010,10 +994,8 @@
         },
         "a3_guildhall_hydra": {
             "text": [
-                "Three heads and six eyes all turn to you in unison, the fire in the room flickering out to a puff of smoke. The words die in your throat.",
-                "The leathery white of their skin glows, even in the dark. Wide smiles carve into their faces as they all stare.",
-                "Every hair on your arm stands on end. Icy fear cuts into your spine.",
-                "There is something wrong with them too."
+                "Three heads and six eyes all turn to you in unison, the fire in the room flickering out to a puff of smoke. The words die in your throat. The leathery white of their skin glows, even in the dark. Wide smiles carve into their faces as they all stare.",
+                "Every hair on your arm stands on end. Icy fear cuts into your spine. There is something wrong with them too."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1025,13 +1007,9 @@
         },
         "a3_guildhall_fight": {
             "text": [
-                "Trembling wracks your body as your limbs remain frozen stiff, but you don’t leave. You’re tired of running.",
-                "Their mouths open in unison. You barely have time to brace yourself before ear-splitting screaming floods your senses.",
-                "The voices of men and women pierce through. Underneath it all, you can pick out the shrieking cries of an infant.",
-                "In your fright, your mouth opens to scream with them.",
-                "And you come face to face with three heads, and six eyes. A monster with snow-white flesh—an alchemical experiment gone wrong.",
-                "Its necks swivel around you, the crunch of post-mortem flesh sounding after every movement.",
-                "The longer you sit with your decision to fight, the more you wish you had run."
+                "Trembling wracks your body as your limbs remain frozen stiff, but you don’t leave. You’re tired of running. Their mouths open in unison. You barely have time to brace yourself before ear-splitting screaming floods your senses.",
+                "The voices of men and women pierce through. Underneath it all, you can pick out the shrieking cries of an infant. In your fright, your mouth opens to scream with them. And you come face to face with three heads, and six eyes. A monster with snow-white flesh—an alchemical experiment gone wrong.",
+                "Its necks swivel around you, the crunch of post-mortem flesh sounding after every movement. The longer you sit with your decision to fight, the more you wish you had run."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1044,13 +1022,9 @@
         },
         "a3_guildhall_fire_attempt": {
             "text": [
-                "You run between the gargantuan heads and underneath its body, slick with purge and reeking of freshly-dug graves.",
-                "The heads follow you, surging forward to meet you at every step. You pray to every god you know, holding your breath every time you feel its presence beside you.",
-                "You begin to wonder why you have not died yet, given the speed of its heads. You are too afraid to look back, but you know all six eyes are watching you closely.",
-                "You skid to a stop at the edge of the fireplace, hands frantically searching for a tinderbox. Your fingers brush along weathered stones, old soot, and the molding wood of the mantle.",
-                "Cold metal bumps against your wrist, then a clink before you feel it drop to the floor.",
-                "You drop to the floor, scrambling to search for the flint and fire steel. Guttural groaning comes from behind you—the hair at your nape lifting at each dank breath the creature takes.",
-                "Blind and terrified, you scoop up the only objects within your reach. You whisper a quick prayer, striking them together hard enough to crack stone."
+                "You run between the gargantuan heads and underneath its body, slick with purge and reeking of freshly-dug graves. The heads follow you, surging forward to meet you at every step. You pray to every god you know, holding your breath every time you feel its presence beside you.",
+                "You begin to wonder why you have not died yet, given the speed of its heads. You are too afraid to look back, but you know all six eyes are watching you closely. You skid to a stop at the edge of the fireplace, hands frantically searching for a tinderbox. Your fingers brush along weathered stones, old soot, and the molding wood of the mantle.",
+                "Cold metal bumps against your wrist, then a clink before you feel it drop to the floor. You drop to the floor, scrambling to search for the flint and fire steel. Guttural groaning comes from behind you—the hair at your nape lifting at each dank breath the creature takes. Blind and terrified, you scoop up the only objects within your reach. You whisper a quick prayer, striking them together hard enough to crack stone."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1060,11 +1034,8 @@
         },
         "a3_guildhall_fire": {
             "text": [
-                "A fire blazes to life before you, and the groaning behind you stops. The creature has stopped breathing.",
-                "You slowly turn around.",
-                "All three heads have come to face you, lined up like smiling dolls. They have stilled so considerably, you wonder if the sight of fire was enough to kill it.",
-                "Then their jaws hinge open, mouths wide as caverns and infinitely as dark. One breath more, then you will be swallowed whole.",
-                "Without thinking, you thrust your hand behind you into the fireplace. Your fingers close around a burning log, the heat stinging bright hot along your arm."
+                "A fire blazes to life before you, and the groaning behind you stops. The creature has stopped breathing. You slowly turn around.",
+                "All three heads have come to face you, lined up like smiling dolls. They have stilled so considerably, you wonder if the sight of fire was enough to kill it. Then their jaws hinge open, mouths wide as caverns and infinitely as dark. One breath more, then you will be swallowed whole. Without thinking, you thrust your hand behind you into the fireplace. Your fingers close around a burning log, the heat stinging bright hot along your arm."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1089,11 +1060,8 @@
         "a3_guildhall_fire_success": {
             "text": [
                 "Blistering flames collide with one of the creature’s heads, hundreds of voices pouring out of its mouth in a deafening roar. Its necks flail wildly, crashing through the roof and into the walls.",
-                "It doesn’t take long for the flames to consume the head. The skin bubbles with sickening pops, its smile collapsing on itself.",
-                "Like tinder catching fire, the other heads erupt in a radiant blaze. Its disfigured arms shake, then buckle.",
-                "Pieces of rafter rain down around you, dust billowing into your eyes.",
-                "The grotesque beast looms over you for one long second, before it begins to crash down toward you.",
-                "You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+                "It doesn’t take long for the flames to consume the head. The skin bubbles with sickening pops, its smile collapsing on itself. Like tinder catching fire, the other heads erupt in a radiant blaze. Its disfigured arms shake, then buckle.",
+                "Pieces of rafter rain down around you, dust billowing into your eyes. The grotesque beast looms over you for one long second, before it begins to crash down toward you. You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1104,8 +1072,7 @@
         },
         "a3_guildhall_fire_fail": {
             "text": [
-                "The flames barely singe the creature's skin, arcing straight down toward the floor.",
-                "A bottomless mouth appears at your feet, gaping. You have once chance left."
+                "The flames barely singe the creature's skin, arcing straight down toward the floor. A bottomless mouth appears at your feet, gaping. You have once chance left."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1115,10 +1082,8 @@
         },
         "a3_guildhall_awake": {
             "text": [
-                "Try as you might, your eyes still feel as heavy as iron. Your breathing grows slow, your limbs numb.",
-                "The scorched corpse of the creature lays still in front of the fireplace—its pale body a stark tumor.",
-                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back.",
-                "Before your eyes close, you see panic and terror on a familiar face."
+                "Try as you might, your eyes still feel as heavy as iron. Your breathing grows slow, your limbs numb. The scorched corpse of the creature lays still in front of the fireplace—its pale body a stark tumor.",
+                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back. Before your eyes close, you see panic and terror on a familiar face."
             ],
             "sanity_change": 0,
             "health_change": -10,
