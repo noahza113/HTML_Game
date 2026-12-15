@@ -37,7 +37,9 @@
               </div>
             {% endif %}
           </div>
-          <a href="/reset">↩</a>
+          <a href="{{ url_for('reset') }}" title="Return to title screen"
+             aria-label="Return to title screen"
+             onclick="return confirm('Return to the title screen? Progress since your last save will be lost.')">↩</a>
         </div>
           <details id="inventory-panel">
             <summary class="inventory-toggle">Inventory</summary>
@@ -54,18 +56,6 @@
               {% endif %}
             </div>
           </details>
-          {% if roll_result and roll_outcome %}
-            <div class="roll-badge {{ 'success' if roll_outcome == 'SUCCESS' else 'failure' }}"
-                 role="status">
-              <strong>d20 Roll:</strong>
-              {{ roll_result.roll }}
-              {% if roll_result.modifier %}
-                {{ "+" if roll_result.modifier > 0 else "" }}{{ roll_result.modifier }}
-                = {{ roll_result.total }}
-              {% endif %}
-              vs DC {{ roll_result.dc }} — {{ roll_outcome }}
-            </div>
-          {% endif %}
         </header>
                 {% if low_sanity %}
           <div class="sanity-warning" role="status">
@@ -136,11 +126,28 @@
                 ← Back
               </button>
               {% endif %}
-            {% if not is_terminal %}
-              <button 
-                type="submit" 
-                name="page_next" 
-                value="page_next" 
+            {% if is_terminal %}
+              <div class="game-end" role="status">
+                {% if game_over %}
+                  <strong class="game-over">Game over: your health has run out.</strong>
+                {% else %}
+                  <span>Endings found: {{ endings_found }} of {{ endings_total }}</span>
+                {% endif %}
+              </div>
+              <button
+                type="submit"
+                formaction="{{ url_for('new_game') }}"
+                formmethod="get"
+                class="next_button"
+                id="play-again-button"
+              >
+                Play again
+              </button>
+            {% else %}
+              <button
+                type="submit"
+                name="page_next"
+                value="page_next"
                 class="next_button"
                 id="next-button"
               >

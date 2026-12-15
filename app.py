@@ -18,11 +18,16 @@ def load_playbook():
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError) as e:
         print(f"Error loading {PLAYBOOK_PATH}: {e}")
-        return {"playerStatus": {}, "PlayerInv": {}, "endings": {}, "scenes": {}}
+        return {"playerStatus": {}, "playerInv": {}, "scenes": {}}
 
 
 PLAYBOOK = load_playbook()
-page = 0
+
+# Endings are the scenes named ending1, ending2, ... (they have no choices)
+ENDING_SCENES = sorted(
+    scene_id for scene_id, scene in PLAYBOOK.get("scenes", {}).items()
+    if scene_id.startswith("ending") and not scene.get("choices")
+)
 
 # Scenes reached by a dice roll: their first page shows the rolled d20
 DICE_RESULT_SCENES = {
@@ -34,16 +39,29 @@ DICE_RESULT_SCENES = {
     if scene_id
 }
 
+def normalize_endings(endings):
+    # How many times each ending has been reached, for every ending in the story.
+    # Unknown or malformed entries (e.g. from an older story) are dropped.
+    endings = endings if isinstance(endings, dict) else {}
+    result = {}
+    for ending_id in ENDING_SCENES:
+        count = endings.get(ending_id, 0)
+        valid = isinstance(count, int) and not isinstance(count, bool) and count >= 0
+        result[ending_id] = count if valid else 0
+    return result
+
+
 def init_game_state():
-    # Initializes a fresh player session from playbook defaults
+    # Starts a fresh playthrough from playbook defaults.
+    # Endings found in earlier playthroughs are kept.
+    previous = session.get("game_state")
+    previous_endings = previous.get("endings") if isinstance(previous, dict) else None
     session["game_state"] = {
         "current_scene_id": "a1p1",
         "current_background": PLAYBOOK.get("scenes", {}).get("a1p1", {}).get("background"),
         "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Sanity": 100})),
-        "playerInv": copy.deepcopy(PLAYBOOK.get("PlayerInv", {})),
-        "playerStatus": copy.deepcopy(PLAYBOOK.get("playerStatus", {"Health": 100, "Mana": 200, "Sanity": 100})),
         "playerInv": copy.deepcopy(PLAYBOOK.get("playerInv", {})),
-        "endings": copy.deepcopy(PLAYBOOK.get("endings", {})),
+        "endings": normalize_endings(previous_endings),
         "last_roll": None
     }
 
@@ -132,25 +150,23 @@ def story():
         state["current_background"] = current_scene["background"]
         session["game_state"] = state
 
-# Handle roll results for speific scenes
-    roll_result = (
-        state.get("last_roll")
-        if scene_id in ("dwarf_win", "dwarf_loss")
-        else None
-    )
-    roll_outcome = None
-    if roll_result:
-        rolle_outcome = "SUCCESS" if scene_id == "dwarf_win" else "KNOCKED OUT"
+    health = state["playerStatus"].get("Health", 100)
+    sanity = state["playerStatus"].get("Sanity", 100)
+    low_sanity = sanity < 75
 
+    # The game ends at an ending (a scene with no choices), or when health runs
+    # out anywhere else. The last page then offers "Play again" instead of →.
+    is_ending = not current_scene.get("choices")
+    game_over = health <= 0 and not is_ending
     text_lines = current_scene.get("text", [])
-    if scene_id in ("dwarf_win", "dwarf_loss") and state.get("last_roll"):
-        roll_result = state["last_roll"]
-        outcome = "You win the fight." if roll_result["passed"] else "You lose the fight."
-        text_lines = [
-            f"You rolled {roll_result['total']} on the d20. {outcome}",
-            *text_lines,
-        ]
     page = state.get("page", 0)
+    if (is_ending or game_over) and text_lines and page > len(text_lines) - 1:
+        # Never page past the end of a finished game into an empty screen
+        page = len(text_lines) - 1
+        state["page"] = page
+        session["game_state"] = state
+    is_terminal = (is_ending or game_over) and page >= len(text_lines) - 1
+
     scene = text_lines[page] if page < len(text_lines) else None
     dice_display = (
         state.get("last_roll")
@@ -165,15 +181,17 @@ def story():
         if not req_item or state["playerInv"].get(req_item, 0) > 0:
             available_choices.append(choice)
 
-    low_sanity = state["playerStatus"].get("Sanity", 100) < 75
-    health = state["playerStatus"].get("Health", 100)
-    sanity = state["playerStatus"].get("Sanity", 100)
+    endings = normalize_endings(state.get("endings"))
 
     response = make_response(render_template(
         "story.html",
         scene=scene,
-        is_terminal=scene_id == "end_demo",
-        choices=available_choices if scene is None else [],
+        is_terminal=is_terminal,
+        is_ending=is_ending,
+        game_over=game_over,
+        endings_found=sum(1 for count in endings.values() if count > 0),
+        endings_total=len(endings),
+        choices=available_choices if scene is None and not game_over else [],
         health=health,
         sanity=sanity,
         state=state,
@@ -184,8 +202,6 @@ def story():
             else ""
         ),
         low_sanity=low_sanity,
-        roll_result=roll_result,
-        roll_outcome=roll_outcome,
         dice_roll=dice_display,
     ))
     # Never show a cached copy (e.g. via browser Back): it would offer choices
@@ -211,6 +227,10 @@ def choice():
     # stale: show the scene they are really in instead of applying it.
     from_scene = request.form.get("scene_id")
     if from_scene is not None and from_scene != state["current_scene_id"]:
+        return redirect(url_for("story"))
+
+    # Out of health: the game is over, so no further choices apply
+    if state["playerStatus"].get("Health", 100) <= 0:
         return redirect(url_for("story"))
 
     next_id = request.form.get("next_id")
@@ -241,7 +261,6 @@ def choice():
         state["last_roll"] = roll_result
         next_id = success_scene if roll_result["passed"] else failure_scene
 
-    state["last_roll"] = state.get("last_roll") if next_id not in ("dwarf_win", "dwarf_loss") else state["last_roll"]
     next_scene = scenes[next_id]
     if not state.get("current_background"):
         state["current_background"] = current_scene.get("background")
@@ -249,10 +268,19 @@ def choice():
         state["current_background"] = next_scene["background"]
     state["current_scene_id"] = next_id
     state["page"] = 0
-    health_change = next_scene.get("health_change", 0)
-    sanity_change = next_scene.get("sanity_change", 0)
-    state["playerStatus"]["Health"] += health_change
-    state["playerStatus"]["Sanity"] += sanity_change
+    # Stats never drop below 0; the change shown is the amount actually applied
+    status = state["playerStatus"]
+    old_health, old_sanity = status["Health"], status["Sanity"]
+    status["Health"] = max(0, old_health + next_scene.get("health_change", 0))
+    status["Sanity"] = max(0, old_sanity + next_scene.get("sanity_change", 0))
+    health_change = status["Health"] - old_health
+    sanity_change = status["Sanity"] - old_sanity
+
+    if next_id in ENDING_SCENES:
+        endings = normalize_endings(state.get("endings"))
+        endings[next_id] += 1
+        state["endings"] = endings
+
     state["last_status_change"] = (
         {"health": health_change, "sanity": sanity_change}
         if health_change or sanity_change
@@ -265,7 +293,8 @@ def choice():
 
 @app.route("/reset")
 def reset():
-    session.clear()
+    # Back to the title screen with a fresh game; endings found are kept
+    init_game_state()
     return redirect(url_for("index"))
 
 
@@ -317,8 +346,8 @@ def validate_save_state(data):
         raise ValueError("Save refers to an unknown scene")
 
     page = data.get("page", 0)
-    # +1 allows for the roll-result line added to dwarf_win / dwarf_loss
-    max_page = len(scenes[scene_id].get("text", [])) + 1
+    # page == len(text) is the screen showing the scene's choices
+    max_page = len(scenes[scene_id].get("text", []))
     if not _is_int(page) or not 0 <= page <= max_page:
         raise ValueError("Save has an invalid page")
 
@@ -327,8 +356,9 @@ def validate_save_state(data):
         raise ValueError("playerStatus must include Health and Sanity")
 
     inventory = _validate_int_dict(data.get("playerInv"), "playerInv", non_negative=True)
-    endings = _validate_int_dict(
-        data.get("endings", copy.deepcopy(PLAYBOOK.get("endings", {}))), "endings"
+    # Older saves used other ending names; those entries are dropped
+    endings = normalize_endings(
+        _validate_int_dict(data.get("endings", {}), "endings", non_negative=True)
     )
 
     last_roll = data.get("last_roll")
