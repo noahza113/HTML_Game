@@ -545,8 +545,8 @@
                 "Perhaps lacking in the aiming department, your hand collides with his forehead. An apology is about to push past your lips before you take a closer look at his face.",
                 "You stare in horror at the cracks along his forehead, webbing down to the tops of his cheekbones.",
                 "His smile grows wider, but his eyes grow impossibly more empty. It’s like staring at a fresh corpse; a flame snuffed out.",
-                "You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death.",
-                "You are going to [long glitch], crawl into [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
+                "You take a step back, every instinct in your body telling you that he is ▒▒▒▒▒▒. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death.",
+                "You are going to ▒▒▒▒▒▒▒▒▒▒▒▒, crawl into ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒. His mouth an open cavern, an endless shout crawling up his throat—"
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -558,7 +558,7 @@
         },
         "a2_berry_impossible": {
             "text": [
-                "His smile grows wider, but his eyes grow impossibly more empty. It's like staring at a fresh corpse; a flame snuffed out. You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death. You reach into [long glitch], nails clawing [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
+                "His smile grows wider, but his eyes grow impossibly more empty. It's like staring at a fresh corpse; a flame snuffed out. You take a step back, every instinct in your body telling you that he is ▒▒▒▒▒▒▒. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death. You reach into ▒▒▒▒▒▒▒▒▒▒▒, nails clawing ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒. His mouth an open cavern, an endless shout crawling up his throat—"
             ],
             "sanity_change": -10,
             "health_change": 0,
@@ -652,7 +652,7 @@
         "a2_stew_leave": {
             "text": [
                 "She doesn't give you a chance to respond, turning to leave the room once again. The quiet returns in full force. You quietly finish the rest of the stew, dwelling on Francesca's reaction. She must be horribly tired from taking care of you. You must make sure not to trouble her any further.",
-                "Steadfast in your conviction, you quickly gather your things and the basket of berries. At the edge of your vision, the empty bowl seems to yawn open like [glitch]."
+                "Steadfast in your conviction, you quickly gather your things and the basket of berries. At the edge of your vision, the empty bowl seems to yawn open like ▒▒▒▒▒▒▒."
             ],
             "sanity_change": 0,
             "health_change": 0,
