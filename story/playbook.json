@@ -714,6 +714,18 @@
             { "label": "Move on", "next_id": "a2_bakery_missing" }
             ]
         },
+        "a2_bakery_ask_francesca": {
+            "text": [
+                "Heaving a big sigh, you start making your way back to Francesca. Your ears pick up on quiet humming as you near the drunk woman on the street. A loud buzzing fills your ears. Pressure builds along your browbone, pain alighting across your skull. You press a thumb between your brow, attempting to rub the pain away. But it builds and builds. It doesn't stop.",
+                "You try to take a step, but you are stuck to the ground. Panic-stricken and utterly confused, you call out for Francesca. Nothing but a rattling hiss erupts from your throat. The buzzing in your ears returns, louder than ever. You can feel it reverberating along your spine, through your whole being. One shuddering breath escapes your mouth, then darkness surrounds you. The wet crunch of bone becomes the last thing you hear."
+            ],
+            "sanity_change":-15,
+            "health_change":-15,
+            "choices": [
+                { "label": }
+            ]
+
+        },
         "a2_bakery_missing": {
             "text": [
                 "But the next person says the same thing. And the next, then the next. You want to believe you have the wrong person, but you heard Francesca say his name clear as day. Just as you saw the man that first found you. Francesca didn’t know him either. There is buzzing in your ears. Your head is pounding, mind reeling. Something is missing."
@@ -1089,14 +1101,62 @@
             "health_change": -10,
             "background":"guildhall.jpeg",
             "choices":[
-            { "label": "Rest", "next_id": "ending6" }
+            { "label": "Rest", "next_id": "ending1" }
             ]
+        },
+
+
+
+
+
+
+
+
+
+
+        "ending1": {
+            "text": [
+                "Ending 1/6: Coda\n\nYou defeated the False Hydra. Ready to start another journey? Click the back button."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
+        },
+        "ending2": {
+            "text": [
+                "Ending 2/6: Curtain Call\n\nYou defeated the Falsa Hydra, but failed to save the victims. Ready to start another journey? Click the back button."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
+        },
+        "ending3": {
+            "text": [
+                "Ending 3/6: Cacophony\n\nYou found the False Hydra, but failed to defeat it and save the victims. Ready to start another journey? Click the back button."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
+        },
+        "ending4": {
+            "text": [
+                "Ending 4/6: Anticlimax\n\nYou learned about the False Hydra, but failed to find it. Ready to start another journey? Click the back button."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
+        },
+        "ending5": {
+            "text": [
+                "Ending 5/6: Dissonance\n\nYou failed to find out about the False Hydra, and leave with a feeling that something terribnle is still happening. Ready to start another journey? Click the back button."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[]
         },
         "ending6": {
             "text": [
-                "Ending 6/6: Coda",
-                "You defeated the False Hydra.",
-                "Ready to start another journey? Click the back button."
+                "Ending 6/6: Dirge\n\nYou fell victim to the False Hydra, and got erased from the memories of nearby victims. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
