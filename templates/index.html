@@ -18,7 +18,7 @@
       </p>
   </div>
   <audio id="background-music" loop preload="metadata" src="{{ url_for('background_music') }}"></audio>
-  <button id="background-music-toggle" type="button" aria-pressed="false">Play music</button>
+  <button id="background-music-toggle" type="button" aria-pressed="false" aria-label="Play music" title="Play music">🔇</button>
   <script src="{{ url_for('static', filename='background_music.js') }}"></script>
   <script src="{{ url_for('static', filename='save_load.js') }}"></script>
   </body>

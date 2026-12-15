@@ -451,7 +451,7 @@
         initializeStoryPage();
       </script>
       <audio id="background-music" loop preload="metadata" src="{{ url_for('background_music') }}"></audio>
-      <button id="background-music-toggle" type="button" aria-pressed="true">🔈</button>
+      <button id="background-music-toggle" type="button" aria-pressed="false" aria-label="Play music" title="Play music">🔇</button>
       <script src="{{ url_for('static', filename='background_music.js') }}"></script>
       <div id="save-load-controls">
         <button type="button" class="save-load-button" data-save-load="save">Save</button>
