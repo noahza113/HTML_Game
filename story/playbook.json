@@ -550,18 +550,18 @@
         },
         "a2_berry_hit": {
             "text": [
-                "The man simply gives you a small smile, his eyes difficult to read.",
-                "???: \"I was the one who found you.\"",
-                "Player: \"I knew it was you! Do you know Francesca?\"",
-                "The man's body seems to shudder at the name, but his face remains placid. His skin looks pallid and sunken, as if food had run short in Heavensborough.",
-                "???: \"Francesca…dangerous thing.\"",
-                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that drenches your entire body."
+                "Perhaps lacking in the aiming department, your hand collides with his forehead. An apology is about to push past your lips before you take a closer look at his face.",
+                "You stare in horror at the cracks along his forehead, webbing down to the tops of his cheekbones.",
+                "His smile grows wider, but his eyes grow impossibly more empty. It’s like staring at a fresh corpse; a flame snuffed out.",
+                "You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death.",
+                "You are going to [long glitch], crawl into [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "a2_berry_impossible" },
-            { "label": "\"What do you mean\"", "next_id": "a2_berry_question" }
+            { "label": "Resist", "next_id": "a2_stew_extra" },
+            { "label": "Resist", "next_id": "a2_stew_extra" },
+            { "label": "Resist", "next_id": "a2_stew_extra" }
             ]
         },
         "a2_berry_impossible": {
@@ -722,7 +722,7 @@
             "sanity_change":-15,
             "health_change":-15,
             "choices": [
-                { "label": "Close your eyes", "next_id": "ending6"}
+                { "label": "Close your eyes", "next_id": "ending4"}
             ]
 
         },
@@ -740,12 +740,17 @@
         "a2_bakery_remember": {
             "text": [
                 "You try to grasp at memories that shouldn't exist, hidden in the depths of your broken mind. But you cannot recall anything. You can not recall memories you don't have.",
-                "The memories you have now are false. That is the only conclusion that you can reach. Hallucination has melded so seamlessly with reality that you can not tell lie from truth. You shouldn't stay here any longer."
+                "The memories you have now are false. That is the only conclusion that you can reach. Hallucination has melded so seamlessly with reality that you can not tell lie from truth. You shouldn't stay here any longer.",
+                "Without a plan, or any sense, you drop the basket. The berries scatter and bounce along the cobblestones.",
+                "Pressure builds along your browbone, pain alighting across your skull. You try to take a step, but you are stuck to the ground.",
+                "The buzzing in your ears returns, louder than ever. You can feel it reverberating along your spine, through your whole being.",
+                "One shuddering breath escapes your mouth, then darkness surrounds you.",
+                "The wet crunch of bone becomes the last thing you hear."
             ],
-            "sanity_change": -10,
+            "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Return to Francesca", "next_id": "a3p1" }
+                { "label": "Rest", "next_id": "ending4" }
             ]
         },
         "a2_bakery_forget": {
@@ -757,7 +762,7 @@
                 "Across the street, you hear the drunk woman’s singing turn into a shrieking, painful keeling. You turn to see her caressing a baby’s bassinet, empty save for the ragged remains of a baby’s blanket. Past her screaming, you recognize the lilting cadence of a country lullaby.",
                 "Your eyes, now wide open, bounce from person to person. This can not be real. Yet your hands press tighter to your ears and every shred of doubt in your mind disappears. For the first time since you have arrived in Heavensborough, you are sure that something is wrong with this place. Out of the corner of your eye, a sliver of white slithers out of sight."
             ],
-            "sanity_change": -15,
+            "sanity_change": 15,
             "health_change": 0,
             "background":"town_dull.jpeg",
             "choices":[
@@ -1033,6 +1038,23 @@
             { "label": "Escape to the guildhall with her", "next_id": "a3_francesca_guildhall" }
             ]
         },
+        "a3_francesca_back": {
+            "text": [
+                "Her brow furrows. All of the earlier violence she directed upon you seems a second away from returning.",
+                "Francesca: “What did you do?”",
+                "You shake your head, rubbing at the back of your head to relieve the lingering pain. Francesca’s eyes follow your movements, restless tension coursing through her.",
+                "Player: “I did nothing. He was in the forest, and something didn’t sit right with me.”",
+                "Francesca scrutinizes you for a moment, searching for any sign of a lie. Bewilderment spreads across her face when the grimness on your face holds, then determination.",
+                "Francesca: “Take me to him.”"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Take her to the woods", "next_id": "a3_francesca_woods" },
+            { "label": "Take her into town", "next_id": "a3_francesca_town" },
+            { "label": "Escape to the guildhall with her", "next_id": "a3_francesca_guildhall" }
+            ]
+        },
         "a3_francesca_woods": {
             "text": [
                 "Cold mist leaves goosebumps along your skin, the mud under your feet as disgusting as it’s always been. Behind you, Francesca’s skirts have already been stained beyond repair. You remember the eyes in the trees, the voice calling to you. A mouth opening to swallow you whole.",
@@ -1074,7 +1096,7 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-                { "label": "Enter the guildhall", "next_id": "ending5"}
+                { "label": "Enter the guildhall", "next_id": "a3_guildhall_enter"}
             ]
         },
         "a3_francesca_run": {
@@ -1084,7 +1106,7 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-                { "label": "Run", "next_id": "ending5"}
+                { "label": "Run", "next_id": "ending3"}
             ]
         },
         "a3_francesca_guildhall": {
@@ -1166,82 +1188,113 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { 
-                "label": "Slash the heads", 
-                "next_id": "a3_guildhall_slash_success",
-                "dice_roll": {
-                    "dc": 13,
-                    "success_scene": "a3_guildhall_slash_success",
-                    "failure_scene": "a3_guildhall_slash_fail"
-                } 
-            },
-            { 
-                "label": "Pierce its body", 
-                "next_id": "a3_guildhall_pierce_success",
-                "dice_roll": {
-                    "dc": 10,
-                    "success_scene": "a3_guildhall_pierce_success",
-                    "failure_scene": "a3_guildhall_pierce_fail"
-                } 
-            },
+            { "label": "Slash the heads", "next_id": "a3_guildhall_slash" },
+            { "label": "Pierce its body", "next_id": "a3_guildhall_pierce" },
             { "label": "Light a fire", "next_id": "a3_guildhall_fire_attempt" },
             { "label": "Run", "next_id": "a3_guildhall_run" }
             ]
         },
-        "a3_guildhall_slash_success": {
+        "a3_guildhall_slash": {
             "text": [
-                "Your sword, long-forgotten at your side, slides out of its sheath with a sharp screech. Just as one of the heads comes down, mouth impossibly wide, you lash out with your blade. All of your fear, fury, and pain concentrate into that one strike.",
-                "Its neck slices open, purge spilling out and reeking of old graves. Hundreds of voices pour out of its mouth in a deafening roar. The rest of its heads flail wildly, crashing through the roof and into the walls. Its disfigured arms shake, then buckle.",
-                "Pieces of rafter rain down around you, dust billowing into your eyes. The grotesque beast looms over you for one long second, before it begins to crash down toward you. You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+                "Your hands itch toward your sword."
             ],
             "sanity_change": 0,
-            "health_change": -30,
-            "choices": [
-                { "label": "Lose consciousness", "next_id": "ending3"},
-                { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake"}
+            "health_change": 0,
+            "choices":[
+            { "label": "Draw your sword",
+                    "next_id": "a3_guildhall_roll",
+                    "dice_roll": {
+                        "dc": 13,
+                        "success_scene": "a3_guildhall_slash_success",
+                        "failure_scene": "a3_guildhall_slash_fail"
+                    }
+                }
+            ]
+        },
+        "a3_guildhall_slash_success": {
+            "text": [
+                "Your sword, long-forgotten at your side, slides out of its sheath with a sharp screech. Just as one of the heads comes down, mouth impossibly wide, you lash out with your blade.",
+                "All of your fear, fury, and pain concentrate into that one strike.",
+                "Its neck slices open, purge spilling out and reeking of old graves. Hundreds of voices pour out of its mouth in a deafening roar. The rest of its heads flail wildly, crashing through the roof and into the walls.",
+                "Its disfigured arms shake, then buckle.",
+                "Pieces of rafter rain down around you, dust billowing into your eyes.",
+                "The grotesque beast looms over you for one long second, before it begins to crash down toward you.",
+                "You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Lose consciousness", "next_id": "ending1" },
+            { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake" }
             ]
         },
         "a3_guildhall_slash_fail": {
             "text": [
-                "Your fingers, slick with sweat, fail to grab your sword’s hilt. Teeth clamp down around your flesh, tearing sinew and muscle from the bone. Blood trickles to the floor, your body in agony."
+                "Your fingers, slick with sweat, fail to grab your sword’s hilt. Teeth clamp down around your flesh, tearing sinew and muscle from the bone.",
+                "Blood trickles to the floor, your body in agony."
             ],
             "sanity_change": 0,
-            "health_change": -30,
-            "choices": [
-                { "label": "Try again", "next_id": "ending6"}
+            "health_change": -15,
+            "choices":[
+            { "label": "Try again", "next_id": "a3_guildhall_slash" }
+            ]
+        },
+        "a3_guildhall_pierce": {
+            "text": [
+                "Your hands itch toward your sword."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Draw your sword",
+                    "next_id": "a3_guildhall_roll",
+                    "dice_roll": {
+                        "dc": 13,
+                        "success_scene": "a3_guildhall_pierce_success",
+                        "failure_scene": "a3_guildhall_pierce_fail"
+                    }
+                }
             ]
         },
         "a3_guildhall_pierce_success": {
             "text": [
-                "Your sword, long-forgotten at your side, slides out of its sheath with a sharp screech. Just as all three heads stretch upwards, mouths impossibly wide and ready to strike, you lash out with your blade. All of your fear, fury, and pain concentrate into that one strike.",
-                "The putrid mass of its body slices open, purge spilling out and reeking of old graves. Hundreds of voices pour out of its mouth in a deafening roar. Its heads flail wildly, crashing through the roof and into the walls. Its disfigured arms shake, then buckle.",
-                "Pieces of rafter rain down around you, dust billowing into your eyes. The grotesque beast looms over you for one long second, before it begins to crash down toward you. You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+                "Your sword, long-forgotten at your side, slides out of its sheath with a sharp screech. Just as all three heads stretch upwards, mouths impossibly wide and ready to strike, you lash out with your blade.",
+                "All of your fear, fury, and pain concentrate into that one strike.",
+                "The putrid mass of its body slices open, purge spilling out and reeking of old graves. Hundreds of voices pour out of its mouth in a deafening roar. Its heads flail wildly, crashing through the roof and into the walls.",
+                "Its disfigured arms shake, then buckle.",
+                "Pieces of rafter rain down around you, dust billowing into your eyes.",
+                "The grotesque beast looms over you for one long second, before it begins to crash down toward you.",
+                "You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
             ],
             "sanity_change": 0,
-            "health_change": -30,
-            "choices": [
-                { "label": "Lose consciousness", "next_id": "ending3"},
-                { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake"}
+            "health_change": 0,
+            "choices":[
+            { "label": "Lose consciousness", "next_id": "ending1" },
+            { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake" }
             ]
         },
         "a3_guildhall_pierce_fail": {
             "text": [
-                "Your fingers, slick with sweat, fail to grab your sword’s hilt. Teeth clamp down around your flesh, tearing sinew and muscle from the bone. Blood trickles to the floor, your body in agony."
+                "Your fingers, slick with sweat, fail to grab your sword’s hilt. Teeth clamp down around your flesh, tearing sinew and muscle from the bone.",
+                "Blood trickles to the floor, your body in agony."
             ],
             "sanity_change": 0,
-            "health_change": -30,
-            "choices": [
-                { "label": "Try again", "next_id": "ending6"}
+            "health_change": -15,
+            "choices":[
+            { "label": "Try again", "next_id": "a3_guildhall_pierce" }
             ]
         },
         "a3_guildhall_run": {
             "text": [
-                "You will not defeat this monster. Every possible course of action gets overwritten by your sole instinct to run. Limbs scrambling to escape, you sprint toward the exit. The dark of the woods, for the first time, seems like the safest place in the world. Then, your body stills. Pressure surrounds your skull; hard, cold teeth clamp down on you. You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
+                "You will not defeat this monster. Every possible course of action gets overwritten by your sole instinct to run.",
+                "Limbs scrambling to escape, you sprint toward the exit. The dark of the woods, for the first time, seems like the safest place in the world.",
+                "Then, your body stills. Pressure surrounds your skull; hard, cold teeth clamp down on you.",
+                "You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
             ],
             "sanity_change": 0,
-            "health_change": -100,
+            "health_change": 0,
             "choices":[
-            { "label": "Rest", "next_id": "ending6" }
+            { "label": "Rest", "next_id": "ending2" }
             ]
         },
         "a3_guildhall_fire_attempt": {
@@ -1290,7 +1343,7 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Lose consciousness", "next_id": "a3_guildhall_faint" },
+            { "label": "Lose consciousness", "next_id": "ending1" },
             { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake" }
             ]
         },
@@ -1307,7 +1360,8 @@
         "a3_guildhall_awake": {
             "text": [
                 "Try as you might, your eyes still feel as heavy as iron. Your breathing grows slow, your limbs numb. The scorched corpse of the creature lays still in front of the fireplace—its pale body a stark tumor.",
-                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back. Before your eyes close, you see panic and terror on a familiar face."
+                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back.",
+                "Before your eyes close, you see panic and terror on a familiar face."
             ],
             "sanity_change": 0,
             "health_change": -10,
@@ -1336,7 +1390,7 @@
         },
         "ending2": {
             "text": [
-                "Ending 2/6: Curtain Call\n\nYou defeated the Falsa Hydra, but failed to save the victims. Ready to start another journey? Click the back button."
+                "Ending 2/6: Cacophony\n\nYou found the False Hydra, but failed to defeat it. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1344,7 +1398,7 @@
         },
         "ending3": {
             "text": [
-                "Ending 3/6: Cacophony\n\nYou found the False Hydra, but failed to defeat it and save the victims. Ready to start another journey? Click the back button."
+                "Ending 3/6: Dissonance\n\nYou failed to discover the truth, and leave with a feeling that something terrible is still happening. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1352,23 +1406,7 @@
         },
         "ending4": {
             "text": [
-                "Ending 4/6: Anticlimax\n\nYou learned about the False Hydra, but failed to find it. Ready to start another journey? Click the back button."
-            ],
-            "sanity_change": 0,
-            "health_change": 0,
-            "choices":[]
-        },
-        "ending5": {
-            "text": [
-                "Ending 5/6: Dissonance\n\nYou failed to find out about the False Hydra, and leave with a feeling that something terribnle is still happening. Ready to start another journey? Click the back button."
-            ],
-            "sanity_change": 0,
-            "health_change": 0,
-            "choices":[]
-        },
-        "ending6": {
-            "text": [
-                "Ending 6/6: Dirge\n\nYou fell victim to the False Hydra, and got erased from the memories of nearby victims. Ready to start another journey? Click the back button."
+                "Ending 4/6: Dirge\n\nYou fell victim to an unknown force, and you become lost to history. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
