@@ -550,18 +550,18 @@
         },
         "a2_berry_hit": {
             "text": [
-                "The man simply gives you a small smile, his eyes difficult to read.",
-                "???: \"I was the one who found you.\"",
-                "Player: \"I knew it was you! Do you know Francesca?\"",
-                "The man's body seems to shudder at the name, but his face remains placid. His skin looks pallid and sunken, as if food had run short in Heavensborough.",
-                "???: \"Francesca…dangerous thing.\"",
-                "There is a disconnect between his face and his words, but you start to feel a bone-deep dread that drenches your entire body."
+                "Perhaps lacking in the aiming department, your hand collides with his forehead. An apology is about to push past your lips before you take a closer look at his face.",
+                "You stare in horror at the cracks along his forehead, webbing down to the tops of his cheekbones.",
+                "His smile grows wider, but his eyes grow impossibly more empty. It’s like staring at a fresh corpse; a flame snuffed out.",
+                "You take a step back, every instinct in your body telling you that he is [glitch]. Even so, your eyes are drawn to his like a moth to flame—a vulture searching for death.",
+                "You are going to [long glitch], crawl into [looooooong glitch]. His mouth an open cavern, an endless shout crawling up his throat—"
             ],
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "\"That's impossible. She helped me when I was poisoned too.\"", "next_id": "a2_berry_impossible" },
-            { "label": "\"What do you mean\"", "next_id": "a2_berry_question" }
+            { "label": "Resist", "next_id": "a2_stew_extra" },
+            { "label": "Resist", "next_id": "a2_stew_extra" },
+            { "label": "Resist", "next_id": "a2_stew_extra" }
             ]
         },
         "a2_berry_impossible": {
