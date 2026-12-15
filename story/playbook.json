@@ -1166,10 +1166,62 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Slash the heads", "next_id": "a3_guildhall_slash" },
-            { "label": "Pierce its body", "next_id": "a3_guildhall_pierce" },
+            { 
+                "label": "Slash the heads", 
+                "next_id": "a3_guildhall_slash_success",
+                "dice_roll": {
+                    "dc": 13,
+                    "success_scene": "a3_guildhall_slash_success",
+                    "failure_scene": "a3_guildhall_slash_fail"
+                } 
+            },
+            { 
+                "label": "Pierce its body", 
+                "next_id": "a3_guildhall_pierce_success",
+                "dice_roll": {
+                    "dc": 10,
+                    "success_scene": "a3_guildhall_pierce_success",
+                    "failure_scene": "a3_guildhall_pierce_fail"
+                } 
+            },
             { "label": "Light a fire", "next_id": "a3_guildhall_fire_attempt" },
             { "label": "Run", "next_id": "a3_guildhall_run" }
+            ]
+        },
+        "a3_guildhall_slash_success": {
+            "text": [
+                "Your sword, long-forgotten at your side, slides out of its sheath with a sharp screech. Just as one of the heads comes down, mouth impossibly wide, you lash out with your blade. All of your fear, fury, and pain concentrate into that one strike.",
+                "Its neck slices open, purge spilling out and reeking of old graves. Hundreds of voices pour out of its mouth in a deafening roar. The rest of its heads flail wildly, crashing through the roof and into the walls. Its disfigured arms shake, then buckle.",
+                "Pieces of rafter rain down around you, dust billowing into your eyes. The grotesque beast looms over you for one long second, before it begins to crash down toward you. You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+            ],
+            "sanity_change": 0,
+            "health_change": -30,
+            "choices": [
+                { "label": "Lose consciousness", "next_id": "ending3"},
+                { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake"}
+            ]
+        },
+        "a3_guildhall_slash_fail": {
+            "text": [
+                "Your fingers, slick with sweat, fail to grab your sword’s hilt. Teeth clamp down around your flesh, tearing sinew and muscle from the bone. Blood trickles to the floor, your body in agony."
+            ],
+            "sanity_change": 0,
+            "health_change": -30,
+            "choices": [
+                { "label": "Try again", "next_id": "ending6"}
+            ]
+        },
+        "a3_guildhall_pierce_success": {
+            "text": [
+                "Your sword, long-forgotten at your side, slides out of its sheath with a sharp screech. Just as all three heads stretch upwards, mouths impossibly wide and ready to strike, you lash out with your blade. All of your fear, fury, and pain concentrate into that one strike.",
+                "The putrid mass of its body slices open, purge spilling out and reeking of old graves. Hundreds of voices pour out of its mouth in a deafening roar. Its heads flail wildly, crashing through the roof and into the walls. Its disfigured arms shake, then buckle.",
+                "Pieces of rafter rain down around you, dust billowing into your eyes. The grotesque beast looms over you for one long second, before it begins to crash down toward you. You make a desperate jump to the side, colliding with the corner of the receptionist’s table. Your skull buzzes and pounds in acute agony as your consciousness fades away."
+            ],
+            "sanity_change": 0,
+            "health_change": -30,
+            "choices": [
+                { "label": "Lose consciousness", "next_id": "ending3"},
+                { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake"}
             ]
         },
         "a3_guildhall_run": {
