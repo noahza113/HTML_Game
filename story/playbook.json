@@ -381,7 +381,7 @@
                 "Woman: \"I'm Francesca. Welcome to Heavensborough.\"",
                 "You take Francesca's hand in a firm handshake and mirror her smile."
             ],
-            "sanity_change": 5,
+            "sanity_change": -5,
             "health_change": 0,
             "choices": [ { "label": "Begin your stay in Heavensborough", "next_id": "a2p1" } ]
         },
