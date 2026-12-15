@@ -1374,7 +1374,7 @@
 
         "ending1": {
             "text": [
-                "Ending 1/6: Coda\n\nYou defeated the False Hydra. Ready to start another journey? Click the back button."
+                "Ending 1/4: Coda\n\nYou defeated the False Hydra. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1382,7 +1382,7 @@
         },
         "ending2": {
             "text": [
-                "Ending 2/6: Cacophony\n\nYou found the False Hydra, but failed to defeat it. Ready to start another journey? Click the back button."
+                "Ending 2/4: Cacophony\n\nYou found the False Hydra, but failed to defeat it. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1390,7 +1390,7 @@
         },
         "ending3": {
             "text": [
-                "Ending 3/6: Dissonance\n\nYou failed to discover the truth, and leave with a feeling that something terrible is still happening. Ready to start another journey? Click the back button."
+                "Ending 3/4: Dissonance\n\nYou failed to discover the truth, and leave with a feeling that something terrible is still happening. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1398,7 +1398,7 @@
         },
         "ending4": {
             "text": [
-                "Ending 4/6: Dirge\n\nYou fell victim to an unknown force, and you become lost to history. Ready to start another journey? Click the back button."
+                "Ending 4/4: Dirge\n\nYou fell victim to an unknown force, and you become lost to history. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
