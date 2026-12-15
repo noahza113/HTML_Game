@@ -99,8 +99,7 @@
                 </svg>
               </div>
             {% endif %}
-            <span style="color:black">
-              <div class="reading-controls">
+            <div class="reading-controls">
               <label for="text-speed">Text speed:</label>
               <select id="text-speed">
                 <option value="0">Instant</option>
@@ -114,7 +113,6 @@
                 Auto-advance
               </label>
             </div>
-            </span>
             <p id="story-text">{{ scene }}</p>
             {% if state.get('page', 0) > 0 %}
               <button

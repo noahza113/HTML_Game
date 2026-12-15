@@ -425,6 +425,16 @@ def api_load():
         state = validate_save_state(payload.get("state"))
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
+
+    # Endings found are progress across playthroughs: loading an older save
+    # must not forget endings found since it was made
+    current = session.get("game_state")
+    current_endings = normalize_endings(current.get("endings") if isinstance(current, dict) else None)
+    state["endings"] = {
+        ending_id: max(count, current_endings[ending_id])
+        for ending_id, count in state["endings"].items()
+    }
+
     session["game_state"] = state
     return jsonify({"ok": True, "redirect": url_for("story")})
         

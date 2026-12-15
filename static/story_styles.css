@@ -200,7 +200,7 @@ form {
     font-weight: normal;
     font-size: 25px;
     color:white;
-    margin: 5x;
+    margin: 5px;
     background-color: rgb(17, 17, 17);
     border-style: solid;
     border-color: black;
@@ -302,6 +302,7 @@ a {
     margin: 10px;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 16px;
+    color: black;
     background-color:#FFEEDD;
     border-style: solid;
     border-color: black;
@@ -310,7 +311,7 @@ a {
 
 #story-form .reading-controls {
     position: static;
-    margin: 0 0 16 px;
+    margin: 0 0 16px;
 }
 
 .game-end {

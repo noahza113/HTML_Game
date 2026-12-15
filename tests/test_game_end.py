@@ -121,6 +121,21 @@ class GameEndTests(unittest.TestCase):
         self.set_state(make_state("a1p1"))
         self.assertIn("return confirm(", self.story_html())
 
+    def test_loading_older_save_keeps_endings_found_since(self):
+        first, second = game.ENDING_SCENES[0], game.ENDING_SCENES[1]
+        self.set_state(make_state("a1p1", endings={first: 1}))
+        saved = self.client.get("/api/save").get_json()
+
+        # Later the player finds another ending, then loads the older save
+        self.set_state(make_state("a1p1", endings={first: 1, second: 2}))
+        response = self.client.post(
+            "/api/load", json={"version": saved["version"], "state": saved["state"]}
+        )
+        self.assertEqual(response.status_code, 200)
+        endings = self.get_state()["endings"]
+        self.assertEqual(endings[first], 1)
+        self.assertEqual(endings[second], 2)
+
     def test_load_drops_old_ending_names(self):
         ending_id = game.ENDING_SCENES[0]
         state = make_state("a1p1", endings={"Ending1": 0, "Ending6": 0, ending_id: 2})
