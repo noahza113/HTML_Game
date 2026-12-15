@@ -36,6 +36,10 @@ class DiceDisplayTests(unittest.TestCase):
                 "a1_dwarf_loss",
                 "a3_francesca_success",
                 "a3_francesca_fail",
+                "a3_guildhall_slash_success",
+                "a3_guildhall_slash_fail",
+                "a3_guildhall_pierce_success",
+                "a3_guildhall_pierce_fail",
                 "a3_guildhall_fire_success",
                 "a3_guildhall_fire_fail",
             },
@@ -58,6 +62,8 @@ class DiceDisplayTests(unittest.TestCase):
     def test_a3_dice_choices_reach_and_display_both_outcomes(self):
         checks = (
             ("a3_francesca_dante", "a3_francesca_success", "a3_francesca_fail"),
+            ("a3_guildhall_slash", "a3_guildhall_slash_success", "a3_guildhall_slash_fail"),
+            ("a3_guildhall_pierce", "a3_guildhall_pierce_success", "a3_guildhall_pierce_fail"),
             ("a3_guildhall_fire", "a3_guildhall_fire_success", "a3_guildhall_fire_fail"),
         )
         for source_scene, success_scene, failure_scene in checks:
