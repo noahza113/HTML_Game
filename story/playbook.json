@@ -714,7 +714,7 @@
             { "label": "Move on", "next_id": "a2_bakery_missing" }
             ]
         },
-        "a2_bakery_ask_francesca": {
+        "a2_bakery_francesca": {
             "text": [
                 "Heaving a big sigh, you start making your way back to Francesca. Your ears pick up on quiet humming as you near the drunk woman on the street. A loud buzzing fills your ears. Pressure builds along your browbone, pain alighting across your skull. You press a thumb between your brow, attempting to rub the pain away. But it builds and builds. It doesn't stop.",
                 "You try to take a step, but you are stuck to the ground. Panic-stricken and utterly confused, you call out for Francesca. Nothing but a rattling hiss erupts from your throat. The buzzing in your ears returns, louder than ever. You can feel it reverberating along your spine, through your whole being. One shuddering breath escapes your mouth, then darkness surrounds you. The wet crunch of bone becomes the last thing you hear."
@@ -722,7 +722,7 @@
             "sanity_change":-15,
             "health_change":-15,
             "choices": [
-                { "label": }
+                { "label": "Close your eyes", "next_id": "ending6"}
             ]
 
         },
@@ -834,6 +834,18 @@
             { "label": "“What, are you scared of me?”", "next_id": "a3_francesca_scared" }
             ]
         },
+        "a3_francesca_lie": {
+            "text": [
+                "Francesca's face contorts, desperation and confusion carving deep lines into her sallow face.",
+                "Francesca: \"What is there to lie about? You know I live here!\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "background":"dante_room.jpeg",
+            "choices": [
+                { "label": "Who lives here?", "next_id": "a3_francesca_live"}
+            ]
+        },
         "a3_francesca_live": {
             "text": [
                 "Francesca’s face contorts, desperation and confusion carving deep lines into her sallow face.",
@@ -848,6 +860,22 @@
             { "label": "Grab her by the head", "next_id": "a3_francesca_grab" },
             { "label": "Shake her", "next_id": "a3_francesca_shake" },
             { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_scared": {
+            "text": [
+                "Francesca's face contorts, desparation and confusion carving deep lines into her sallow face.",
+                "Francesca: \"Should I be?\"",
+                "Shaking your head, you grab her arm in a vice grip, pulling her into the room. Starvation has left her with no strength to resist. Her face lights with slow recognition, snatching her arm back.",
+                "Francesca: \"Oh, I forgot this was here. This is a storage room.\"",
+                "Even in the depths of your nightshade poisoning, you would not have mistaken this room for a storage room. Frustration burns through you as she still refuses to see reality for what it is."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+                { "label": "Grab her by the head", "next_id": "a3_francesca_grab"},
+                { "label": "Shake her", "next_id": "a3_francesca_shake"},
+                { "label": "Leave", "next_id": "a3_francesca_leave"}
             ]
         },
         "a3_francesca_grab": {
@@ -869,6 +897,64 @@
             { "label": "“What happened here?”", "next_id": "a3_francesca_happened" },
             { "label": "“Who’s Dante?”", "next_id": "a3_francesca_dante" },
             { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_shake": {
+            "text": [
+                "Player: \"Wake up! Who's room is this, Francesca?!\"",
+                "Your hands latch onto Francesca’s, the hollow bones of her shoulders digging into your skin. The few hard shakes you give her seem to snap her out of whatever fantasy she was in. Anger creeps onto her face, indignation filling the hollows of her cheeks. She pushes you away, stepping back quickly.",
+                "Francesca: \"Have you gone insane?\"",
+                "This town made you this way, you think. You remember your breakdown in the middle of town, crouching down to fight the pain of remembering. Your hands over your ears, eyes shut tight, mind closed off to the world. Surrounded by people, you were truly and utterly alone. You don’t want to be alone.",
+                "Your hands close around her face, fingers clamping over her ears. Her mouth opens to scream, limbs flailing to defend herself.",
+                "Player: \"I won't hurt you. Be still.\"",
+                "Eyes wide and breathing frantic, her body goes limp as she waits for you to let go. It only takes a few moments for her eyes to begin wandering around the room again, her body stilling further. She shakes her head this way and that, blinking hard, as if waking from a nightmare.",
+                "Francesca: \"Dante lives here.\"",
+                "The words come out breathless, in slow realization. It was all you needed to hear.",
+                "Francesca: \"Dante...!\"",
+                "Your hold on her slackens the moment she moves to escape again, letting her stagger further into the room. She makes futile attempts to search for him, but there are very few places to hide a body in such a bare room. Even more so if that body was still alive.",
+                "Francesca falls to a kneel before the bed, searching under the frame as if Dante had been hiding underneath the entire time. The jarring sound of bone hitting wood echoes around you, her knees nothing but ivory knobs.",
+                "When her search comes up empty once again, she does not stand back up. Her gaze is stuck on her bony fingers, the sharpness of her wrist bone. She grazes a weak finger over her skin, prodding at the veins pumping sick blood into her heart.",
+                "Francesca: \"How did I forget...?\""
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "“What happened here?”", "next_id": "a3_francesca_happened" },
+            { "label": "“Who’s Dante?”", "next_id": "a3_francesca_dante" },
+            { "label": "Leave", "next_id": "a3_francesca_leave" }
+            ]
+        },
+        "a3_francesca_leave": {
+            "text": [
+                "There is no saving her. How could she ever help you? Cold resolve envelopes you, leading your feet to the front door. In one breath, you’re out.",
+                "The husk of a town around you fades from your view as you set your sights into the dark woods; the shadows which have beckoned you into their depths time and time again. Leaving no time for Franesca to follow, you enter them one last time, back to the place where it all started."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape2" }
+            ]
+        },
+        "a3_francesca_happened": {
+            "text": [
+                "Francesca slams a hand down beside her, turning to face you with renewed fury.",
+                "Francesca: “Where is he?!”",
+                "Player: “I don’t know who he is—”",
+                "Even in starvation, she is light on her feet, appearing before you in a blink.",
+                "Francesca: “Ever since you showed up, I forgot him! What did you do to him?!”",
+                "Her hands grip around your tunic, your body suddenly being thrown backwards toward the wall."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Fend her off",
+                    "next_id": "a3_francesca_roll",
+                    "dice_roll": {
+                        "dc": 7,
+                        "success_scene": "a3_francesca_success",
+                        "failure_scene": "a3_francesca_fail"
+                    }
+                }
             ]
         },
         "a3_francesca_dante": {
@@ -945,6 +1031,60 @@
             { "label": "Take her to the woods", "next_id": "a3_francesca_woods" },
             { "label": "Take her into town", "next_id": "a3_francesca_town" },
             { "label": "Escape to the guildhall with her", "next_id": "a3_francesca_guildhall" }
+            ]
+        },
+        "a3_francesca_woods": {
+            "text": [
+                "Cold mist leaves goosebumps along your skin, the mud under your feet as disgusting as it’s always been. Behind you, Francesca’s skirts have already been stained beyond repair. You remember the eyes in the trees, the voice calling to you. A mouth opening to swallow you whole.",
+                "A violent shudder runs through you. You wave away Francesa’s questioning hum, wanting to forget everything you had remembered. It doesn’t take long before you reach the spot Dante ambushed you. Francesca looks around, unimpressed.",
+                "Francesca: \"He wouldn't just stand here the entire time. We need to go deeper.\"",
+                "A corpse's eyes, like staring into death.",
+                "Player: \"Listen... I don't think we'll survive for long if we stay here. Let's just leave, alright? I’ll take you to—\"",
+                "Francesca’s face shutters, her eyes growing cold. She barely gives you a second’s glance as she turns to stomp out of the room, the harsh rasp of her voice trailing after her.",
+                "Francesca: \"I never took you for a coward.\"",
+                "Then she’s off once again. You face heavenward, searching within yourself for half the determination she feels. In the canopies, all you see are phantoms closing in on you. A wet crunch shatters your forced calm.",
+                "When you look back down, Francesca is nowhere to be seen. You want to scream. Everywhere you look, prickles of terror run down your neck. You can only whisper Francesca’s name, too afraid to shout for her.",
+                "Something white slides around the trunk of a nearby ash, as long as a herald serpent and twice as fast. Earth-deep rumbling accompanies giant tremors, copses of trees bending in the distance. You are torn between finding Francesca and saving yourself."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+                { "label": "Follow it", "next_id": "a3_francesca_follow"},
+                { "label": "Run", "next_id": "a3_francesca_run"}
+            ]
+        },
+        "a3_francesca_town": {
+            "text": [
+                "Player: \"Listen… How about we search the town first? Maybe someone saw him today—\"",
+                "Francesca’s face shutters, her eyes growing cold. She barely gives you a second’s glance as she turns to stomp out of the room, the harsh rasp of her voice trailing after her.",
+                "Francesca: \"I’ll go on my own then.\"",
+                "Then, she is gone. Once again, you are alone."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+                { "label": "Escape to the guildhall", "next_id": "a3_guildhall_escape1"}
+            ]
+        },
+        "a3_francesca_follow": {
+            "text": [
+                "Your legs feel like jelly, but you push forward anyway. Day, then night, the tremors do not stop. Your steps falter along the way, your body weak with fear and exhaustion. Soon, you can only follow the movement through the sound of crashing trees. ",
+                "It feels like an eternity before you enter a clearing, the moon high above you. Shadows beckon for you at your back. The guildhall, dreary as ever, stands before you."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+                { "label": "Enter the guildhall", "next_id": "ending5"}
+            ]
+        },
+        "a3_francesca_run": {
+            "text": [
+                "Fear overtakes your every instinct. All of the kindness that Francesca showed you vanish from your mind as you can only think to do one thing: run. Your boots pound into the ground, the mud swallowing your soles at every step. Wind whistles past you, cold stinging your nose. You run far, far away from Heavensborough. From the dying people. From the memories that will haunt you even in death. You don’t look back."
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+                { "label": "Run", "next_id": "ending5"}
             ]
         },
         "a3_francesca_guildhall": {
@@ -1030,6 +1170,16 @@
             { "label": "Pierce its body", "next_id": "a3_guildhall_pierce" },
             { "label": "Light a fire", "next_id": "a3_guildhall_fire_attempt" },
             { "label": "Run", "next_id": "a3_guildhall_run" }
+            ]
+        },
+        "a3_guildhall_run": {
+            "text": [
+                "You will not defeat this monster. Every possible course of action gets overwritten by your sole instinct to run. Limbs scrambling to escape, you sprint toward the exit. The dark of the woods, for the first time, seems like the safest place in the world. Then, your body stills. Pressure surrounds your skull; hard, cold teeth clamp down on you. You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
+            ],
+            "sanity_change": 0,
+            "health_change": -100,
+            "choices":[
+            { "label": "Rest", "next_id": "ending6" }
             ]
         },
         "a3_guildhall_fire_attempt": {
