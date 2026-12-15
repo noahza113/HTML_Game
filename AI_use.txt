@@ -1,0 +1,15 @@
+Use of AI
+
+Throughout the development of our web application, our team used AI to help with program architecture, debugging, and quality assurance rather than relying on it to generate our application from a single prompt. Applying the Python and software design concepts we learned in ITM 352 such as File I/O, error handling, and working with HTML, we were able to evaluate, adapt, and integrate AI-assisted outputs into a cohesive program:
+App architecture and design (app.py and playbook.json)
+Consulted AI early in development to compare different ways of structuring a branching narrative web game in Python and Flask. Instead of hardcoding many separate HTML files or deeply nested if/else statements, AI helped us design a decoupled architecture where narrative nodes are stored in a JSON dictionary keyed by unique scene IDs, while app.py acts as a reusable state engine.
+We adapted the suggested JSON schema to fit our specific game mechanics by adding custom fields for hidden sanity thresholds, dice rolls, and backgrounds.
+Automated graph validation and unit testing (validate_story.py and unittest)
+Because our branching story spans three acts and four distinct endings, manually playtesting every path risked missing typos in next_id pointers or unreachable branches. We used AI to help write validate_story.py, which uses a BFS algorithm to traverse playbook.json before runtime and flag broken links, dead ends, or unreachable endings.
+Running validate_story.py caught real missing scene IDs in each Act before we merged branches into main, and we expanded the unit tests to verify other things such as dice display, game endings, and save and load worked properly.
+Visual assets and background generation (static/ and playbook.json)
+To enhance the visual novel presentation, we used AI image generation to create custom dark-fantasy backgrounds tailored to specific locations and times of day in our story (such as the guildhall, forest paths, and Heavensborough)
+We integrated these assets into our JSON schema so each node dynamically loads its matching background and we reviewed and tested the images across save/load states to ensure text remained consistent and readable.
+Debugging and error troubleshooting (app.py and frontend templates)
+When encountering runtime errors, traceback exceptions, or state-management bugs like Flask KeyError issues on missing scene IDs, we used AI to help diagnose root causes and trace data flow across the backend and templates.
+Rather than blindly copying fixes, we reviewed the suggested solutions against our codebase, verified edge cases through manual playtesting and our unittest suite, and added proper error handling and fallback checks so the application remains stable during unexpected inputs.

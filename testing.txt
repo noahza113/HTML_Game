@@ -1,0 +1,43 @@
+avapuaatuua@Mac HTML_Game % python3 -m unittest discover -s tests -p "test_*.py" -v
+test_choices_form_sends_current_scene (test_choices.ChoiceTests.test_choices_form_sends_current_scene) ... ok
+test_click_from_a_page_already_left_is_ignored (test_choices.ChoiceTests.test_click_from_a_page_already_left_is_ignored) ... ok
+test_dice_roll_choice_has_audio_marker (test_choices.ChoiceTests.test_dice_roll_choice_has_audio_marker) ... ok
+test_dice_roll_sound_is_served (test_choices.ChoiceTests.test_dice_roll_sound_is_served) ... ok
+test_double_click_does_not_error (test_choices.ChoiceTests.test_double_click_does_not_error) ... ok
+test_every_choice_transitions_to_its_target (test_choices.ChoiceTests.test_every_choice_transitions_to_its_target) ... ok
+test_hurt_sound_is_served (test_choices.ChoiceTests.test_hurt_sound_is_served) ... ok
+test_stat_decrease_is_shown_once_after_scene_change (test_choices.ChoiceTests.test_stat_decrease_is_shown_once_after_scene_change) ... ok
+test_story_background_persists_when_next_scene_has_no_background (test_choices.ChoiceTests.test_story_background_persists_when_next_scene_has_no_background) ... ok
+test_story_background_updates_when_scene_sets_a_new_background (test_choices.ChoiceTests.test_story_background_updates_when_scene_sets_a_new_background) ... ok
+test_a3_dice_choices_reach_and_display_both_outcomes (test_dice_display.DiceDisplayTests.test_a3_dice_choices_reach_and_display_both_outcomes) ... ok
+test_dice_hidden_on_later_pages_and_other_scenes (test_dice_display.DiceDisplayTests.test_dice_hidden_on_later_pages_and_other_scenes) ... ok
+test_dice_shown_on_first_page_of_result_scene (test_dice_display.DiceDisplayTests.test_dice_shown_on_first_page_of_result_scene) ... ok
+test_failed_roll_is_marked_failure (test_dice_display.DiceDisplayTests.test_failed_roll_is_marked_failure) ... ok
+test_result_scenes_come_from_playbook (test_dice_display.DiceDisplayTests.test_result_scenes_come_from_playbook) ... ok
+test_ending_never_pages_into_blank_screen (test_game_end.GameEndTests.test_ending_never_pages_into_blank_screen) ... ok
+test_endings_come_from_story (test_game_end.GameEndTests.test_endings_come_from_story) ... ok
+test_health_never_drops_below_zero (test_game_end.GameEndTests.test_health_never_drops_below_zero) ... ok
+test_last_page_of_ending_offers_play_again (test_game_end.GameEndTests.test_last_page_of_ending_offers_play_again) ... ok
+test_load_drops_old_ending_names (test_game_end.GameEndTests.test_load_drops_old_ending_names) ... ok
+test_loading_older_save_keeps_endings_found_since (test_game_end.GameEndTests.test_loading_older_save_keeps_endings_found_since) ... ok
+test_no_health_means_game_over (test_game_end.GameEndTests.test_no_health_means_game_over) ... ok
+test_reaching_an_ending_is_counted_and_kept (test_game_end.GameEndTests.test_reaching_an_ending_is_counted_and_kept) ... ok
+test_reset_link_asks_for_confirmation (test_game_end.GameEndTests.test_reset_link_asks_for_confirmation) ... ok
+test_load_drops_unknown_fields (test_save_load.SaveLoadTests.test_load_drops_unknown_fields) ... ok
+test_load_falls_back_to_scene_background (test_save_load.SaveLoadTests.test_load_falls_back_to_scene_background) ... ok
+test_load_rejects_bad_saves (test_save_load.SaveLoadTests.test_load_rejects_bad_saves) ... ok
+test_load_rejects_wrong_version_and_non_json (test_save_load.SaveLoadTests.test_load_rejects_wrong_version_and_non_json) ... ok
+test_load_restores_inherited_background (test_save_load.SaveLoadTests.test_load_restores_inherited_background) ... ok
+test_new_game_resets_progress (test_save_load.SaveLoadTests.test_new_game_resets_progress) ... ok
+test_pages_include_save_load_controls (test_save_load.SaveLoadTests.test_pages_include_save_load_controls) ... ok
+test_save_returns_current_state (test_save_load.SaveLoadTests.test_save_returns_current_state) ... ok
+test_save_then_load_round_trip (test_save_load.SaveLoadTests.test_save_then_load_round_trip) ... ok
+test_save_without_game_fails (test_save_load.SaveLoadTests.test_save_without_game_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.126s
+
+OK
+
+avapuaatuua@Mac HTML_Game % python3 tests/validate_story.py
+Story validation passed (100 scenes).
