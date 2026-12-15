@@ -4,7 +4,7 @@ import copy
 import json
 import os
 import random
-from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory, jsonify
+from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory, jsonify, make_response
 
 app = Flask(__name__)
 app.secret_key = "heavensborough_secret_key"
@@ -169,7 +169,7 @@ def story():
     health = state["playerStatus"].get("Health", 100)
     sanity = state["playerStatus"].get("Sanity", 100)
 
-    return render_template(
+    response = make_response(render_template(
         "story.html",
         scene=scene,
         is_terminal=scene_id == "end_demo",
@@ -187,7 +187,11 @@ def story():
         roll_result=roll_result,
         roll_outcome=roll_outcome,
         dice_roll=dice_display,
-    )
+    ))
+    # Never show a cached copy (e.g. via browser Back): it would offer choices
+    # from a scene the player has already left.
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.route("/choice", methods=["POST"])
@@ -202,6 +206,13 @@ def choice():
     if current_scene is None:
         return "Current scene not found", 500
     
+    # The choices page sends the scene it was showing. If the player has moved
+    # on since (double-click, browser Back, a second tab), the submission is
+    # stale: show the scene they are really in instead of applying it.
+    from_scene = request.form.get("scene_id")
+    if from_scene is not None and from_scene != state["current_scene_id"]:
+        return redirect(url_for("story"))
+
     next_id = request.form.get("next_id")
     eligible_choices = [
         choice for choice in current_scene.get("choices", [])
@@ -209,8 +220,12 @@ def choice():
     ]
     selected = next((choice for choice in eligible_choices if choice.get("next_id") == next_id), None,)
 
-    if selected is None or next_id not in scenes:
-        return "Invalid choice", 400
+    if selected is None:
+        # Not a choice in this scene (e.g. a stale page): show the current scene
+        return redirect(url_for("story"))
+
+    if next_id not in scenes:
+        return "Choice leads to a missing scene", 500
 
     dice_roll = selected.get("dice_roll")
     if dice_roll:
@@ -268,6 +283,13 @@ def new_game():
 SAVE_VERSION = 1
 MAX_STAT = 1_000_000
 
+# Backgrounds a save may restore: only images the playbook itself uses
+KNOWN_BACKGROUNDS = {
+    scene["background"]
+    for scene in PLAYBOOK.get("scenes", {}).values()
+    if scene.get("background")
+}
+
 
 def _is_int(value):
     return isinstance(value, int) and not isinstance(value, bool) and abs(value) <= MAX_STAT
@@ -319,8 +341,16 @@ def validate_save_state(data):
             raise ValueError("Save has an invalid dice roll")
         last_roll = {k: last_roll[k] for k in ("roll", "modifier", "total", "dc", "passed")}
 
+    # Most scenes inherit the background of an earlier scene, so it must be saved.
+    # Older saves (or ones naming an image no longer in the story) fall back to
+    # the current scene's own background.
+    background = data.get("current_background")
+    if not isinstance(background, str) or background not in KNOWN_BACKGROUNDS:
+        background = scenes[scene_id].get("background")
+
     return {
         "current_scene_id": scene_id,
+        "current_background": background,
         "page": page,
         "playerStatus": status,
         "playerInv": inventory,

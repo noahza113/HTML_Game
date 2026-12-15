@@ -20,12 +20,25 @@ def main():
                 errors.append(f"{scene_id}: missing '{field}'")
 
         for choice in scene.get("choices", []):
+            label = choice.get("label")
             target = choice.get("next_id")
             if target not in scenes:
                 errors.append(
-                    f"{scene_id}: choice {choice.get('label')!r} "
+                    f"{scene_id}: choice {label!r} "
                     f"points to missing scene {target!r}"
                 )
+
+            # A dice roll sends the player to its success or failure scene
+            # instead of next_id, so both of those must exist too
+            dice_roll = choice.get("dice_roll")
+            if dice_roll is not None:
+                for outcome in ("success_scene", "failure_scene"):
+                    dice_target = dice_roll.get(outcome)
+                    if dice_target not in scenes:
+                        errors.append(
+                            f"{scene_id}: choice {label!r} dice roll {outcome} "
+                            f"points to missing scene {dice_target!r}"
+                        )
 
     if errors:
         print("Story validation failed:")

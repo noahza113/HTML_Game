@@ -29,17 +29,18 @@ class DiceDisplayTests(unittest.TestCase):
         return response.get_data(as_text=True)
 
     def test_result_scenes_come_from_playbook(self):
-        self.assertEqual(
-            game.DICE_RESULT_SCENES,
-            {
-                "a1_dwarf_win",
-                "a1_dwarf_loss",
-                "a3_francesca_success",
-                "a3_francesca_fail",
-                "a3_guildhall_fire_success",
-                "a3_guildhall_fire_fail",
-            },
-        )
+        # Exactly the success/failure scenes named by dice-roll choices,
+        # so the test keeps up as dice fights are added to the story
+        expected = set()
+        for scene in game.PLAYBOOK["scenes"].values():
+            for choice in scene.get("choices", []):
+                dice_roll = choice.get("dice_roll")
+                if dice_roll:
+                    expected.update((dice_roll["success_scene"], dice_roll["failure_scene"]))
+
+        self.assertEqual(game.DICE_RESULT_SCENES, expected)
+        self.assertIn("a1_dwarf_win", game.DICE_RESULT_SCENES)
+        self.assertNotIn("a1p1", game.DICE_RESULT_SCENES)
 
     def test_dice_shown_on_first_page_of_result_scene(self):
         html = self.render(roll_state("a1_dwarf_win", 0, roll=14, modifier=2))

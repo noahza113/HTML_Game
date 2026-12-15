@@ -150,6 +150,8 @@
           </form>
         {% else %}
           <form id="choices" action="{{ url_for('choice') }}" method="POST">
+          {# Lets the server ignore clicks from a page the player has already left #}
+          <input type="hidden" name="scene_id" value="{{ state.current_scene_id }}">
           {% for choice in choices %}
             <button type="submit" name="next_id" value="{{ choice.next_id }}" class="choice_button"
                     {% if choice.dice_roll %}data-dice-roll{% endif %}>

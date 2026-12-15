@@ -60,6 +60,57 @@ class ChoiceTests(unittest.TestCase):
                 next_scene["background"],
             )
 
+    def stale_click_client(self, current_scene_id):
+        client = game.app.test_client()
+        with client.session_transaction() as session:
+            session["game_state"] = {
+                "current_scene_id": current_scene_id,
+                "page": 0,
+                "playerStatus": copy.deepcopy(game.PLAYBOOK["playerStatus"]),
+                "playerInv": copy.deepcopy(game.PLAYBOOK["playerInv"]),
+                "last_roll": None,
+            }
+        return client
+
+    def test_choices_form_sends_current_scene(self):
+        client = self.stale_click_client("a1_dwarf_fight")
+        with client.session_transaction() as session:
+            session["game_state"]["page"] = 99  # past the text: choices are shown
+            session.modified = True
+        response = client.get("/story")
+        self.addCleanup(response.close)
+        self.assertIn(b'<input type="hidden" name="scene_id" value="a1_dwarf_fight">', response.data)
+
+    def test_click_from_a_page_already_left_is_ignored(self):
+        # Player is really in a3_guildhall_fight but clicks "Run" on the old
+        # a3_guildhall_hydra page. "Run" is also a valid choice in the fight,
+        # so only the scene_id check stops it being applied.
+        client = self.stale_click_client("a3_guildhall_fight")
+        response = client.post(
+            "/choice",
+            data={"scene_id": "a3_guildhall_hydra", "next_id": "a3_guildhall_run"},
+        )
+        self.addCleanup(response.close)
+        self.assertEqual(response.status_code, 302)
+        with client.session_transaction() as session:
+            state = session["game_state"]
+            self.assertEqual(state["current_scene_id"], "a3_guildhall_fight")
+            self.assertEqual(state["playerStatus"], game.PLAYBOOK["playerStatus"])
+
+    def test_double_click_does_not_error(self):
+        client = self.stale_click_client("a1_dwarf_fight")
+        form = {"scene_id": "a1_dwarf_fight", "next_id": "a1_dwarf_roll"}
+        first = client.post("/choice", data=form)
+        self.addCleanup(first.close)
+        with client.session_transaction() as session:
+            after_first = session["game_state"]
+
+        second = client.post("/choice", data=form)
+        self.addCleanup(second.close)
+        self.assertEqual(second.status_code, 302)
+        with client.session_transaction() as session:
+            self.assertEqual(session["game_state"], after_first)
+
     def test_dice_roll_choice_has_audio_marker(self):
         client = game.app.test_client()
         with client.session_transaction() as session:
