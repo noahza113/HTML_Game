@@ -762,7 +762,7 @@
                 "Across the street, you hear the drunk woman’s singing turn into a shrieking, painful keeling. You turn to see her caressing a baby’s bassinet, empty save for the ragged remains of a baby’s blanket. Past her screaming, you recognize the lilting cadence of a country lullaby.",
                 "Your eyes, now wide open, bounce from person to person. This can not be real. Yet your hands press tighter to your ears and every shred of doubt in your mind disappears. For the first time since you have arrived in Heavensborough, you are sure that something is wrong with this place. Out of the corner of your eye, a sliver of white slithers out of sight."
             ],
-            "sanity_change": -15,
+            "sanity_change": 15,
             "health_change": 0,
             "background":"town_dull.jpeg",
             "choices":[
@@ -1202,7 +1202,7 @@
                 "You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
             ],
             "sanity_change": 0,
-            "health_change": -100,
+            "health_change": 0,
             "choices":[
             { "label": "Rest", "next_id": "ending2" }
             ]
