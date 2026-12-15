@@ -93,6 +93,44 @@ class SaveLoadTests(unittest.TestCase):
         with self.client.session_transaction() as session:
             self.assertNotIn("cheat_mode", session["game_state"])
 
+    def test_load_restores_inherited_background(self):
+        # a2_stew_take has no background of its own; it inherits kitchen_day.png
+        self.assertNotIn("background", game.PLAYBOOK["scenes"]["a2_stew_take"])
+        with self.client.session_transaction() as session:
+            session["game_state"] = sample_state(
+                current_scene_id="a2_stew_take", page=0, current_background="kitchen_day.png"
+            )
+        saved = self.client.get("/api/save").get_json()
+        self.assertEqual(saved["state"]["current_background"], "kitchen_day.png")
+
+        other = game.app.test_client()
+        other.post("/api/load", json={"version": saved["version"], "state": saved["state"]})
+        story = other.get("/story")
+        self.assertIn(b'data-background-image="/backgrounds/kitchen_day.png"', story.data)
+
+    def test_load_falls_back_to_scene_background(self):
+        scene_id = "a2_stew_extra"
+        scene_background = game.PLAYBOOK["scenes"][scene_id]["background"]
+        cases = {
+            "older save without background": sample_state(current_scene_id=scene_id, page=0),
+            "unknown background": sample_state(
+                current_scene_id=scene_id, page=0, current_background="../app.py"
+            ),
+            "non-string background": sample_state(
+                current_scene_id=scene_id, page=0, current_background=["kitchen_day.png"]
+            ),
+        }
+        for name, state in cases.items():
+            with self.subTest(name):
+                response = self.client.post(
+                    "/api/load", json={"version": game.SAVE_VERSION, "state": state}
+                )
+                self.assertEqual(response.status_code, 200)
+                with self.client.session_transaction() as session:
+                    self.assertEqual(
+                        session["game_state"]["current_background"], scene_background
+                    )
+
     def test_new_game_resets_progress(self):
         with self.client.session_transaction() as session:
             session["game_state"] = sample_state()

@@ -268,6 +268,13 @@ def new_game():
 SAVE_VERSION = 1
 MAX_STAT = 1_000_000
 
+# Backgrounds a save may restore: only images the playbook itself uses
+KNOWN_BACKGROUNDS = {
+    scene["background"]
+    for scene in PLAYBOOK.get("scenes", {}).values()
+    if scene.get("background")
+}
+
 
 def _is_int(value):
     return isinstance(value, int) and not isinstance(value, bool) and abs(value) <= MAX_STAT
@@ -319,8 +326,16 @@ def validate_save_state(data):
             raise ValueError("Save has an invalid dice roll")
         last_roll = {k: last_roll[k] for k in ("roll", "modifier", "total", "dc", "passed")}
 
+    # Most scenes inherit the background of an earlier scene, so it must be saved.
+    # Older saves (or ones naming an image no longer in the story) fall back to
+    # the current scene's own background.
+    background = data.get("current_background")
+    if not isinstance(background, str) or background not in KNOWN_BACKGROUNDS:
+        background = scenes[scene_id].get("background")
+
     return {
         "current_scene_id": scene_id,
+        "current_background": background,
         "page": page,
         "playerStatus": status,
         "playerInv": inventory,
