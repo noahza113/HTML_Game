@@ -722,7 +722,7 @@
             "sanity_change":-15,
             "health_change":-15,
             "choices": [
-                { "label": "Close your eyes", "next_id": "ending6"}
+                { "label": "Close your eyes", "next_id": "ending4"}
             ]
 
         },
@@ -740,12 +740,17 @@
         "a2_bakery_remember": {
             "text": [
                 "You try to grasp at memories that shouldn't exist, hidden in the depths of your broken mind. But you cannot recall anything. You can not recall memories you don't have.",
-                "The memories you have now are false. That is the only conclusion that you can reach. Hallucination has melded so seamlessly with reality that you can not tell lie from truth. You shouldn't stay here any longer."
+                "The memories you have now are false. That is the only conclusion that you can reach. Hallucination has melded so seamlessly with reality that you can not tell lie from truth. You shouldn't stay here any longer.",
+                "Without a plan, or any sense, you drop the basket. The berries scatter and bounce along the cobblestones.",
+                "Pressure builds along your browbone, pain alighting across your skull. You try to take a step, but you are stuck to the ground.",
+                "The buzzing in your ears returns, louder than ever. You can feel it reverberating along your spine, through your whole being.",
+                "One shuddering breath escapes your mouth, then darkness surrounds you.",
+                "The wet crunch of bone becomes the last thing you hear."
             ],
-            "sanity_change": -10,
+            "sanity_change": 0,
             "health_change": 0,
             "choices": [
-                { "label": "Return to Francesca", "next_id": "a3p1" }
+                { "label": "Rest", "next_id": "ending4" }
             ]
         },
         "a2_bakery_forget": {
@@ -1033,6 +1038,23 @@
             { "label": "Escape to the guildhall with her", "next_id": "a3_francesca_guildhall" }
             ]
         },
+        "a3_francesca_back": {
+            "text": [
+                "Her brow furrows. All of the earlier violence she directed upon you seems a second away from returning.",
+                "Francesca: “What did you do?”",
+                "You shake your head, rubbing at the back of your head to relieve the lingering pain. Francesca’s eyes follow your movements, restless tension coursing through her.",
+                "Player: “I did nothing. He was in the forest, and something didn’t sit right with me.”",
+                "Francesca scrutinizes you for a moment, searching for any sign of a lie. Bewilderment spreads across her face when the grimness on your face holds, then determination.",
+                "Francesca: “Take me to him.”"
+            ],
+            "sanity_change": 0,
+            "health_change": 0,
+            "choices":[
+            { "label": "Take her to the woods", "next_id": "a3_francesca_woods" },
+            { "label": "Take her into town", "next_id": "a3_francesca_town" },
+            { "label": "Escape to the guildhall with her", "next_id": "a3_francesca_guildhall" }
+            ]
+        },
         "a3_francesca_woods": {
             "text": [
                 "Cold mist leaves goosebumps along your skin, the mud under your feet as disgusting as it’s always been. Behind you, Francesca’s skirts have already been stained beyond repair. You remember the eyes in the trees, the voice calling to you. A mouth opening to swallow you whole.",
@@ -1074,7 +1096,7 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-                { "label": "Enter the guildhall", "next_id": "ending5"}
+                { "label": "Enter the guildhall", "next_id": "a3_guildhall_enter"}
             ]
         },
         "a3_francesca_run": {
@@ -1084,7 +1106,7 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-                { "label": "Run", "next_id": "ending5"}
+                { "label": "Run", "next_id": "ending3"}
             ]
         },
         "a3_francesca_guildhall": {
@@ -1174,12 +1196,15 @@
         },
         "a3_guildhall_run": {
             "text": [
-                "You will not defeat this monster. Every possible course of action gets overwritten by your sole instinct to run. Limbs scrambling to escape, you sprint toward the exit. The dark of the woods, for the first time, seems like the safest place in the world. Then, your body stills. Pressure surrounds your skull; hard, cold teeth clamp down on you. You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
+                "You will not defeat this monster. Every possible course of action gets overwritten by your sole instinct to run.",
+                "Limbs scrambling to escape, you sprint toward the exit. The dark of the woods, for the first time, seems like the safest place in the world.",
+                "Then, your body stills. Pressure surrounds your skull; hard, cold teeth clamp down on you.",
+                "You only have time to take one shuddering breath before darkness surrounds you, and the wet crunch of bone becomes the last thing you hear."
             ],
             "sanity_change": 0,
             "health_change": -100,
             "choices":[
-            { "label": "Rest", "next_id": "ending6" }
+            { "label": "Rest", "next_id": "ending2" }
             ]
         },
         "a3_guildhall_fire_attempt": {
@@ -1228,7 +1253,7 @@
             "sanity_change": 0,
             "health_change": 0,
             "choices":[
-            { "label": "Lose consciousness", "next_id": "a3_guildhall_faint" },
+            { "label": "Lose consciousness", "next_id": "ending1" },
             { "label": "Fight to stay awake", "next_id": "a3_guildhall_awake" }
             ]
         },
@@ -1245,7 +1270,8 @@
         "a3_guildhall_awake": {
             "text": [
                 "Try as you might, your eyes still feel as heavy as iron. Your breathing grows slow, your limbs numb. The scorched corpse of the creature lays still in front of the fireplace—its pale body a stark tumor.",
-                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back. Before your eyes close, you see panic and terror on a familiar face."
+                "As the beginnings of dawn creep through the treeline outside, you see a figure standing in the doorway. A halo illuminates their back.",
+                "Before your eyes close, you see panic and terror on a familiar face."
             ],
             "sanity_change": 0,
             "health_change": -10,
@@ -1274,7 +1300,7 @@
         },
         "ending2": {
             "text": [
-                "Ending 2/6: Curtain Call\n\nYou defeated the Falsa Hydra, but failed to save the victims. Ready to start another journey? Click the back button."
+                "Ending 2/6: Cacophony\n\nYou found the False Hydra, but failed to defeat it. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1282,7 +1308,7 @@
         },
         "ending3": {
             "text": [
-                "Ending 3/6: Cacophony\n\nYou found the False Hydra, but failed to defeat it and save the victims. Ready to start another journey? Click the back button."
+                "Ending 3/6: Dissonance\n\nYou failed to discover the truth, and leave with a feeling that something terrible is still happening. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
@@ -1290,23 +1316,7 @@
         },
         "ending4": {
             "text": [
-                "Ending 4/6: Anticlimax\n\nYou learned about the False Hydra, but failed to find it. Ready to start another journey? Click the back button."
-            ],
-            "sanity_change": 0,
-            "health_change": 0,
-            "choices":[]
-        },
-        "ending5": {
-            "text": [
-                "Ending 5/6: Dissonance\n\nYou failed to find out about the False Hydra, and leave with a feeling that something terribnle is still happening. Ready to start another journey? Click the back button."
-            ],
-            "sanity_change": 0,
-            "health_change": 0,
-            "choices":[]
-        },
-        "ending6": {
-            "text": [
-                "Ending 6/6: Dirge\n\nYou fell victim to the False Hydra, and got erased from the memories of nearby victims. Ready to start another journey? Click the back button."
+                "Ending 4/6: Dirge\n\nYou fell victim to an unknown force, and you become lost to history. Ready to start another journey? Click the back button."
             ],
             "sanity_change": 0,
             "health_change": 0,
